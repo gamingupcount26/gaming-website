@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Match the GamersPinas News reference with featured stories and responsive article discovery.
+- [x] Verify News filters, sorting, pagination, article links, and mobile layouts.
+
 - [x] Recreate the GamersPinas reference and connect its article, search, and topic views.
 - [x] Verify desktop/mobile presentation and homepage interactions.
 - [ ] Create article tables in the user's Supabase project (waiting on user to run ashia_full_setup.sql).

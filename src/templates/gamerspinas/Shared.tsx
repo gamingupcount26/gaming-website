@@ -9,13 +9,14 @@ export function categoryForTopic(topic: string) { return topic === "Releases" ? 
 export function Brand() { return <span className="gp-brand">GAMERS<span>PINAS</span><i aria-hidden="true"/></span>; }
 export function Header() {
   const pathname = useRouterState({ select: s => s.location.pathname });
+  const activeCategory = useRouterState({ select: s => (s.location.search as {category?:string}).category || "" });
   const [menu, setMenu] = useState(false), [search, setSearch] = useState(false), [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
   useEffect(() => { if (search) inputRef.current?.focus(); }, [search]);
   const links = ["Home", "News", "Reviews", "Features", "Esports", "Guides"];
   return <header className="gp-header"><div className="gp-wrap gp-header-inner">
     <Link to="/" aria-label="GamersPinas home"><Brand/></Link>
-    <nav className={menu ? "gp-nav is-open" : "gp-nav"} aria-label="Main navigation">{links.map(name => name === "Home" ? <Link key={name} to="/" onClick={() => setMenu(false)} className={pathname === "/" ? "is-active" : ""}>{name}</Link> : <Link key={name} to="/blogs" search={{q:"",category:name === "News" ? "" : name}} onClick={() => setMenu(false)}>{name}</Link>)}</nav>
+    <nav className={menu ? "gp-nav is-open" : "gp-nav"} aria-label="Main navigation">{links.map(name => name === "Home" ? <Link key={name} to="/" onClick={() => setMenu(false)} className={pathname === "/" ? "is-active" : ""}>{name}</Link> : <Link key={name} to="/blogs" search={{q:"",category:name === "News" ? "" : name}} onClick={() => setMenu(false)} className={pathname.startsWith("/blogs") && (name === "News" ? !activeCategory : activeCategory === name) ? "is-active" : ""} aria-current={pathname.startsWith("/blogs") && (name === "News" ? !activeCategory : activeCategory === name) ? "page" : undefined}>{name}</Link>)}</nav>
     <div className="gp-header-actions"><button className="gp-icon-button" aria-label={search ? "Close search" : "Search articles"} aria-expanded={search} onClick={() => setSearch(!search)}>{search ? <X size={20}/> : <Search size={20}/>}</button><a href="/#newsletter" className="gp-button gp-header-subscribe">Subscribe <Bell size={14} fill="currentColor"/></a><button className="gp-icon-button gp-mobile-toggle" aria-label="Toggle navigation" aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? <X/> : <Menu/>}</button></div>
   </div>{search && <div className="gp-search-panel"><form action="/search"><label htmlFor="gp-search">Find your next story</label><div><input ref={inputRef} id="gp-search" name="q" value={query} onChange={e => setQuery(e.target.value)} placeholder="Search games, esports, guides…"/><button className="gp-button">Search<ArrowRight size={16}/></button></div></form></div>}</header>;
 }

@@ -68,7 +68,7 @@ export function useBlogPageData(args: {
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
-    getBlogListing({ query, category })
+    getBlogListing({ query, category, limit: 200 })
       .then((data) => {
         if (!cancelled) {
           setPosts(data);

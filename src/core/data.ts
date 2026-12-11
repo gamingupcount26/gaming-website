@@ -22,6 +22,8 @@ function asPosts(rows: any[] | null | undefined): Post[] {
     const stored = unpackBlogTheme(row.tags);
     return {
       ...row,
+      views: row.views ?? row.view_count ?? 0,
+      featured: row.featured ?? row.is_featured ?? false,
       tags: stored.visibleTags,
       theme: row.theme ?? stored.theme,
       custom_css: row.custom_css ?? stored.customCss,
@@ -65,7 +67,7 @@ export function toAuthors(posts: Post[]): Author[] {
 export async function getPublishedPosts(limit = 50): Promise<Post[]> {
   const { data } = await supabase
     .from("blogs")
-    .select(LIST_FIELDS)
+    .select(useGamingSamples() ? "*" : LIST_FIELDS)
     .eq("status", "published")
     .order("published_at", { ascending: false })
     .limit(limit);
@@ -95,7 +97,7 @@ export async function getBlogListing(params: {
 }) {
   let q = supabase
     .from("blogs")
-    .select(LIST_FIELDS)
+    .select(useGamingSamples() ? "*" : LIST_FIELDS)
     .eq("status", "published")
     .order("published_at", { ascending: false });
 
@@ -132,7 +134,7 @@ export async function getRelatedPosts(post: Post, limit = 3): Promise<Post[]> {
   if (isSamplePost(post)) return samplePosts.filter(p => p.id !== post.id).slice(0, limit);
   const { data: related } = await supabase
     .from("blogs")
-    .select(LIST_FIELDS)
+    .select(useGamingSamples() ? "*" : LIST_FIELDS)
     .eq("status", "published")
     .eq("category", post.category)
     .neq("id", post.id)
@@ -142,7 +144,7 @@ export async function getRelatedPosts(post: Post, limit = 3): Promise<Post[]> {
   if (suggestions.length < limit) {
     const { data: latest } = await supabase
       .from("blogs")
-      .select(LIST_FIELDS)
+      .select(useGamingSamples() ? "*" : LIST_FIELDS)
       .eq("status", "published")
       .neq("id", post.id)
       .order("published_at", { ascending: false })

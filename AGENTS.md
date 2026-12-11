@@ -6,3 +6,6 @@
 - Resolve the configured site template when no explicit template override exists so hydration preserves the active publication design.
 - Preserve the external content client for articles and subscriptions; newsletter RPC returns no subscriber information and requires the owner's SQL setup.
 - Keep artwork as CDN asset pointers and never embed the visual reference as a webpage.
+- Keep News discovery in the client-safe core/news-discovery module; category choices combine with OR and platform choices combine with OR, with AND between groups, so every article path uses the same rule.
+- Preserve applied News search, category/platform selections, sort, and page in /blogs URL state; local checkbox drafts apply only on explicit submission so back/forward restores discoveries.
+- Map external CMS view_count/is_featured to publication fields and read platform labels from article tags when no explicit platforms exist, avoiding an unnecessary external schema migration.

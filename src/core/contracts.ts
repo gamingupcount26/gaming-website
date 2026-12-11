@@ -32,6 +32,10 @@ export interface Post {
   status: string;
   published_at: string;
   views?: number | null;
+  platforms?: string[];
+  updated_at?: string | null;
+  read_time?: number;
+  featured?: boolean;
   author_name?: string | null;
   author_role?: string | null;
   author_avatar?: string | null;
