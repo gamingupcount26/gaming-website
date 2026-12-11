@@ -789,3 +789,29 @@
 }
 
 .gp-article-sharing{display:flex;gap:12px;flex-wrap:wrap}.gp-article-meta{flex-wrap:wrap}
+
+/* Desktop: the supplied banner artwork carries the headline and caption, so it
+   shows whole at full width and the HTML copy stays for screen readers only. */
+@media (min-width: 641px) {
+  .gp-news-hero { height: auto; }
+  .gp-news-hero > img.gp-news-hero-band {
+    position: static;
+    display: block;
+    width: 100%;
+    height: auto;
+    right: auto;
+    opacity: 1;
+  }
+  .gp-news-hero:after { display: none; }
+  .gp-news-hero-inner {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}

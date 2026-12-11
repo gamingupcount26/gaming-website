@@ -18,7 +18,7 @@ import {
 } from "@/core/news-discovery";
 import { isSamplePost } from "@/core/gaming-samples";
 import { Badge } from "./Shared";
-import hero from "@/assets/news-gamer.webp.asset.json";
+import hero from "@/assets/news-header.png.asset.json";
 import "./news.css";
 const newsRoute = getRouteApi("/blogs/");
 function NewsMeta({ post }: { post: Post }) {
@@ -74,10 +74,11 @@ function NewsHero() {
   return (
     <section className="gp-news-hero">
       <img
+        className="gp-news-hero-band"
         src={hero.url}
         alt="Gamer wearing lime-accented headphones"
-        width={2160}
-        height={720}
+        width={1920}
+        height={280}
         fetchPriority="high"
       />
       <div className="gp-wrap gp-news-hero-inner">
