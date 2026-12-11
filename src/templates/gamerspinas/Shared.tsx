@@ -32,8 +32,9 @@ export function NewsCard({post, variant="regular"}: {post:Post;variant?:"regular
 }
 const socials = [["Facebook","https://www.facebook.com/gaming/",Users],["YouTube","https://www.youtube.com/results?search_query=Philippine+gaming",Play],["X","https://x.com/search?q=filipino%20gamers",X],["Instagram","https://www.instagram.com/explore/tags/filipinogamers/",Camera],["TikTok","https://www.tiktok.com/tag/filipinogamers",Music2],["Discord","https://discord.com/servers",MessageCircle]] as const;
 export function Footer() {
+  const pathname = useRouterState({ select: s => s.location.pathname });
   const col = (title: string, links: React.ReactNode) => <div className="gp-footer-col"><h2>{title}</h2>{links}</div>;
-  return <><Newsletter/><footer className="gp-footer"><div className="gp-wrap gp-footer-grid gp-footer-full"><div><Link to="/"><Brand/></Link><p>The Philippines' home for gaming news, reviews, features, esports, and guides.</p><div className="gp-socials">{socials.map(([n,u,I])=><a key={n} href={u} aria-label={`GamersPinas on ${n}`} target="_blank" rel="noreferrer"><I size={17}/></a>)}</div></div>
+  return <>{!pathname.startsWith("/guides") && <Newsletter/>}<footer className="gp-footer"><div className="gp-wrap gp-footer-grid gp-footer-full"><div><Link to="/"><Brand/></Link><p>The Philippines' home for gaming news, reviews, features, esports, and guides.</p><div className="gp-socials">{socials.map(([n,u,I])=><a key={n} href={u} aria-label={`GamersPinas on ${n}`} target="_blank" rel="noreferrer"><I size={17}/></a>)}</div></div>
     {col("Explore",<><Link to="/">Home</Link><Link to="/news" search={{q:"",category:""}}>News</Link><Link to="/reviews">Reviews</Link><Link to="/features">Features</Link><Link to="/esports">Esports</Link><Link to="/guides">Guides</Link></>)}
     {col("Categories",<>{["Games","Hardware","Accessories","Peripherals"].map(c=><Link key={c} to="/reviews" search={{category:c}}>{c}</Link>)}</>)}
     {col("About",<><Link to="/about">About Us</Link><Link to="/about" hash="team">Our Team</Link><Link to="/privacy">Privacy Policy</Link><Link to="/terms">Terms of Service</Link></>)}
