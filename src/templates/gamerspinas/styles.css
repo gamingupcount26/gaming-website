@@ -15,7 +15,7 @@
 .gp-home .gp-hero-eyebrow { margin-bottom: 18px; }
 .gp-home .gp-hero .gp-highlight { margin-top: 5px; }
 .gp-home .gp-hero .gp-highlight-last { margin-top: 0; }
-.gp-home .gp-hero-art { right: 0; bottom: 0; width: 68%; height: auto; aspect-ratio: 3 / 2; }
+.gp-home .gp-hero-art { right: 0; bottom: 0; width: 68%; height: auto; aspect-ratio: 2 / 1; }
 .gp-home .gp-hero-art img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; }
 .gp-home .gp-hero-art:before { background: linear-gradient(90deg, var(--gp-dark), transparent 14%); }
 .gp-home .gp-art-note { display: none; }
@@ -29,7 +29,7 @@
   .gp-home .gp-hero-inner { display: flex; flex-direction: column; align-items: stretch; min-height: 0; }
   .gp-home .gp-hero-copy { padding: 18px 0 12px; }
   .gp-home .gp-hero h1 { font-size: clamp(38px, 10.5vw, 60px); max-width: none; }
-  .gp-home .gp-hero-art { position: relative; right: auto; bottom: auto; width: 100%; height: auto; aspect-ratio: 3 / 2; margin-top: 5px; }
+  .gp-home .gp-hero-art { position: relative; right: auto; bottom: auto; width: 100%; height: auto; aspect-ratio: 2 / 1; margin-top: 5px; }
   .gp-home .gp-hero-art:before { background: linear-gradient(180deg, var(--gp-dark), transparent 8%); }
   .gp-home .gp-hero-pixels { right: 20px; top: 125px; }
 }

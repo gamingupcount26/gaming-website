@@ -1,4 +1,4 @@
-import hero from "@/assets/gaming-collage.webp.asset.json";
+import hero from "@/assets/neon-esports-heroes.png.asset.json";
 import dragon from "@/assets/gaming-dragon.webp.asset.json";
 import character from "@/assets/gaming-character.webp.asset.json";
 import consoleImage from "@/assets/gaming-console.webp.asset.json";
