@@ -56,9 +56,10 @@ export function textToHtml(text: string): string {
 export function htmlToText(html: string | null): string {
   if (!html) return "";
   return html
-    .replace(/<figure><img src="([^"]+)" alt="([^"]*)"[^>]*\/?><\/figure>/g, (_m, src, alt) => `![${alt}](${src})`)
-    .replace(/<h2>(.*?)<\/h2>/g, "## $1").replace(/<br\s*\/?>/g, "\n").replace(/<\/p>\s*/g, "\n\n").replace(/<[^>]+>/g, "")
-    .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&amp;/g, "&").trim();
+    .replace(/>\s*\n\s*</g, "><")
+    .replace(/<figure><img src="([^"]+)" alt="([^"]*)"[^>]*\/?><\/figure>/g, (_m, src, alt) => `![${alt}](${src})\n\n`)
+    .replace(/<h2>(.*?)<\/h2>/g, "## $1\n\n").replace(/<br\s*\/?>/g, "\n").replace(/<\/p>\s*/g, "\n\n").replace(/<[^>]+>/g, "")
+    .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/\n{3,}/g, "\n\n").trim();
 }
 
 const readTime = (r: CmsRow) => r.details?.readTime || Math.max(1, Math.ceil((r.content || "").replace(/<[^>]*>/g, " ").split(/\s+/).length / 200));
