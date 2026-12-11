@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Search as SearchIcon, ArrowLeft, X } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { searchSite, searchSections, searchTerms, type SearchSection } from "@/core/site-search";
 import { samplePosts } from "@/core/gaming-samples";
 import "./search.css";
@@ -62,7 +62,7 @@ export function Article({data}: {data:ArticlePageData}) {
    try { window.localStorage.setItem("gp-newsletter-dismissed-at", String(Date.now())); } catch { /* Ignore storage errors. */ }
    setPromptOpen(false);
  };
- const submitPrompt = async (event: React.FormEvent<HTMLFormElement>) => {
+ const submitPrompt = async (event: FormEvent<HTMLFormElement>) => {
    event.preventDefault(); setPromptBusy(true); setPromptStatus("");
    try {
      await subscribeToNewsletter(subscriberName, subscriberEmail);
