@@ -4,7 +4,6 @@ import type { HomePageData } from "@/core/contracts";
 import { isSamplePost } from "@/core/gaming-samples";
 import { gamingMedia } from "./media";
 import { NewsCard, topics, categoryForTopic } from "./Shared";
-import { Newsletter } from "./Newsletter";
 
 const filters = ["All News", "Game Releases", "Updates", "Esports", "Industry"];
 const icons = [Gamepad2, CalendarDays, Trophy, Star, BookOpen, Layers3];
@@ -21,6 +20,5 @@ export default function Home({data}: {data:HomePageData}) {
     {data.loading ? <p className="gp-empty">Loading the latest stories…</p> : filtered.length ? <div className="gp-latest-grid"><NewsCard post={filtered[0]} variant="lead"/><div className="gp-secondary-news">{filtered.slice(1,4).map(p=><NewsCard key={p.id} post={p} variant="compact"/>)}</div></div> : <p className="gp-empty">No stories in this topic yet. Try All News.</p>}</div></section>
     <section className="gp-topics"><div className="gp-wrap gp-topics-inner"><h2 className="gp-display gp-underlined">BROWSE<br/>BY TOPIC</h2><div className="gp-topic-links">{topics.map((t,i)=>{ const Icon = icons[i]; return <Link key={t} to="/news" search={{q:"",category:categoryForTopic(t)}}><Icon strokeWidth={1.6}/><span>{t}</span></Link>;})}</div></div></section>
     <section className="gp-features"><div className="gp-wrap gp-features-grid"><aside className="gp-trending"><h2 className="gp-display">TRENDING<br/><span className="gp-highlight">IN THE PH</span><ArrowDownLeft aria-hidden="true"/></h2><ol>{posts.slice(0,5).map((p,i)=><li key={p.id}><span>{i+1}</span><Link to="/news/$slug" params={{slug:p.slug}}>{p.title}</Link></li>)}</ol><p>{demo ? "SAMPLE EDITOR’S PICKS" : "FROM THE GAMERSPINAS DESK"}</p></aside><div className="gp-featured"><h2 className="gp-display gp-underlined">FEATURED STORIES</h2><div className="gp-featured-grid">{(data.featuredPosts.length > 4 ? data.featuredPosts.slice(4,7) : posts.slice(0,3)).map(p=><NewsCard key={p.id} post={p}/>)}</div></div></div></section>
-    <Newsletter/>
   </div>;
 }
