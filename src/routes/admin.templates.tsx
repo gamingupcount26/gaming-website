@@ -36,7 +36,7 @@ function TemplatesPage() {
               <a href={`/?template=${t.id}`} target="_blank" rel="noopener noreferrer" className="rounded-full border border-border px-4 py-2 text-xs font-medium text-foreground hover:bg-muted">
                 Preview home
               </a>
-              <a href={`/blogs?template=${t.id}`} target="_blank" rel="noopener noreferrer" className="rounded-full border border-border px-4 py-2 text-xs font-medium text-foreground hover:bg-muted">
+              <a href={`/news?template=${t.id}`} target="_blank" rel="noopener noreferrer" className="rounded-full border border-border px-4 py-2 text-xs font-medium text-foreground hover:bg-muted">
                 Preview blog
               </a>
             </div>

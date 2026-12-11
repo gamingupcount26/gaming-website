@@ -300,7 +300,7 @@ export function DefaultHome({ data }: { data: HomePageData }) {
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <Link
-                  to="/blogs"
+                  to="/news"
                   className="inline-flex items-center rounded-full bg-ink px-8 py-4 text-[13px] font-medium uppercase tracking-[0.12em] text-background transition-opacity hover:opacity-85"
                 >
                   Read Our Blog
@@ -612,7 +612,7 @@ export function DefaultHome({ data }: { data: HomePageData }) {
               return c.slug ? (
                 <Link
                   key={i}
-                  to="/blogs/$slug"
+                  to="/news/$slug"
                   params={{ slug: c.slug }}
                   className="group block rounded-3xl p-2 transition-shadow duration-500 hover:shadow-lg hover:ring-1 hover:ring-border"
                 >
@@ -636,7 +636,7 @@ export function DefaultHome({ data }: { data: HomePageData }) {
               Browse the full archive.
             </p>
             <Link
-              to="/blogs"
+              to="/news"
               className="inline-flex items-center gap-2 self-start rounded-full bg-ink px-6 py-3 text-[11px] font-medium uppercase tracking-[0.14em] text-background transition-opacity hover:opacity-85 sm:self-auto"
             >
               See all articles

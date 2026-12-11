@@ -105,7 +105,7 @@ function NoirArticle({ data }: { data: ArticlePageData }) {
                 <ul className="mt-5 divide-y divide-white/10">
                   {relatedPosts.map((b) => (
                     <li key={b.id}>
-                      <Link to="/blogs/$slug" params={{ slug: b.slug }} className="noir-next">
+                      <Link to="/news/$slug" params={{ slug: b.slug }} className="noir-next">
                         <span>{b.title}</span>
                         <span aria-hidden>→</span>
                       </Link>

@@ -768,7 +768,7 @@ export function BlogEditor({ initial, userId }: { initial?: BlogDraft; userId: s
                 </span>
                 {draft.slug && (
                   <a
-                    href={`/blogs/${draft.slug}${draft.theme ? `?template=${draft.theme}` : ""}`}
+                    href={`/news/${draft.slug}${draft.theme ? `?template=${draft.theme}` : ""}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-xs font-medium text-ink underline"

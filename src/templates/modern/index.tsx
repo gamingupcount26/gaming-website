@@ -26,7 +26,7 @@ function Shell({ children }: { children: ReactNode }) {
 
 function Card({ post }: { post: Post }) {
   return (
-    <Link to="/blogs/$slug" params={{ slug: post.slug }} className="modern-card group flex flex-col">
+    <Link to="/news/$slug" params={{ slug: post.slug }} className="modern-card group flex flex-col">
       <div className="aspect-[16/10] bg-muted">
         {post.featured_image ? (
           <img src={post.featured_image} alt={post.title} loading="lazy" className="h-full w-full object-cover" />
@@ -122,7 +122,7 @@ function ModernHome({ data }: { data: HomePageData }) {
           <h1 className="mt-6 max-w-3xl text-4xl font-semibold leading-tight tracking-tight text-foreground sm:text-6xl">
             {siteConfig.description}
           </h1>
-          <Link to="/blogs" className="modern-pill mt-8 inline-flex items-center gap-2 bg-foreground px-6 py-3 text-background">
+          <Link to="/news" className="modern-pill mt-8 inline-flex items-center gap-2 bg-foreground px-6 py-3 text-background">
             Read the blog <ArrowRight className="h-4 w-4" />
           </Link>
         </div>

@@ -151,7 +151,7 @@ export function makeProArticle(variant: string, layout: ProLayout) {
                 <ul className="pro-related">
                   {relatedPosts.map((b) => (
                     <li key={b.id}>
-                      <Link to="/blogs/$slug" params={{ slug: b.slug }}>
+                      <Link to="/news/$slug" params={{ slug: b.slug }}>
                         <span>{b.title}</span>
                         <span aria-hidden>→</span>
                       </Link>

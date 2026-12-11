@@ -20,7 +20,7 @@ interface BlogCardProps {
 export function BlogCard({ blog, variant = "default" }: BlogCardProps) {
   if (variant === "compact") {
     return (
-      <Link to="/blogs/$slug" params={{ slug: blog.slug }} className="group grid grid-cols-[auto_minmax(0,1fr)] gap-4">
+      <Link to="/news/$slug" params={{ slug: blog.slug }} className="group grid grid-cols-[auto_minmax(0,1fr)] gap-4">
         <div className="h-20 w-20 shrink-0 overflow-hidden bg-cream">
           {blog.featured_image && (
             <img src={blog.featured_image} alt={blog.title} loading="lazy" className="h-full w-full object-cover" />
@@ -35,7 +35,7 @@ export function BlogCard({ blog, variant = "default" }: BlogCardProps) {
   }
 
   return (
-    <Link to="/blogs/$slug" params={{ slug: blog.slug }} className="group block">
+    <Link to="/news/$slug" params={{ slug: blog.slug }} className="group block">
       <div className={`overflow-hidden bg-cream ${variant === "featured" ? "aspect-[16/10]" : "aspect-[4/3]"}`}>
         {blog.featured_image ? (
           <img

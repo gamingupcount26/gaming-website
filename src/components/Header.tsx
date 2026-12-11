@@ -29,7 +29,7 @@ export function Header() {
 
   const navLinks = [
     { label: "Home", to: "/" as const },
-    { label: "Blog", to: "/blogs" as const },
+    { label: "Blog", to: "/news" as const },
     { label: "About", to: "/about" as const },
     { label: "Contact", to: "/contact" as const },
   ];
@@ -46,7 +46,7 @@ export function Header() {
         <nav className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => {
             const active =
-              pathname === link.to || (link.to === "/blogs" && pathname.startsWith("/blogs"));
+              pathname === link.to || (link.to === "/news" && pathname.startsWith("/news"));
             return (
               <Link
                 key={link.to}

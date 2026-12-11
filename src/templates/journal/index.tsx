@@ -86,7 +86,7 @@ function JournalArticle({ data }: { data: ArticlePageData }) {
             <ul className="mt-4 space-y-3">
               {relatedPosts.map((b) => (
                 <li key={b.id}>
-                  <Link to="/blogs/$slug" params={{ slug: b.slug }} className="journal-link">
+                  <Link to="/news/$slug" params={{ slug: b.slug }} className="journal-link">
                     {b.title}
                   </Link>
                 </li>

@@ -30,7 +30,7 @@ function Kicker({ children }: { children: ReactNode }) {
 
 function StoryCard({ post, large = false }: { post: Post; large?: boolean }) {
   return (
-    <Link to="/blogs/$slug" params={{ slug: post.slug }} className="group block">
+    <Link to="/news/$slug" params={{ slug: post.slug }} className="group block">
       <div className={`overflow-hidden bg-muted ${large ? "aspect-[16/9]" : "aspect-[4/5]"}`}>
         {post.featured_image ? (
           <img src={post.featured_image} alt={post.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />

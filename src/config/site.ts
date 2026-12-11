@@ -139,7 +139,7 @@ export const siteConfig: SiteConfig = {
 
   navigation: [
     { label: "Home", to: "/" },
-    { label: "Blog", to: "/blogs" },
+    { label: "Blog", to: "/news" },
     { label: "About", to: "/about" },
     { label: "Contact", to: "/contact" },
   ],
@@ -148,10 +148,10 @@ export const siteConfig: SiteConfig = {
     {
       title: "Read",
       links: [
-        { label: "All articles", to: "/blogs" },
-        { label: "Operations", to: "/blogs?category=Operations" },
-        { label: "Finance", to: "/blogs?category=Finance" },
-        { label: "Growth", to: "/blogs?category=Growth" },
+        { label: "All articles", to: "/news" },
+        { label: "Operations", to: "/news?category=Operations" },
+        { label: "Finance", to: "/news?category=Finance" },
+        { label: "Growth", to: "/news?category=Growth" },
       ],
     },
     {

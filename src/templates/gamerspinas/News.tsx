@@ -20,7 +20,7 @@ import { isSamplePost } from "@/core/gaming-samples";
 import { Badge } from "./Shared";
 import hero from "@/assets/news-header.png.asset.json";
 import "./news.css";
-const newsRoute = getRouteApi("/blogs/");
+const newsRoute = getRouteApi("/news/");
 function NewsMeta({ post }: { post: Post }) {
   const date = Date.parse(post.published_at);
   return (
@@ -50,7 +50,7 @@ export function EditorialCard({
 }) {
   return (
     <Link
-      to="/blogs/$slug"
+      to="/news/$slug"
       params={{ slug: post.slug }}
       className={`gp-editorial gp-editorial-${variant}`}
     >

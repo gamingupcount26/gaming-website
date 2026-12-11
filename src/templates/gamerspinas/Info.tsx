@@ -57,7 +57,7 @@ export function AboutPage() {
         <div className="gp-info-team-list">{team.map(({ icon: I, t, b }) => <div key={t}><I aria-hidden="true" /><div><h3>{t}</h3><p>{b}</p></div></div>)}</div>
       </div>
     </div></section>
-    <section className="gp-wrap gp-info-cta"><h2 className="gp-display">READY TO PLAY?</h2><div><Link to="/blogs" search={{ q: "", category: "" }} className="gp-button">Read the latest news</Link><Link to="/guides" className="gp-button gp-button-ghost">Browse guides</Link></div></section>
+    <section className="gp-wrap gp-info-cta"><h2 className="gp-display">READY TO PLAY?</h2><div><Link to="/news" search={{ q: "", category: "" }} className="gp-button">Read the latest news</Link><Link to="/guides" className="gp-button gp-button-ghost">Browse guides</Link></div></section>
   </div>;
 }
 

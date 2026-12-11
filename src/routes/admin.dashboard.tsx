@@ -65,7 +65,7 @@ function DashboardPage() {
                 <td className="px-4 py-3">
                   <div className="flex items-center justify-end gap-2">
                     {b.status === "published" && (
-                      <Link to="/blogs/$slug" params={{ slug: b.slug }} className="rounded-full border border-border p-1.5 hover:bg-cream" title="View">
+                      <Link to="/news/$slug" params={{ slug: b.slug }} className="rounded-full border border-border p-1.5 hover:bg-cream" title="View">
                         <ExternalLink className="h-3.5 w-3.5" />
                       </Link>
                     )}
