@@ -16,3 +16,4 @@
 - Keep esports articles, matches, teams and tournaments in client-safe `src/core/esports.ts`; /esports keeps category, region, search and page in URL state, an empty region means all regions, and AutoReveal skips /esports.
 - Keep guides, guide series and their discovery in client-safe `src/core/guides.ts`; /guides keeps category, search, sort and page in URL state ("popular" = likes, "viewed" = views), and AutoReveal reveals sections and cards once on scroll (never fading them back out), so listing pages no longer need exclusions.
 - About, Privacy and Terms pages live in `src/templates/gamerspinas/Info.tsx` (styles in `info.css`); the GamersPinas footer About column has no Contact or Write for Us links.
+- Site-wide search lives in client-safe `src/core/site-search.ts` and covers News, Reviews, Features, Esports (articles, teams, tournaments) and Guides (guides, series); every search word must start a word in the item.

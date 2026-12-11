@@ -60,3 +60,15 @@ describe("Guides", () => {
   test("five per page, pages differ", () => { const a=discoverGuides(guides,{page:1}),b=discoverGuides(guides,{page:2}); assert.equal(a.items.length,5); assert.ok(!b.items.some(x=>a.items.includes(x))); });
   test("series groups guides", () => { assert.ok(guidesInSeries("valorant").length>0); assert.ok(guidesInSeries("valorant").every(g=>g.series==="valorant")); });
 });
+
+import { searchSite } from "../core/site-search";
+describe("Site search", () => {
+  test("finds the Black Myth review across sections", () => {
+    const hits = searchSite("black myth", []);
+    assert.ok(hits.some((h) => h.section === "Reviews" && /black myth/i.test(h.title)));
+  });
+  test("requires every word and ignores case", () => {
+    assert.equal(searchSite("BLACK zzzqqq", []).length, 0);
+    assert.ok(searchSite("valorant", []).some((h) => h.section === "Guides"));
+  });
+});
