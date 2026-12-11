@@ -38,5 +38,5 @@ export function Footer() {
     {col("Categories",<>{["Games","Hardware","Accessories","Peripherals"].map(c=><Link key={c} to="/reviews" search={{category:c}}>{c}</Link>)}</>)}
     {col("About",<><Link to="/about">About Us</Link><Link to="/about" hash="team">Our Team</Link><Link to="/privacy">Privacy Policy</Link><Link to="/terms">Terms of Service</Link></>)}
     <div className="gp-footer-manifesto"><div className="gp-checkers gp-footer-checkers" aria-hidden="true"/><p>For Filipino Gamers.<br/><strong>By Filipino Gamers.</strong><span className="gp-scribble"/></p></div>
-  </div><div className="gp-wrap gp-footer-bottom"><span>© {new Date().getFullYear()} GamersPinas. All rights reserved.</span><span>PLAY. DISCOVER. CONNECT.</span></div></footer>;
+  </div><div className="gp-wrap gp-footer-bottom"><span>© {new Date().getFullYear()} GamersPinas. All rights reserved.</span><span>PLAY. DISCOVER. CONNECT.</span></div></footer></>;
 }
