@@ -26,3 +26,12 @@
   .gp-home .gp-hero-copy .gp-button svg { width: 20px; height: 20px; }
   .gp-home .gp-hero-collage { display: block; width: 100%; height: auto; margin-top: 5px; }
 }
+.gp-footer-full{grid-template-columns:1.4fr .7fr .7fr .8fr 1fr}
+.gp-footer-col{display:flex;flex-direction:column;gap:8px}
+.gp-footer-col h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:16px;margin:0 0 4px}
+.gp-footer-col a{font-size:12px;width:max-content}.gp-footer-col a:hover{color:var(--gp-lime)}
+.gp-footer-full .gp-footer-manifesto{flex-direction:column;align-items:flex-start}
+.gp-footer-checkers{position:static!important;transform:scale(.6) skew(-15deg);transform-origin:left}
+@media(max-width:900px){.gp-footer-full{grid-template-columns:1fr 1fr 1fr}.gp-footer-full>div:first-child,.gp-footer-full .gp-footer-manifesto{grid-column:1/-1}}
+@media(max-width:640px){.gp-footer-full{grid-template-columns:1fr 1fr}}
+.gp-footer-checkers,.gp-features-checkers,.gp-interview-checkers{width:90px;height:70px;background:conic-gradient(var(--gp-lime) 25%,transparent 0 50%,var(--gp-lime) 0 75%,transparent 0) 0 0/36px 36px}

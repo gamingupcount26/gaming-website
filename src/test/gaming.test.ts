@@ -32,3 +32,11 @@ describe("Reviews", () => {
  test("highest and lowest rated sorting", () => { assert.equal(discoverReviews(reviews,{sort:"highest"}).reviews[0]?.score,Math.max(...reviews.map(r=>r.score))); assert.equal(discoverReviews(reviews,{sort:"lowest"}).reviews[0]?.score,Math.min(...reviews.map(r=>r.score))); });
  test("pagination shows six per page and changes results", () => { const a=discoverReviews(reviews,{page:1}),b=discoverReviews(reviews,{page:2}); assert.equal(a.reviews.length,6); assert.ok(b.reviews.length>0); assert.notEqual(a.reviews[0]?.id,b.reviews[0]?.id); });
 });
+
+import { discoverFeatures, features } from "../core/features";
+describe("Features", () => {
+ test("category filter returns only that category", () => { const r=discoverFeatures(features,{category:"Opinion"}); assert.ok(r.total>0); assert.ok(r.all.every(f=>f.category==="Opinion")); });
+ test("latest, oldest and popular sorting", () => { const ts=features.map(f=>Date.parse(f.publishedAt)); assert.equal(Date.parse(discoverFeatures(features,{sort:"latest"}).items[0]!.publishedAt),Math.max(...ts)); assert.equal(Date.parse(discoverFeatures(features,{sort:"oldest"}).items[0]!.publishedAt),Math.min(...ts)); assert.equal(discoverFeatures(features,{sort:"popular"}).items[0]!.views,Math.max(...features.map(f=>f.views))); });
+ test("five stories per page and pages differ", () => { const a=discoverFeatures(features,{page:1}),b=discoverFeatures(features,{page:2}); assert.equal(a.items.length,5); assert.notEqual(a.items[0]?.id,b.items[0]?.id); });
+ test("search matches title or excerpt", () => { const r=discoverFeatures(features,{q:"esports"}); assert.ok(r.total>0); assert.ok(r.all.every(f=>`${f.title} ${f.excerpt} ${f.category}`.toLowerCase().includes("esports"))); });
+});
