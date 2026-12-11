@@ -651,14 +651,16 @@
     z-index: 3;
   }
   .gp-news-hero > img {
-    width: 110%;
-    right: -100px;
+    width: min(100%, 390px);
+    right: 0;
     height: 100%;
-    object-position: 75% center;
+    /* Use only the right-hand artwork, not the headline/caption baked into it. */
+    object-position: calc(100% + 180px) center;
     opacity: 0.7;
+    animation: none;
   }
   .gp-news-hero:after {
-    background: linear-gradient(90deg, var(--gp-dark) 10%, transparent 95%);
+    background: linear-gradient(90deg, var(--gp-dark) 28%, color-mix(in oklab, var(--gp-dark) 85%, transparent) 52%, transparent 100%);
   }
   .gp-news-hero .gp-checkers {
     width: 55px;
