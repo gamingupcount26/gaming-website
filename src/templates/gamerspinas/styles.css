@@ -9,20 +9,23 @@
 
 /* Keep the full homepage collage visible; never enlarge it with cover cropping. */
 .gp-home .gp-hero { min-height: 0; }
-.gp-home .gp-hero-inner { min-height: clamp(460px, 45vw, 580px); grid-template-columns: 38% 62%; }
-.gp-home .gp-hero-copy { padding: 22px 0 50px; }
-.gp-home .gp-hero h1 { font-family: Archivo, sans-serif; font-size: clamp(40px, 4.4vw, 64px); font-weight: 900; font-style: italic; line-height: .96; letter-spacing: -.045em; }
-.gp-home .gp-hero-eyebrow { margin-bottom: 18px; }
+.gp-home .gp-hero-inner { min-height: clamp(370px, 36vw, 450px); grid-template-columns: 38% 62%; }
+.gp-home .gp-hero-copy { padding: 18px 0 38px; }
+.gp-home .gp-hero h1 { font-family: Archivo, sans-serif; font-size: clamp(36px, 3.8vw, 50px); font-weight: 900; font-style: italic; line-height: .90; letter-spacing: -.045em; }
+.gp-home .gp-hero-crown { position: absolute; left: 3.6em; top: -.18em; width: .95em; height: .95em; color: var(--gp-lime); transform: rotate(-12deg); }
+.gp-home .gp-hero-copy p { font-size: 12px; max-width: 300px; margin: 16px 0; }
+.gp-home .gp-hero-copy .gp-button { font-size: 16px; padding: 12px 17px; }
 .gp-home .gp-hero .gp-highlight { margin-top: 5px; }
 .gp-home .gp-hero .gp-highlight-last { margin-top: 0; }
-.gp-home .gp-hero-art { right: 0; bottom: 0; width: 68%; height: auto; aspect-ratio: 2 / 1; }
+.gp-home .gp-hero-art { right: 0; bottom: 18px; width: 72%; height: auto; aspect-ratio: 2 / 1; mix-blend-mode: lighten; }
 .gp-home .gp-hero-art img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; }
-.gp-home .gp-hero-art:before { background: linear-gradient(90deg, var(--gp-dark), transparent 14%); }
+.gp-home .gp-hero-art:before { background: none; }
+.gp-home .gp-hero-pixels { bottom: 120px; transform: scale(.65) skew(-15deg); }
 .gp-home .gp-art-note { display: none; }
 @media (max-width: 850px) and (min-width: 641px) {
-  .gp-home .gp-hero-inner { min-height: 405px; grid-template-columns: 42% 58%; }
-  .gp-home .gp-hero h1 { font-size: 40px; }
-  .gp-home .gp-hero-art { width: 68%; }
+  .gp-home .gp-hero-inner { min-height: 330px; grid-template-columns: 42% 58%; }
+  .gp-home .gp-hero h1 { font-size: 32px; }
+  .gp-home .gp-hero-art { width: 72%; }
   .gp-home .gp-hero-copy p { max-width: 245px; font-size: 12px; }
 }
 @media (max-width: 640px) {
@@ -30,6 +33,6 @@
   .gp-home .gp-hero-copy { padding: 18px 0 12px; }
   .gp-home .gp-hero h1 { font-size: clamp(38px, 10.5vw, 60px); max-width: none; }
   .gp-home .gp-hero-art { position: relative; right: auto; bottom: auto; width: 100%; height: auto; aspect-ratio: 2 / 1; margin-top: 5px; }
-  .gp-home .gp-hero-art:before { background: linear-gradient(180deg, var(--gp-dark), transparent 8%); }
+  .gp-home .gp-hero-art:before { background: none; }
   .gp-home .gp-hero-pixels { right: 20px; top: 125px; }
 }
