@@ -17,7 +17,6 @@ import { AutoReveal } from "@/components/AutoReveal";
 import { ensureCms } from "@/core/cms";
 import { CookieConsent } from "@/components/CookieConsent";
 import { ThemeTokens } from "@/core/theme";
-import { ArticleSubscribePrompt } from "@/templates/gamerspinas/ArticleSubscribePrompt";
 
 function NotFoundComponent() {
   return (
@@ -162,7 +161,6 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <AutoReveal />
       <Outlet />
-      <ArticleSubscribePrompt />
       <CookieConsent />
     </QueryClientProvider>
   );
