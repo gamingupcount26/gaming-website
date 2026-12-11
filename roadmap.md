@@ -1,3 +1,3 @@
 # Roadmap
 
-- [ ] Point the site at a new database (waiting on user: Lovable Cloud or their own new Supabase)
+- [ ] Create blog tables in the new Supabase project (waiting on user: run ashia_full_setup.sql in its SQL Editor)

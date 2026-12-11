@@ -3,8 +3,8 @@
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 
-const SUPABASE_URL = "https://nfjckngfaefrxdfuegtd.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_4NMYPo9fihfluYFW1F2eew_9mtr1a6-";
+const SUPABASE_URL = "https://swqoommlbfwirliohivp.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_QPHFArWfixq8tzBBdN8t-A_bnoHu7_M";
 
 function isNewSupabaseApiKey(value: string): boolean {
   return value.startsWith("sb_publishable_") || value.startsWith("sb_secret_");
