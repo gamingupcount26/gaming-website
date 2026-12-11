@@ -49,6 +49,7 @@ export function Article({data}: {data:ArticlePageData}) {
  const [promptStatus, setPromptStatus] = useState("");
  const [promptBusy, setPromptBusy] = useState(false);
  useEffect(() => {
+   setPromptOpen(false);
    if (!p || typeof window === "undefined") return;
    try {
      if (window.localStorage.getItem("gp-newsletter-subscribed") === "1") return;
