@@ -1,10 +1,11 @@
 import { Link, getRouteApi } from "@tanstack/react-router";
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, ChevronLeft, ChevronRight, Clock3, Crown, Gamepad2, Lightbulb, Map, Monitor, Search, Settings2 } from "lucide-react";
 import { discoverGuides, featuredGuide, findSeries, guideCategories, guideCategoryText, guideSeries, guideSorts, guides, guidesInSeries, popularGuides, SAMPLE_GUIDE_NOTE, type Guide, type GuideCategory, type GuideSeries } from "@/core/guides";
 import { paginationItems } from "@/core/news-discovery";
 import { Newsletter } from "./Newsletter";
 import hero from "@/assets/guide-hero.webp.asset.json";
+import heroVideo from "@/assets/guides-hero.mp4.asset.json";
 import "./reviews.css";
 import "./features.css";
 import "./esports.css";
@@ -45,9 +46,20 @@ export function GuidesPage() {
   const go = (patch: Record<string, unknown>) => navigate({ to: ".", search: (prev) => ({ ...prev, page: undefined, ...patch }), resetScroll: false });
   const goPage = (page: number) => { navigate({ to: ".", search: (prev) => ({ ...prev, page }), resetScroll: false }); document.getElementById("guides-grid")?.scrollIntoView({ behavior: "smooth" }); };
 
+  const videoRef = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    v.muted = true;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { v.pause(); return; }
+    void v.play().catch(() => { /* Autoplay blocked: the poster image stays on screen. */ });
+  }, []);
+
   return <div className="gp-page gp-reviews-page gp-features-page gp-esports-page gp-guides-page">
     <section className="gp-features-hero gp-es-hero">
-      <img src={hero.url} alt="Open gaming guidebook and controller beside a gamer wearing goggles and headphones" width={2160} height={720} fetchPriority="high" />
+      <video ref={videoRef} className="gp-guides-hero-video" poster={hero.url} autoPlay muted loop playsInline preload="metadata" aria-label="Animated gaming guidebook with a floating controller beside a gamer wearing goggles and headphones">
+        <source src={heroVideo.url} type="video/mp4" />
+      </video>
       <div className="gp-checkers gp-features-checkers" aria-hidden="true" />
       <div className="gp-wrap gp-features-hero-copy">
         <h1 className="gp-display"><span className="gp-highlight">GUIDES</span><Crown className="gp-features-crown" aria-hidden="true" /></h1>
