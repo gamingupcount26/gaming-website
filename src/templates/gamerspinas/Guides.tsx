@@ -5,7 +5,7 @@ import { discoverGuides, featuredGuide, findSeries, guideCategories, guideCatego
 import { paginationItems } from "@/core/news-discovery";
 import { Newsletter } from "./Newsletter";
 import hero from "@/assets/guide-hero.webp.asset.json";
-import heroVideo from "@/assets/guides-hero.mp4.asset.json";
+import heroVideo from "@/assets/guides-hero-1080.mp4.asset.json";
 import "./reviews.css";
 import "./features.css";
 import "./esports.css";
