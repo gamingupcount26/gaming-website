@@ -53,14 +53,11 @@ export function Article({data}: {data:ArticlePageData}) {
    if (!p || typeof window === "undefined") return;
    try {
      if (window.localStorage.getItem("gp-newsletter-subscribed") === "1") return;
-     const dismissedAt = Number(window.localStorage.getItem("gp-newsletter-dismissed-" + p.id) || 0);
-     if (dismissedAt && Date.now() - dismissedAt < 30 * 24 * 60 * 60 * 1000) return;
    } catch { /* Storage may be unavailable; still allow the prompt. */ }
    const timer = window.setTimeout(() => setPromptOpen(true), 20000);
    return () => window.clearTimeout(timer);
  }, [p?.id]);
  const dismissPrompt = () => {
-   try { if (p) window.localStorage.setItem("gp-newsletter-dismissed-" + p.id, String(Date.now())); } catch { /* Ignore storage errors. */ }
    setPromptOpen(false);
  };
  const submitPrompt = async (event: FormEvent<HTMLFormElement>) => {
