@@ -11,3 +11,4 @@
 - Map external CMS view_count/is_featured to publication fields and read platform labels from article tags when no explicit platforms exist, avoiding an unnecessary external schema migration.
 
 - Render the homepage collage at its intrinsic aspect ratio with contain sizing and no negative offsets; keep the desktop hero height tied to the wide artwork, with compact text and a decorative crown, anchoring desktop artwork to the hero section’s right edge independently of the centered text container; stack artwork on mobile so the full composition remains visible.
+- Keep review data, score tiers and review discovery in the client-safe `src/core/reviews.ts`; /reviews keeps category, score, search, sort and page in URL state, and the global AutoReveal skips /reviews like /blogs so listing sections never fade out.

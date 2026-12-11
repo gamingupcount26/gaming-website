@@ -23,3 +23,12 @@ describe('News discovery', () => {
  test('CMS platform tags are supported without invented platform assignments',()=>{assert.deepEqual(platformsForPost({...samplePosts[0]!,platforms:undefined,tags:['PC','Sample content']}),['PC']);assert.deepEqual(platformsForPost({...samplePosts[0]!,platforms:undefined,tags:[]}),[]);});
  test('long pagination has real ellipsis and endpoints',()=>{assert.deepEqual(paginationItems(6,12),[1,'…',5,6,7,'…',12]);});
 });
+
+import { discoverReviews, reviews, scoreLabel } from "../core/reviews";
+describe("Reviews", () => {
+ test("score labels follow the scoring guide", () => { assert.equal(scoreLabel(10),"Masterpiece"); assert.equal(scoreLabel(9.5),"Masterpiece"); assert.equal(scoreLabel(9.4),"Outstanding"); assert.equal(scoreLabel(9.0),"Outstanding"); assert.equal(scoreLabel(8.9),"Great"); assert.equal(scoreLabel(8.0),"Great"); assert.equal(scoreLabel(7.0),"Good"); assert.equal(scoreLabel(6.0),"Fair"); assert.equal(scoreLabel(5.9),"Not Recommended"); });
+ test("category filter returns only that category", () => { const r=discoverReviews(reviews,{category:"Peripherals"}); assert.ok(r.total>0); assert.ok(r.all.every(x=>x.category==="Peripherals")); });
+ test("minimum score filter", () => { const r=discoverReviews(reviews,{min:9}); assert.ok(r.total>0); assert.ok(r.all.every(x=>x.score>=9)); });
+ test("highest and lowest rated sorting", () => { assert.equal(discoverReviews(reviews,{sort:"highest"}).reviews[0]?.score,Math.max(...reviews.map(r=>r.score))); assert.equal(discoverReviews(reviews,{sort:"lowest"}).reviews[0]?.score,Math.min(...reviews.map(r=>r.score))); });
+ test("pagination shows six per page and changes results", () => { const a=discoverReviews(reviews,{page:1}),b=discoverReviews(reviews,{page:2}); assert.equal(a.reviews.length,6); assert.ok(b.reviews.length>0); assert.notEqual(a.reviews[0]?.id,b.reviews[0]?.id); });
+});

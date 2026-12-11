@@ -23,6 +23,8 @@ import { Route as AuthorSlugRouteImport } from './routes/author.$slug'
 import { Route as BlogsIndexRouteImport } from './routes/blogs.index'
 import { Route as BlogsSlugRouteImport } from './routes/blogs.$slug'
 import { Route as CategorySlugRouteImport } from './routes/category.$slug'
+import { Route as ReviewsIndexRouteImport } from './routes/reviews.index'
+import { Route as ReviewsSlugRouteImport } from './routes/reviews.$slug'
 import { Route as AdminBlogsIdRouteImport } from './routes/admin.blogs.$id'
 import { Route as AdminBlogsNewRouteImport } from './routes/admin.blogs.new'
 
@@ -96,6 +98,16 @@ const CategorySlugRoute = CategorySlugRouteImport.update({
   path: '/category/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ReviewsIndexRoute = ReviewsIndexRouteImport.update({
+  id: '/reviews/',
+  path: '/reviews/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReviewsSlugRoute = ReviewsSlugRouteImport.update({
+  id: '/reviews/$slug',
+  path: '/reviews/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminBlogsIdRoute = AdminBlogsIdRouteImport.update({
   id: '/admin/blogs/$id',
   path: '/admin/blogs/$id',
@@ -121,7 +133,9 @@ export interface FileRoutesByFullPath {
   '/author/$slug': typeof AuthorSlugRoute
   '/blogs/$slug': typeof BlogsSlugRoute
   '/category/$slug': typeof CategorySlugRoute
+  '/reviews/$slug': typeof ReviewsSlugRoute
   '/blogs/': typeof BlogsIndexRoute
+  '/reviews/': typeof ReviewsIndexRoute
   '/admin/blogs/$id': typeof AdminBlogsIdRoute
   '/admin/blogs/new': typeof AdminBlogsNewRoute
 }
@@ -139,7 +153,9 @@ export interface FileRoutesByTo {
   '/author/$slug': typeof AuthorSlugRoute
   '/blogs/$slug': typeof BlogsSlugRoute
   '/category/$slug': typeof CategorySlugRoute
+  '/reviews/$slug': typeof ReviewsSlugRoute
   '/blogs': typeof BlogsIndexRoute
+  '/reviews': typeof ReviewsIndexRoute
   '/admin/blogs/$id': typeof AdminBlogsIdRoute
   '/admin/blogs/new': typeof AdminBlogsNewRoute
 }
@@ -158,7 +174,9 @@ export interface FileRoutesById {
   '/author/$slug': typeof AuthorSlugRoute
   '/blogs/$slug': typeof BlogsSlugRoute
   '/category/$slug': typeof CategorySlugRoute
+  '/reviews/$slug': typeof ReviewsSlugRoute
   '/blogs/': typeof BlogsIndexRoute
+  '/reviews/': typeof ReviewsIndexRoute
   '/admin/blogs/$id': typeof AdminBlogsIdRoute
   '/admin/blogs/new': typeof AdminBlogsNewRoute
 }
@@ -178,7 +196,9 @@ export interface FileRouteTypes {
     | '/author/$slug'
     | '/blogs/$slug'
     | '/category/$slug'
+    | '/reviews/$slug'
     | '/blogs/'
+    | '/reviews/'
     | '/admin/blogs/$id'
     | '/admin/blogs/new'
   fileRoutesByTo: FileRoutesByTo
@@ -196,7 +216,9 @@ export interface FileRouteTypes {
     | '/author/$slug'
     | '/blogs/$slug'
     | '/category/$slug'
+    | '/reviews/$slug'
     | '/blogs'
+    | '/reviews'
     | '/admin/blogs/$id'
     | '/admin/blogs/new'
   id:
@@ -214,7 +236,9 @@ export interface FileRouteTypes {
     | '/author/$slug'
     | '/blogs/$slug'
     | '/category/$slug'
+    | '/reviews/$slug'
     | '/blogs/'
+    | '/reviews/'
     | '/admin/blogs/$id'
     | '/admin/blogs/new'
   fileRoutesById: FileRoutesById
@@ -233,7 +257,9 @@ export interface RootRouteChildren {
   AuthorSlugRoute: typeof AuthorSlugRoute
   BlogsSlugRoute: typeof BlogsSlugRoute
   CategorySlugRoute: typeof CategorySlugRoute
+  ReviewsSlugRoute: typeof ReviewsSlugRoute
   BlogsIndexRoute: typeof BlogsIndexRoute
+  ReviewsIndexRoute: typeof ReviewsIndexRoute
   AdminBlogsIdRoute: typeof AdminBlogsIdRoute
   AdminBlogsNewRoute: typeof AdminBlogsNewRoute
 }
@@ -338,6 +364,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CategorySlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reviews/': {
+      id: '/reviews/'
+      path: '/reviews'
+      fullPath: '/reviews/'
+      preLoaderRoute: typeof ReviewsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reviews/$slug': {
+      id: '/reviews/$slug'
+      path: '/reviews/$slug'
+      fullPath: '/reviews/$slug'
+      preLoaderRoute: typeof ReviewsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/blogs/$id': {
       id: '/admin/blogs/$id'
       path: '/admin/blogs/$id'
@@ -369,7 +409,9 @@ const rootRouteChildren: RootRouteChildren = {
   AuthorSlugRoute: AuthorSlugRoute,
   BlogsSlugRoute: BlogsSlugRoute,
   CategorySlugRoute: CategorySlugRoute,
+  ReviewsSlugRoute: ReviewsSlugRoute,
   BlogsIndexRoute: BlogsIndexRoute,
+  ReviewsIndexRoute: ReviewsIndexRoute,
   AdminBlogsIdRoute: AdminBlogsIdRoute,
   AdminBlogsNewRoute: AdminBlogsNewRoute,
 }
