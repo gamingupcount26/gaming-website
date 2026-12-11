@@ -23,12 +23,16 @@ import { Route as AuthorSlugRouteImport } from './routes/author.$slug'
 import { Route as BlogsIndexRouteImport } from './routes/blogs.index'
 import { Route as BlogsSlugRouteImport } from './routes/blogs.$slug'
 import { Route as CategorySlugRouteImport } from './routes/category.$slug'
+import { Route as EsportsIndexRouteImport } from './routes/esports.index'
+import { Route as EsportsSlugRouteImport } from './routes/esports.$slug'
 import { Route as FeaturesIndexRouteImport } from './routes/features.index'
 import { Route as FeaturesSlugRouteImport } from './routes/features.$slug'
 import { Route as ReviewsIndexRouteImport } from './routes/reviews.index'
 import { Route as ReviewsSlugRouteImport } from './routes/reviews.$slug'
 import { Route as AdminBlogsIdRouteImport } from './routes/admin.blogs.$id'
 import { Route as AdminBlogsNewRouteImport } from './routes/admin.blogs.new'
+import { Route as EsportsTeamsSlugRouteImport } from './routes/esports.teams.$slug'
+import { Route as EsportsTournamentsSlugRouteImport } from './routes/esports.tournaments.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -100,6 +104,16 @@ const CategorySlugRoute = CategorySlugRouteImport.update({
   path: '/category/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EsportsIndexRoute = EsportsIndexRouteImport.update({
+  id: '/esports/',
+  path: '/esports/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EsportsSlugRoute = EsportsSlugRouteImport.update({
+  id: '/esports/$slug',
+  path: '/esports/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FeaturesIndexRoute = FeaturesIndexRouteImport.update({
   id: '/features/',
   path: '/features/',
@@ -130,6 +144,16 @@ const AdminBlogsNewRoute = AdminBlogsNewRouteImport.update({
   path: '/admin/blogs/new',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EsportsTeamsSlugRoute = EsportsTeamsSlugRouteImport.update({
+  id: '/esports/teams/$slug',
+  path: '/esports/teams/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EsportsTournamentsSlugRoute = EsportsTournamentsSlugRouteImport.update({
+  id: '/esports/tournaments/$slug',
+  path: '/esports/tournaments/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -145,13 +169,17 @@ export interface FileRoutesByFullPath {
   '/author/$slug': typeof AuthorSlugRoute
   '/blogs/$slug': typeof BlogsSlugRoute
   '/category/$slug': typeof CategorySlugRoute
+  '/esports/$slug': typeof EsportsSlugRoute
   '/features/$slug': typeof FeaturesSlugRoute
   '/reviews/$slug': typeof ReviewsSlugRoute
   '/blogs/': typeof BlogsIndexRoute
+  '/esports/': typeof EsportsIndexRoute
   '/features/': typeof FeaturesIndexRoute
   '/reviews/': typeof ReviewsIndexRoute
   '/admin/blogs/$id': typeof AdminBlogsIdRoute
   '/admin/blogs/new': typeof AdminBlogsNewRoute
+  '/esports/teams/$slug': typeof EsportsTeamsSlugRoute
+  '/esports/tournaments/$slug': typeof EsportsTournamentsSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -167,13 +195,17 @@ export interface FileRoutesByTo {
   '/author/$slug': typeof AuthorSlugRoute
   '/blogs/$slug': typeof BlogsSlugRoute
   '/category/$slug': typeof CategorySlugRoute
+  '/esports/$slug': typeof EsportsSlugRoute
   '/features/$slug': typeof FeaturesSlugRoute
   '/reviews/$slug': typeof ReviewsSlugRoute
   '/blogs': typeof BlogsIndexRoute
+  '/esports': typeof EsportsIndexRoute
   '/features': typeof FeaturesIndexRoute
   '/reviews': typeof ReviewsIndexRoute
   '/admin/blogs/$id': typeof AdminBlogsIdRoute
   '/admin/blogs/new': typeof AdminBlogsNewRoute
+  '/esports/teams/$slug': typeof EsportsTeamsSlugRoute
+  '/esports/tournaments/$slug': typeof EsportsTournamentsSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -190,13 +222,17 @@ export interface FileRoutesById {
   '/author/$slug': typeof AuthorSlugRoute
   '/blogs/$slug': typeof BlogsSlugRoute
   '/category/$slug': typeof CategorySlugRoute
+  '/esports/$slug': typeof EsportsSlugRoute
   '/features/$slug': typeof FeaturesSlugRoute
   '/reviews/$slug': typeof ReviewsSlugRoute
   '/blogs/': typeof BlogsIndexRoute
+  '/esports/': typeof EsportsIndexRoute
   '/features/': typeof FeaturesIndexRoute
   '/reviews/': typeof ReviewsIndexRoute
   '/admin/blogs/$id': typeof AdminBlogsIdRoute
   '/admin/blogs/new': typeof AdminBlogsNewRoute
+  '/esports/teams/$slug': typeof EsportsTeamsSlugRoute
+  '/esports/tournaments/$slug': typeof EsportsTournamentsSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -214,13 +250,17 @@ export interface FileRouteTypes {
     | '/author/$slug'
     | '/blogs/$slug'
     | '/category/$slug'
+    | '/esports/$slug'
     | '/features/$slug'
     | '/reviews/$slug'
     | '/blogs/'
+    | '/esports/'
     | '/features/'
     | '/reviews/'
     | '/admin/blogs/$id'
     | '/admin/blogs/new'
+    | '/esports/teams/$slug'
+    | '/esports/tournaments/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -236,13 +276,17 @@ export interface FileRouteTypes {
     | '/author/$slug'
     | '/blogs/$slug'
     | '/category/$slug'
+    | '/esports/$slug'
     | '/features/$slug'
     | '/reviews/$slug'
     | '/blogs'
+    | '/esports'
     | '/features'
     | '/reviews'
     | '/admin/blogs/$id'
     | '/admin/blogs/new'
+    | '/esports/teams/$slug'
+    | '/esports/tournaments/$slug'
   id:
     | '__root__'
     | '/'
@@ -258,13 +302,17 @@ export interface FileRouteTypes {
     | '/author/$slug'
     | '/blogs/$slug'
     | '/category/$slug'
+    | '/esports/$slug'
     | '/features/$slug'
     | '/reviews/$slug'
     | '/blogs/'
+    | '/esports/'
     | '/features/'
     | '/reviews/'
     | '/admin/blogs/$id'
     | '/admin/blogs/new'
+    | '/esports/teams/$slug'
+    | '/esports/tournaments/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -281,13 +329,17 @@ export interface RootRouteChildren {
   AuthorSlugRoute: typeof AuthorSlugRoute
   BlogsSlugRoute: typeof BlogsSlugRoute
   CategorySlugRoute: typeof CategorySlugRoute
+  EsportsSlugRoute: typeof EsportsSlugRoute
   FeaturesSlugRoute: typeof FeaturesSlugRoute
   ReviewsSlugRoute: typeof ReviewsSlugRoute
   BlogsIndexRoute: typeof BlogsIndexRoute
+  EsportsIndexRoute: typeof EsportsIndexRoute
   FeaturesIndexRoute: typeof FeaturesIndexRoute
   ReviewsIndexRoute: typeof ReviewsIndexRoute
   AdminBlogsIdRoute: typeof AdminBlogsIdRoute
   AdminBlogsNewRoute: typeof AdminBlogsNewRoute
+  EsportsTeamsSlugRoute: typeof EsportsTeamsSlugRoute
+  EsportsTournamentsSlugRoute: typeof EsportsTournamentsSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -390,6 +442,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CategorySlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/esports/': {
+      id: '/esports/'
+      path: '/esports'
+      fullPath: '/esports/'
+      preLoaderRoute: typeof EsportsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/esports/$slug': {
+      id: '/esports/$slug'
+      path: '/esports/$slug'
+      fullPath: '/esports/$slug'
+      preLoaderRoute: typeof EsportsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/features/': {
       id: '/features/'
       path: '/features'
@@ -432,6 +498,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminBlogsNewRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/esports/teams/$slug': {
+      id: '/esports/teams/$slug'
+      path: '/esports/teams/$slug'
+      fullPath: '/esports/teams/$slug'
+      preLoaderRoute: typeof EsportsTeamsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/esports/tournaments/$slug': {
+      id: '/esports/tournaments/$slug'
+      path: '/esports/tournaments/$slug'
+      fullPath: '/esports/tournaments/$slug'
+      preLoaderRoute: typeof EsportsTournamentsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -449,13 +529,17 @@ const rootRouteChildren: RootRouteChildren = {
   AuthorSlugRoute: AuthorSlugRoute,
   BlogsSlugRoute: BlogsSlugRoute,
   CategorySlugRoute: CategorySlugRoute,
+  EsportsSlugRoute: EsportsSlugRoute,
   FeaturesSlugRoute: FeaturesSlugRoute,
   ReviewsSlugRoute: ReviewsSlugRoute,
   BlogsIndexRoute: BlogsIndexRoute,
+  EsportsIndexRoute: EsportsIndexRoute,
   FeaturesIndexRoute: FeaturesIndexRoute,
   ReviewsIndexRoute: ReviewsIndexRoute,
   AdminBlogsIdRoute: AdminBlogsIdRoute,
   AdminBlogsNewRoute: AdminBlogsNewRoute,
+  EsportsTeamsSlugRoute: EsportsTeamsSlugRoute,
+  EsportsTournamentsSlugRoute: EsportsTournamentsSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

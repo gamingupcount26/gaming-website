@@ -40,3 +40,11 @@ describe("Features", () => {
  test("five stories per page and pages differ", () => { const a=discoverFeatures(features,{page:1}),b=discoverFeatures(features,{page:2}); assert.equal(a.items.length,5); assert.notEqual(a.items[0]?.id,b.items[0]?.id); });
  test("search matches title or excerpt", () => { const r=discoverFeatures(features,{q:"esports"}); assert.ok(r.total>0); assert.ok(r.all.every(f=>`${f.title} ${f.excerpt} ${f.category}`.toLowerCase().includes("esports"))); });
 });
+
+import { discoverEsports, esportsArticles, matchesFor, rankedTeams } from "../core/esports";
+describe("Esports", () => {
+  test("filters by category and region together", () => { const r=discoverEsports(esportsArticles,{category:"Tournaments",region:"International"}); assert.ok(r.total>0); assert.ok(r.all.every(a=>a.category==="Tournaments"&&a.region==="International")); });
+  test("pages five at a time without overlap", () => { const a=discoverEsports(esportsArticles,{page:1}),b=discoverEsports(esportsArticles,{page:2}); assert.equal(a.items.length,5); assert.ok(!b.items.some(x=>a.items.includes(x))); });
+  test("searches by game", () => { const r=discoverEsports(esportsArticles,{q:"valorant"}); assert.ok(r.total>0); assert.ok(r.all.every(a=>a.game==="Valorant")); });
+  test("ranks five PH teams and filters matches by region", () => { assert.deepEqual(rankedTeams().map(t=>t.ranking),[1,2,3,4,5]); assert.ok(matchesFor("Southeast Asia").every(m=>m.region==="Southeast Asia")); });
+});
