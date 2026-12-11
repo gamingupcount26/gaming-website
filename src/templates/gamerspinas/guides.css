@@ -45,3 +45,65 @@
   }
 }
 
+
+/* Guides hero: the supplied animated banner, shown whole across the full width. */
+.gp-guides-page .gp-features-hero .gp-features-checkers { display: none; }
+.gp-guides-page .gp-guides-hero-picture { display: block; }
+.gp-guides-page .gp-guides-hero-band { mask-image: none; animation: none; }
+@media (min-width: 641px) {
+  .gp-guides-page .gp-features-hero {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: auto;
+  }
+  .gp-guides-page .gp-guides-hero-picture {
+    flex: 0 0 100%;
+    width: 100%;
+  }
+  .gp-guides-page .gp-guides-hero-band {
+    position: static;
+    display: block;
+    width: 100%;
+    height: auto;
+    right: auto;
+    left: auto;
+    top: auto;
+    max-width: none;
+    aspect-ratio: 719 / 237;
+    object-fit: contain;
+    object-position: center;
+  }
+  .gp-guides-page .gp-guides-hero-copy {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+@media (max-width: 640px) {
+  .gp-guides-page .gp-features-hero {
+    aspect-ratio: auto;
+    min-height: 0;
+    max-height: none;
+    flex-direction: column-reverse;
+  }
+  .gp-guides-page .gp-guides-hero-picture { width: 100%; }
+  .gp-guides-page .gp-guides-hero-band {
+    position: static;
+    display: block;
+    width: 100%;
+    height: clamp(140px, 42vw, 190px);
+    margin-left: 0;
+    aspect-ratio: auto;
+    object-fit: cover;
+    object-position: 50% 42%;
+  }
+  .gp-guides-page .gp-features-hero p { max-width: none; }
+}
