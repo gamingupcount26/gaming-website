@@ -48,3 +48,15 @@ describe("Esports", () => {
   test("searches by game", () => { const r=discoverEsports(esportsArticles,{q:"valorant"}); assert.ok(r.total>0); assert.ok(r.all.every(a=>a.game==="Valorant")); });
   test("ranks five PH teams and filters matches by region", () => { assert.deepEqual(rankedTeams().map(t=>t.ranking),[1,2,3,4,5]); assert.ok(matchesFor("Southeast Asia").every(m=>m.region==="Southeast Asia")); });
 });
+
+import { discoverGuides, guides, guidesInSeries } from "../core/guides";
+describe("Guides", () => {
+  test("category filter", () => { const r=discoverGuides(guides,{category:"Builds"}); assert.ok(r.total>0); assert.ok(r.all.every(g=>g.category==="Builds")); });
+  test("popular sorts by likes, viewed by views, oldest by date", () => {
+    assert.equal(discoverGuides(guides,{sort:"popular"}).items[0]!.likes,Math.max(...guides.map(g=>g.likes)));
+    assert.equal(discoverGuides(guides,{sort:"viewed"}).items[0]!.views,Math.max(...guides.map(g=>g.views)));
+    assert.equal(Date.parse(discoverGuides(guides,{sort:"oldest"}).items[0]!.publishedAt),Math.min(...guides.map(g=>Date.parse(g.publishedAt))));
+  });
+  test("five per page, pages differ", () => { const a=discoverGuides(guides,{page:1}),b=discoverGuides(guides,{page:2}); assert.equal(a.items.length,5); assert.ok(!b.items.some(x=>a.items.includes(x))); });
+  test("series groups guides", () => { assert.ok(guidesInSeries("valorant").length>0); assert.ok(guidesInSeries("valorant").every(g=>g.series==="valorant")); });
+});

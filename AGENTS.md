@@ -14,3 +14,4 @@
 - Keep review data, score tiers and review discovery in the client-safe `src/core/reviews.ts`; /reviews keeps category, score, search, sort and page in URL state, and the global AutoReveal skips /reviews like /blogs so listing sections never fade out.
 - Keep feature stories and their discovery in client-safe `src/core/features.ts`; /features keeps category, search, sort and page in URL state and is skipped by AutoReveal like /reviews.
 - Keep esports articles, matches, teams and tournaments in client-safe `src/core/esports.ts`; /esports keeps category, region, search and page in URL state, an empty region means all regions, and AutoReveal skips /esports.
+- Keep guides, guide series and their discovery in client-safe `src/core/guides.ts`; /guides keeps category, search, sort and page in URL state ("popular" = likes, "viewed" = views), and AutoReveal skips /guides.

@@ -14,7 +14,7 @@ export function AutoReveal() {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    if (pathname.startsWith("/blogs") || pathname.startsWith("/reviews") || pathname.startsWith("/features") || pathname.startsWith("/esports") || pathname.startsWith("/admin/blogs")) return;
+    if (pathname.startsWith("/blogs") || pathname.startsWith("/reviews") || pathname.startsWith("/features") || pathname.startsWith("/esports") || pathname.startsWith("/guides") || pathname.startsWith("/admin/blogs")) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const observed = new WeakSet<Element>();
