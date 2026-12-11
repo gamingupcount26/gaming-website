@@ -48,7 +48,9 @@ const seeds: Seed[] = [
   ["skull-and-bones", "Skull and Bones Review", "Games", "PC, PS5, Xbox", arena.url, 5.9, "2024-11-02", 9, 2600, "Ship combat is fun in bursts, but the rest of the pirate fantasy feels thin.", ["Fun naval battles", "Good ship customisation"], ["Repetitive missions", "Little to do on land"]],
 ];
 
-export const SAMPLE_REVIEW_NOTE = "Sample review · scores and text are placeholders, not a verified GamersPinas verdict";
+export let SAMPLE_REVIEW_NOTE = "Sample review · scores and text are placeholders, not a verified GamersPinas verdict";
+/** Hide the sample label once real published content replaces the samples. */
+export function markLiveREVIEW() { SAMPLE_REVIEW_NOTE = ""; }
 export const reviews: Review[] = seeds.map(([slug, title, category, platform, image, score, date, read, views, excerpt, pros, cons], i) => ({
   id: `review-${i + 1}`, slug, title, excerpt, featuredImage: image, category, platform, author: "GamersPinas Staff",
   publishedAt: `${date}T09:00:00Z`, updatedAt: `${date}T09:00:00Z`, score, readTime: read, views,

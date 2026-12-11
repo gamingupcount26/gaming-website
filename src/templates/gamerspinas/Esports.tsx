@@ -104,7 +104,7 @@ export function EsportsPage() {
 
     <section className="gp-reviews-main"><div className="gp-wrap gp-features-layout gp-es-layout">
       <div id="esports-grid">
-        <p className="gp-review-sample">{SAMPLE_ESPORTS_NOTE}</p>
+        {SAMPLE_ESPORTS_NOTE && <p className="gp-review-sample">{SAMPLE_ESPORTS_NOTE}</p>}
         {!lead ? <div className="gp-news-empty"><h2 className="gp-display">NO STORIES FOUND</h2><p>Try another category, region or search.</p><button className="gp-button" onClick={() => { setQ(""); navigate({ to: ".", search: {} }); }}>Clear filters</button></div> : <>
           <EsportsArticleCard a={lead} lead />
           <div className="gp-features-grid">{smalls.map((a) => <EsportsArticleCard key={a.id} a={a} />)}</div>
@@ -139,7 +139,7 @@ export function EsportsArticleView({ a }: { a: EsportsArticle }) {
   return <DetailShell>
     <div className="gp-article-meta"><span className="gp-badge">{a.badge}</span><span className="gp-meta">{fmt(a.publishedAt)} · {a.game} · {a.readTime} min read</span></div>
     <h1 className="gp-display">{a.title}</h1><p className="gp-article-deck">{a.excerpt}</p>
-    <p className="gp-demo-note">{SAMPLE_ESPORTS_NOTE}</p>
+    {SAMPLE_ESPORTS_NOTE && <p className="gp-demo-note">{SAMPLE_ESPORTS_NOTE}</p>}
     <img className="gp-article-cover" src={a.featuredImage} alt={a.title} width={1280} height={720} fetchPriority="high" />
     <div className="gp-article-body">{a.content.map((p, i) => <p key={i}>{p}</p>)}
       {t && <p>Part of <Link to="/esports/tournaments/$slug" params={{ slug: t.slug }}>{t.name}</Link>.</p>}</div>
@@ -153,7 +153,7 @@ export function TournamentView({ t }: { t: Tournament }) {
   return <DetailShell>
     <div className="gp-article-meta"><span className={`gp-status gp-status-${t.status}`}>{statusLabel[t.status]}</span><span className="gp-meta">{t.game} · {t.region} · {fmt(t.startDate)} – {fmt(t.endDate)}</span></div>
     <h1 className="gp-display">{t.name}</h1><p className="gp-article-deck">{t.stage}</p>
-    <p className="gp-demo-note">{SAMPLE_ESPORTS_NOTE}</p>
+    {SAMPLE_ESPORTS_NOTE && <p className="gp-demo-note">{SAMPLE_ESPORTS_NOTE}</p>}
     <img className="gp-article-cover" src={t.banner} alt="" width={1280} height={720} fetchPriority="high" />
     <div className="gp-article-body"><p>{t.description}</p></div>
     {list.length > 0 && <><h2 className="gp-display gp-related-title">TOURNAMENT STORIES</h2><div className="gp-features-grid">{list.map((x) => <EsportsArticleCard key={x.id} a={x} />)}</div></>}
@@ -163,7 +163,7 @@ export function TeamView({ team }: { team: Team }) {
   const list = articlesForTeam(team);
   return <DetailShell>
     <div className="gp-team-head"><TeamLogo team={team} /><div><h1 className="gp-display">{team.name}</h1><p className="gp-meta">{team.region} · {team.games.join(", ")}</p></div></div>
-    <p className="gp-demo-note">{SAMPLE_ESPORTS_NOTE}</p>
+    {SAMPLE_ESPORTS_NOTE && <p className="gp-demo-note">{SAMPLE_ESPORTS_NOTE}</p>}
     <div className="gp-article-body"><p>Illustrative ranking: #{team.ranking} ({team.rankingMovement === 0 ? "no change" : `${team.rankingMovement > 0 ? "+" : ""}${team.rankingMovement}`}). Verified rosters, results and rankings will appear here once connected to a trusted source.</p></div>
     {list.length > 0 && <><h2 className="gp-display gp-related-title">TEAM STORIES</h2><div className="gp-features-grid">{list.map((x) => <EsportsArticleCard key={x.id} a={x} />)}</div></>}
   </DetailShell>;

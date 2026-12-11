@@ -71,7 +71,7 @@ export function GuidesPage() {
 
     <section className="gp-reviews-main"><div className="gp-wrap gp-features-layout gp-es-layout">
       <div id="guides-grid">
-        <p className="gp-review-sample">{SAMPLE_GUIDE_NOTE}</p>
+        {SAMPLE_GUIDE_NOTE && <p className="gp-review-sample">{SAMPLE_GUIDE_NOTE}</p>}
         {!leadItem && smalls.length === 0 ? <div className="gp-news-empty"><h2 className="gp-display">NO GUIDES FOUND</h2><p>Try another category or search.</p><button className="gp-button" onClick={() => { setQ(""); navigate({ to: ".", search: {} }); }}>Clear filters</button></div> : <>
           {leadItem && <GuideCard g={leadItem} lead />}
           <div className="gp-features-grid">{smalls.map((g) => <GuideCard key={g.id} g={g} />)}</div>
@@ -107,7 +107,7 @@ export function GuideArticle({ g }: { g: Guide }) {
   return <Shell>
     <div className="gp-article-meta"><span className="gp-badge">{g.category}</span><span className="gp-meta">{fmt(g.publishedAt)} · {g.game} · By {g.author} · {g.readTime} min read</span></div>
     <h1 className="gp-display">{g.title}</h1><p className="gp-article-deck">{g.excerpt}</p>
-    <p className="gp-demo-note">{SAMPLE_GUIDE_NOTE}</p>
+    {SAMPLE_GUIDE_NOTE && <p className="gp-demo-note">{SAMPLE_GUIDE_NOTE}</p>}
     <img className="gp-article-cover" src={g.featuredImage} alt={g.title} width={1280} height={720} fetchPriority="high" />
     <div className="gp-article-body">{g.content.map((p, i) => <p key={i}>{p}</p>)}{s && <p>Part of the <Link to="/guides/series/$slug" params={{ slug: s.slug }}>{s.name} guide series</Link>.</p>}</div>
     <div className="gp-article-sharing"><button className="gp-button" onClick={() => { navigator.clipboard?.writeText(window.location.href); setCopied(true); }}>{copied ? "Link copied" : "Copy guide link"}</button></div>
@@ -119,7 +119,7 @@ export function SeriesView({ s }: { s: GuideSeries }) {
   return <Shell>
     <div className="gp-article-meta"><span className="gp-badge">Guide Series</span></div>
     <h1 className="gp-display">{s.name}</h1><p className="gp-article-deck">{s.description}</p>
-    <p className="gp-demo-note">{SAMPLE_GUIDE_NOTE}</p>
+    {SAMPLE_GUIDE_NOTE && <p className="gp-demo-note">{SAMPLE_GUIDE_NOTE}</p>}
     <img className="gp-article-cover" src={s.image} alt="" width={1280} height={720} fetchPriority="high" />
     <h2 className="gp-display gp-related-title">GUIDES IN THIS SERIES</h2>
     <div className="gp-features-grid">{guidesInSeries(s.slug).map((x) => <GuideCard key={x.id} g={x} />)}</div>

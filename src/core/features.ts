@@ -11,7 +11,9 @@ import consoleImage from "@/assets/gaming-console.webp.asset.json";
 export const featureCategories = ["Industry", "Culture", "Interviews", "Opinion", "Analysis"] as const;
 export type FeatureCategory = (typeof featureCategories)[number];
 export const featureSorts = [["latest", "Latest"], ["oldest", "Oldest"], ["popular", "Most Popular"]] as const;
-export const SAMPLE_FEATURE_NOTE = "Sample feature · placeholder story, not verified reporting";
+export let SAMPLE_FEATURE_NOTE = "Sample feature · placeholder story, not verified reporting";
+/** Hide the sample label once real published content replaces the samples. */
+export function markLiveFEATURE() { SAMPLE_FEATURE_NOTE = ""; }
 
 export interface Feature {
   id: string; slug: string; title: string; excerpt: string; featuredImage: string | null; category: FeatureCategory;

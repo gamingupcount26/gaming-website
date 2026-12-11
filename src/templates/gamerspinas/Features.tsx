@@ -71,7 +71,7 @@ export function FeaturesPage() {
 
     <section className="gp-reviews-main"><div className="gp-wrap gp-features-layout">
       <div id="features-grid">
-        <p className="gp-review-sample">{SAMPLE_FEATURE_NOTE}</p>
+        {SAMPLE_FEATURE_NOTE && <p className="gp-review-sample">{SAMPLE_FEATURE_NOTE}</p>}
         {result.total === 0 && !showLead ? <div className="gp-news-empty"><h2 className="gp-display">NO FEATURES FOUND</h2><p>Try another category or search.</p><button className="gp-button" onClick={() => { setQ(""); navigate({ to: ".", search: {} }); }}>Clear filters</button></div> : <>
           {leadItem && <FeatureCard f={leadItem} lead />}
           <div className="gp-features-grid">{smalls.map((f) => <FeatureCard key={f.id} f={f} />)}</div>
@@ -119,7 +119,7 @@ export function FeatureArticle({ feature }: { feature: Feature }) {
     <div className="gp-article-meta"><span className="gp-badge">{feature.category}</span><span className="gp-meta">{fmt(feature.publishedAt)} · By {feature.author} · {feature.readTime} min read</span></div>
     <h1 className="gp-display">{feature.title}</h1>
     <p className="gp-article-deck">{feature.excerpt}</p>
-    <p className="gp-demo-note">{SAMPLE_FEATURE_NOTE}</p>
+    {SAMPLE_FEATURE_NOTE && <p className="gp-demo-note">{SAMPLE_FEATURE_NOTE}</p>}
     {feature.featuredImage && <img className="gp-article-cover" src={feature.featuredImage} alt={feature.title} width={1200} height={675} fetchPriority="high" />}
     <div className="gp-article-body"><h2>Introduction</h2>{feature.content.map((p, i) => <p key={i}>{p}</p>)}</div>
     <div className="gp-article-sharing">

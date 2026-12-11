@@ -1,4 +1,6 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { Brand } from "@/templates/gamerspinas/Shared";
+import "@/templates/gamerspinas/admin.css";
 import { useState } from "react";
 import { Eye, EyeOff, Loader2 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
@@ -6,8 +8,8 @@ import { supabase } from "@/lib/supabase";
 export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
-      { title: "Sign In - Upcount Online Admin" },
-      { name: "description", content: "Sign in to your Upcount Online admin account." },
+      { title: "Admin Sign In — GamersPinas" },
+      { name: "description", content: "Sign in to manage GamersPinas content." },
     ],
   }),
   component: AuthPage,
@@ -40,7 +42,7 @@ function AuthPage() {
         if (data.session) {
           navigate({ to: "/admin/dashboard" });
         } else {
-          setMessage("Account created. You can sign in now.");
+          setMessage("Account created. Check your email to confirm it, then sign in.");
           setIsSignUp(false);
         }
       } else {
@@ -89,103 +91,28 @@ function AuthPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-cream px-4">
-      <div className="w-full max-w-md">
-        <div className="text-center mb-8">
-          <h1 className="text-3xl font-semibold tracking-tight text-foreground">Upcount Online</h1>
-          <p className="mt-2 text-muted-foreground">
-            {isSignUp ? "Create your admin account" : "Sign in to your admin account"}
-          </p>
-        </div>
-
-        <div className="rounded-2xl border border-border bg-card p-8 shadow-sm">
-          {error && (
-            <div className="mb-4 rounded-lg bg-destructive/10 px-4 py-3 text-sm text-destructive">
-              {error}
+    <div className="gp-page gp-admin gp-auth">
+      <div className="gp-admin-card gp-auth-card">
+        <Link to="/" aria-label="GamersPinas home"><Brand /></Link>
+        <h1 className="gp-display">{isSignUp ? "CREATE ACCOUNT" : "ADMIN SIGN IN"}</h1>
+        <p>{isSignUp ? "Create an account, then ask the site owner to grant it admin access." : "Sign in to publish and manage GamersPinas content."}</p>
+        {error && <p className="gp-admin-alert" role="alert">{error}</p>}
+        {message && <p className="gp-admin-ok" role="status">{message}</p>}
+        <form onSubmit={handleSubmit}>
+          <label className="gp-field"><span>Email</span>
+            <input id="email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} required placeholder="you@gamerspinas.com" />
+          </label>
+          <label className="gp-field"><span>Password</span>
+            <div className="gp-pw">
+              <input id="password" type={showPassword ? "text" : "password"} autoComplete={isSignUp ? "new-password" : "current-password"} value={password} onChange={(e) => setPassword(e.target.value)} required minLength={6} placeholder="At least 6 characters" />
+              <button type="button" aria-label={showPassword ? "Hide password" : "Show password"} onClick={() => setShowPassword(!showPassword)}>{showPassword ? <EyeOff size={16} /> : <Eye size={16} />}</button>
             </div>
-          )}
-          {message && (
-            <div className="mb-4 rounded-lg bg-primary/10 px-4 py-3 text-sm text-primary">
-              {message}
-            </div>
-          )}
-
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-              <label
-                htmlFor="email"
-                className="block text-sm font-medium text-card-foreground mb-1.5"
-              >
-                Email
-              </label>
-              <input
-                id="email"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
-                placeholder="admin@upcountonline.com"
-              />
-            </div>
-
-            <div>
-              <label
-                htmlFor="password"
-                className="block text-sm font-medium text-card-foreground mb-1.5"
-              >
-                Password
-              </label>
-              <div className="relative">
-                <input
-                  id="password"
-                  type={showPassword ? "text" : "password"}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  required
-                  minLength={6}
-                  className="w-full rounded-xl border border-border bg-background px-4 py-3 pr-12 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
-                  placeholder="Enter your password"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-                >
-                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                </button>
-              </div>
-            </div>
-
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full rounded-xl bg-primary px-4 py-3 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
-            >
-              {loading && <Loader2 className="h-4 w-4 animate-spin" />}
-              {isSignUp ? "Create Account" : "Sign In"}
-            </button>
-          </form>
-
-          <div className="mt-6 text-center">
-            <button
-              onClick={() => {
-                setIsSignUp(!isSignUp);
-                setError("");
-                setMessage("");
-              }}
-              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-            >
-              {isSignUp ? "Already have an account? Sign in" : "Need an account? Sign up"}
-            </button>
-          </div>
-        </div>
-
-        <p className="mt-8 text-center text-sm text-muted-foreground">
-          <a href="/" className="hover:text-foreground transition-colors">
-            &larr; Back to Upcount Online
-          </a>
-        </p>
+          </label>
+          <button type="submit" disabled={loading} className="gp-button">{loading && <Loader2 size={16} className="gp-spin" />}{isSignUp ? "Create account" : "Sign in"}</button>
+        </form>
+        <button className="gp-auth-switch" onClick={() => { setIsSignUp(!isSignUp); setError(""); setMessage(""); }}>
+          {isSignUp ? "Already have an account? Sign in" : "Need an account? Create one"}
+        </button>
       </div>
     </div>
   );

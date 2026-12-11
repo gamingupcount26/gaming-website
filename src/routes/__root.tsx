@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { supabase } from "@/lib/supabase";
 import { AutoReveal } from "@/components/AutoReveal";
+import { ensureCms } from "@/core/cms";
 import { CookieConsent } from "@/components/CookieConsent";
 import { ThemeTokens } from "@/core/theme";
 
@@ -78,6 +79,8 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  // Published admin content replaces section samples before any page renders (cached for a minute).
+  beforeLoad: () => ensureCms(),
   head: () => ({
     meta: [
       { charSet: "utf-8" },

@@ -1,6 +1,6 @@
 // Custom Supabase client pointing at the project's content database.
 // Import like this: import { supabase } from "@/lib/supabase";
-import { createClient } from "@supabase/supabase-js";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 
 export const SUPABASE_URL = "https://swqoommlbfwirliohivp.supabase.co";
@@ -51,3 +51,6 @@ export const supabase = new Proxy({} as ReturnType<typeof createSupabaseClient>,
     return Reflect.get(_supabase, prop, receiver);
   },
 });
+
+/** Untyped view of the content database: its schema (section/details columns) differs from the generated Cloud types. */
+export const contentDb = supabase as unknown as SupabaseClient;

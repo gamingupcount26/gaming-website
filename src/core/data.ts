@@ -4,7 +4,7 @@
  * All Supabase access for public pages lives here. Templates never import
  * this file; routes/hooks call it and pass plain data to templates.
  */
-import { supabase } from "@/lib/supabase";
+import { supabase, contentDb } from "@/lib/supabase";
 import { unpackBlogTheme } from "@/lib/blog-theme-storage";
 import { slugify, BUSINESS_CATEGORIES } from "@/lib/utils";
 import type { Author, Category, Post } from "./contracts";
@@ -65,10 +65,10 @@ export function toAuthors(posts: Post[]): Author[] {
 }
 
 export async function getPublishedPosts(limit = 50): Promise<Post[]> {
-  const { data } = await supabase
+  const { data } = await contentDb
     .from("blogs")
     .select(useGamingSamples() ? "*" : LIST_FIELDS)
-    .eq("status", "published")
+    .eq("status", "published").eq("section", "news")
     .order("published_at", { ascending: false })
     .limit(limit);
   return asPosts(data).length ? asPosts(data) : useGamingSamples() ? samplePosts.slice(0, limit) : [];
@@ -95,10 +95,10 @@ export async function getBlogListing(params: {
   category?: string;
   limit?: number;
 }) {
-  let q = supabase
+  let q = contentDb
     .from("blogs")
     .select(useGamingSamples() ? "*" : LIST_FIELDS)
-    .eq("status", "published")
+    .eq("status", "published").eq("section", "news")
     .order("published_at", { ascending: false });
 
   if (params.category) q = q.eq("category", params.category);
@@ -112,11 +112,11 @@ export async function getBlogListing(params: {
 
 export async function getArticle(slug: string): Promise<Post | null> {
   if (useGamingSamples() && slug.startsWith("demo-")) return samplePosts.find(p => p.slug === slug) ?? null;
-  const { data } = await supabase
+  const { data } = await contentDb
     .from("blogs")
     .select("*")
     .eq("slug", slug)
-    .eq("status", "published")
+    .eq("status", "published").eq("section", "news")
     .single();
   return asPosts(data ? [data] : [])[0] ?? null;
 }
@@ -132,20 +132,20 @@ export async function incrementViewCount(blogId: string) {
 
 export async function getRelatedPosts(post: Post, limit = 3): Promise<Post[]> {
   if (isSamplePost(post)) return samplePosts.filter(p => p.id !== post.id).slice(0, limit);
-  const { data: related } = await supabase
+  const { data: related } = await contentDb
     .from("blogs")
     .select(useGamingSamples() ? "*" : LIST_FIELDS)
-    .eq("status", "published")
+    .eq("status", "published").eq("section", "news")
     .eq("category", post.category)
     .neq("id", post.id)
     .limit(limit);
 
   let suggestions = asPosts(related);
   if (suggestions.length < limit) {
-    const { data: latest } = await supabase
-      .from("blogs")
+    const { data: latest } = await contentDb
+    .from("blogs")
       .select(useGamingSamples() ? "*" : LIST_FIELDS)
-      .eq("status", "published")
+      .eq("status", "published").eq("section", "news")
       .neq("id", post.id)
       .order("published_at", { ascending: false })
       .limit(limit * 2);

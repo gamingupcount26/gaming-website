@@ -76,7 +76,7 @@ export function ReviewsPage() {
     <section className="gp-reviews-main">
       <div className="gp-wrap gp-reviews-layout">
         <div id="reviews-grid">
-          <p className="gp-review-sample">{SAMPLE_REVIEW_NOTE}</p>
+          {SAMPLE_REVIEW_NOTE && <p className="gp-review-sample">{SAMPLE_REVIEW_NOTE}</p>}
           {result.total === 0 ? <div className="gp-news-empty"><h2 className="gp-display">NO REVIEWS FOUND</h2><p>Try another category, score or search.</p><button className="gp-button" onClick={() => { setQ(""); navigate({ to: ".", search: {} }); }}>Clear filters</button></div>
             : <div className="gp-reviews-grid">{result.reviews.map((r) => <ReviewCard key={r.id} review={r} />)}</div>}
           {result.pages > 1 && <nav className="gp-news-pagination" aria-label="Reviews pagination">
@@ -117,7 +117,7 @@ export function ReviewArticle({ review }: { review: Review }) {
     <div className="gp-article-meta"><span className="gp-badge">{review.category}</span><span className="gp-meta">{fmt(review.publishedAt)} · By {review.author} · {review.readTime} min read · {review.platform}</span></div>
     <h1 className="gp-display">{review.title}</h1>
     <p className="gp-article-deck">{review.excerpt}</p>
-    <p className="gp-demo-note">{SAMPLE_REVIEW_NOTE}</p>
+    {SAMPLE_REVIEW_NOTE && <p className="gp-demo-note">{SAMPLE_REVIEW_NOTE}</p>}
     <div className="gp-review-hero-row">{review.featuredImage && <img className="gp-article-cover" src={review.featuredImage} alt={review.title} width={1200} height={675} fetchPriority="high" />}
       <div className="gp-review-scorecard"><ScoreBadge score={review.score} size="lg" /><strong>{scoreLabel(review.score)}</strong></div></div>
     <div className="gp-article-body">

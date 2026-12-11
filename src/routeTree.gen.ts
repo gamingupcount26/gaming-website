@@ -33,8 +33,8 @@ import { Route as NewsIndexRouteImport } from './routes/news.index'
 import { Route as NewsSlugRouteImport } from './routes/news.$slug'
 import { Route as ReviewsIndexRouteImport } from './routes/reviews.index'
 import { Route as ReviewsSlugRouteImport } from './routes/reviews.$slug'
-import { Route as AdminBlogsIdRouteImport } from './routes/admin.blogs.$id'
-import { Route as AdminBlogsNewRouteImport } from './routes/admin.blogs.new'
+import { Route as AdminContentIdRouteImport } from './routes/admin.content.$id'
+import { Route as AdminContentNewRouteImport } from './routes/admin.content.new'
 import { Route as EsportsTeamsSlugRouteImport } from './routes/esports.teams.$slug'
 import { Route as EsportsTournamentsSlugRouteImport } from './routes/esports.tournaments.$slug'
 import { Route as GuidesSeriesSlugRouteImport } from './routes/guides.series.$slug'
@@ -159,14 +159,14 @@ const ReviewsSlugRoute = ReviewsSlugRouteImport.update({
   path: '/reviews/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminBlogsIdRoute = AdminBlogsIdRouteImport.update({
-  id: '/admin/blogs/$id',
-  path: '/admin/blogs/$id',
+const AdminContentIdRoute = AdminContentIdRouteImport.update({
+  id: '/admin/content/$id',
+  path: '/admin/content/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminBlogsNewRoute = AdminBlogsNewRouteImport.update({
-  id: '/admin/blogs/new',
-  path: '/admin/blogs/new',
+const AdminContentNewRoute = AdminContentNewRouteImport.update({
+  id: '/admin/content/new',
+  path: '/admin/content/new',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EsportsTeamsSlugRoute = EsportsTeamsSlugRouteImport.update({
@@ -210,8 +210,8 @@ export interface FileRoutesByFullPath {
   '/guides/': typeof GuidesIndexRoute
   '/news/': typeof NewsIndexRoute
   '/reviews/': typeof ReviewsIndexRoute
-  '/admin/blogs/$id': typeof AdminBlogsIdRoute
-  '/admin/blogs/new': typeof AdminBlogsNewRoute
+  '/admin/content/$id': typeof AdminContentIdRoute
+  '/admin/content/new': typeof AdminContentNewRoute
   '/esports/teams/$slug': typeof EsportsTeamsSlugRoute
   '/esports/tournaments/$slug': typeof EsportsTournamentsSlugRoute
   '/guides/series/$slug': typeof GuidesSeriesSlugRoute
@@ -241,8 +241,8 @@ export interface FileRoutesByTo {
   '/guides': typeof GuidesIndexRoute
   '/news': typeof NewsIndexRoute
   '/reviews': typeof ReviewsIndexRoute
-  '/admin/blogs/$id': typeof AdminBlogsIdRoute
-  '/admin/blogs/new': typeof AdminBlogsNewRoute
+  '/admin/content/$id': typeof AdminContentIdRoute
+  '/admin/content/new': typeof AdminContentNewRoute
   '/esports/teams/$slug': typeof EsportsTeamsSlugRoute
   '/esports/tournaments/$slug': typeof EsportsTournamentsSlugRoute
   '/guides/series/$slug': typeof GuidesSeriesSlugRoute
@@ -273,8 +273,8 @@ export interface FileRoutesById {
   '/guides/': typeof GuidesIndexRoute
   '/news/': typeof NewsIndexRoute
   '/reviews/': typeof ReviewsIndexRoute
-  '/admin/blogs/$id': typeof AdminBlogsIdRoute
-  '/admin/blogs/new': typeof AdminBlogsNewRoute
+  '/admin/content/$id': typeof AdminContentIdRoute
+  '/admin/content/new': typeof AdminContentNewRoute
   '/esports/teams/$slug': typeof EsportsTeamsSlugRoute
   '/esports/tournaments/$slug': typeof EsportsTournamentsSlugRoute
   '/guides/series/$slug': typeof GuidesSeriesSlugRoute
@@ -306,8 +306,8 @@ export interface FileRouteTypes {
     | '/guides/'
     | '/news/'
     | '/reviews/'
-    | '/admin/blogs/$id'
-    | '/admin/blogs/new'
+    | '/admin/content/$id'
+    | '/admin/content/new'
     | '/esports/teams/$slug'
     | '/esports/tournaments/$slug'
     | '/guides/series/$slug'
@@ -337,8 +337,8 @@ export interface FileRouteTypes {
     | '/guides'
     | '/news'
     | '/reviews'
-    | '/admin/blogs/$id'
-    | '/admin/blogs/new'
+    | '/admin/content/$id'
+    | '/admin/content/new'
     | '/esports/teams/$slug'
     | '/esports/tournaments/$slug'
     | '/guides/series/$slug'
@@ -368,8 +368,8 @@ export interface FileRouteTypes {
     | '/guides/'
     | '/news/'
     | '/reviews/'
-    | '/admin/blogs/$id'
-    | '/admin/blogs/new'
+    | '/admin/content/$id'
+    | '/admin/content/new'
     | '/esports/teams/$slug'
     | '/esports/tournaments/$slug'
     | '/guides/series/$slug'
@@ -400,8 +400,8 @@ export interface RootRouteChildren {
   GuidesIndexRoute: typeof GuidesIndexRoute
   NewsIndexRoute: typeof NewsIndexRoute
   ReviewsIndexRoute: typeof ReviewsIndexRoute
-  AdminBlogsIdRoute: typeof AdminBlogsIdRoute
-  AdminBlogsNewRoute: typeof AdminBlogsNewRoute
+  AdminContentIdRoute: typeof AdminContentIdRoute
+  AdminContentNewRoute: typeof AdminContentNewRoute
   EsportsTeamsSlugRoute: typeof EsportsTeamsSlugRoute
   EsportsTournamentsSlugRoute: typeof EsportsTournamentsSlugRoute
   GuidesSeriesSlugRoute: typeof GuidesSeriesSlugRoute
@@ -577,18 +577,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ReviewsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin/blogs/$id': {
-      id: '/admin/blogs/$id'
-      path: '/admin/blogs/$id'
-      fullPath: '/admin/blogs/$id'
-      preLoaderRoute: typeof AdminBlogsIdRouteImport
+    '/admin/content/$id': {
+      id: '/admin/content/$id'
+      path: '/admin/content/$id'
+      fullPath: '/admin/content/$id'
+      preLoaderRoute: typeof AdminContentIdRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin/blogs/new': {
-      id: '/admin/blogs/new'
-      path: '/admin/blogs/new'
-      fullPath: '/admin/blogs/new'
-      preLoaderRoute: typeof AdminBlogsNewRouteImport
+    '/admin/content/new': {
+      id: '/admin/content/new'
+      path: '/admin/content/new'
+      fullPath: '/admin/content/new'
+      preLoaderRoute: typeof AdminContentNewRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/esports/teams/$slug': {
@@ -640,8 +640,8 @@ const rootRouteChildren: RootRouteChildren = {
   GuidesIndexRoute: GuidesIndexRoute,
   NewsIndexRoute: NewsIndexRoute,
   ReviewsIndexRoute: ReviewsIndexRoute,
-  AdminBlogsIdRoute: AdminBlogsIdRoute,
-  AdminBlogsNewRoute: AdminBlogsNewRoute,
+  AdminContentIdRoute: AdminContentIdRoute,
+  AdminContentNewRoute: AdminContentNewRoute,
   EsportsTeamsSlugRoute: EsportsTeamsSlugRoute,
   EsportsTournamentsSlugRoute: EsportsTournamentsSlugRoute,
   GuidesSeriesSlugRoute: GuidesSeriesSlugRoute,

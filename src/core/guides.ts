@@ -14,7 +14,9 @@ export const guideCategoryText: Record<GuideCategory, string> = {
   Builds: "Optimal setups, loadouts, and characters.", "Tips & Tricks": "Quick tips to improve your gameplay.", "Hardware Guides": "Buying guides, setup tips, and more.",
 };
 export const guideSorts = [["latest", "Latest"], ["oldest", "Oldest"], ["popular", "Most Popular"], ["viewed", "Most Viewed"]] as const;
-export const SAMPLE_GUIDE_NOTE = "Sample guide · placeholder content, not a verified walkthrough";
+export let SAMPLE_GUIDE_NOTE = "Sample guide · placeholder content, not a verified walkthrough";
+/** Hide the sample label once real published content replaces the samples. */
+export function markLiveGUIDE() { SAMPLE_GUIDE_NOTE = ""; }
 
 export interface Guide {
   id: string; slug: string; title: string; excerpt: string; featuredImage: string; category: GuideCategory; game: string;

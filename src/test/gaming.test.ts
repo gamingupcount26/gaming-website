@@ -72,3 +72,16 @@ describe("Site search", () => {
     assert.ok(searchSite("valorant", []).some((h) => h.section === "Guides"));
   });
 });
+
+import { textToHtml, htmlToText, htmlToParagraphs, toReview, type CmsRow } from "../core/cms";
+describe("Admin content", () => {
+  test("editor text round-trips paragraphs, headings and images", () => {
+    const text = "First para\n\n## Heading\n\n![Boss](https://x.co/a.png)\n\nLast <b>";
+    assert.equal(htmlToText(textToHtml(text)), text);
+    assert.deepEqual(htmlToParagraphs(textToHtml("A\n\nB")), ["A", "B"]);
+  });
+  test("a published review row maps its score, pros and cons", () => {
+    const r = toReview({ id: "1", section: "reviews", title: "T", slug: "t", excerpt: "e", content: "<p>x</p>", featured_image: null, category: "Games", tags: [], status: "published", is_featured: true, view_count: 3, author_name: null, published_at: "2026-01-01T00:00:00Z", created_at: null, updated_at: null, details: { score: 8.5, pros: ["a"], cons: ["b"], platform: "PC" } } as CmsRow);
+    assert.equal(r.score, 8.5); assert.deepEqual(r.pros, ["a"]); assert.equal(r.platform, "PC"); assert.equal(r.featured, true);
+  });
+});

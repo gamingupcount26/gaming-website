@@ -11,7 +11,9 @@ export const esportsCategories = ["News", "Match Results", "Teams", "Tournaments
 export type EsportsCategory = (typeof esportsCategories)[number];
 export const esportsRegions = ["Philippines", "Southeast Asia", "International"] as const;
 export type EsportsRegion = (typeof esportsRegions)[number];
-export const SAMPLE_ESPORTS_NOTE = "Sample esports coverage · placeholder stories, scores, schedules and rankings — not verified results";
+export let SAMPLE_ESPORTS_NOTE = "Sample esports coverage · placeholder stories, scores, schedules and rankings — not verified results";
+/** Hide the sample label once real published content replaces the samples. */
+export function markLiveESPORTS() { SAMPLE_ESPORTS_NOTE = ""; }
 
 export interface EsportsArticle {
   id: string; slug: string; title: string; excerpt: string; featuredImage: string; category: EsportsCategory; badge: string;
