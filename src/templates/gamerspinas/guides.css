@@ -12,3 +12,36 @@
 .gp-series-name .gp-badge{font-style:italic}
 .gp-series-card .gp-round-arrow{position:absolute;right:14px;bottom:14px;z-index:2}
 .gp-guides-page .gp-features-hero p{max-width:min(340px,28vw)}.gp-guide-cats small{display:block;line-height:1.35}
+
+/* Scroll-linked parallax for the Guides hero banner. */
+@supports (animation-timeline: view()) {
+  .gp-guides-page .gp-features-hero {
+    view-timeline-name: --gp-guides-hero;
+    view-timeline-axis: block;
+  }
+  .gp-guides-page .gp-features-hero > img {
+    animation: gp-guides-hero-parallax linear both;
+    animation-timeline: --gp-guides-hero;
+    animation-range: entry 0% exit 100%;
+  }
+  .gp-guides-page .gp-features-hero-copy {
+    animation: gp-guides-copy-parallax linear both;
+    animation-timeline: --gp-guides-hero;
+    animation-range: entry 0% exit 100%;
+  }
+  @keyframes gp-guides-hero-parallax {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to { transform: translate3d(0, -7%, 0) scale(1.045); }
+  }
+  @keyframes gp-guides-copy-parallax {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(0, -24px, 0); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gp-guides-page .gp-features-hero > img,
+  .gp-guides-page .gp-features-hero-copy {
+    animation: none !important;
+  }
+}
+
