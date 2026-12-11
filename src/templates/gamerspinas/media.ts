@@ -1,5 +1,5 @@
-import hero from "@/assets/hero-header.png.asset.json";
-import heroCollage from "@/assets/hero-collage.png.asset.json";
+import hero from "@/assets/hero-header-v2.png.asset.json";
+import heroCollage from "@/assets/hero-collage-v2.png.asset.json";
 import dragon from "@/assets/gaming-dragon.webp.asset.json";
 import character from "@/assets/gaming-character.webp.asset.json";
 import consoleImage from "@/assets/gaming-console.webp.asset.json";
