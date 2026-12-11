@@ -13,10 +13,10 @@ export const Route = createFileRoute("/blogs/")({
   validateSearch: zodValidator(searchSchema),
   head: () => ({
     meta: [
-      { title: "Blog — Upcount Online" },
-      { name: "description", content: "Short, practical business articles on operations, finance, growth, and the tools that support them." },
-      { property: "og:title", content: "Blog — Upcount Online" },
-      { property: "og:description", content: "Short, practical business articles on operations, finance, growth, and tools." },
+      { title: "News — GamersPinas" },
+      { name: "description", content: "Gaming news, reviews, features, and guides for the Filipino community." },
+      { property: "og:title", content: "News — GamersPinas" },
+      { property: "og:description", content: "The latest stories from the Filipino gaming community." },
       { property: "og:url", content: "/blogs" },
     ],
     links: [{ rel: "canonical", href: "/blogs" }],

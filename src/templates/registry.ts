@@ -10,6 +10,7 @@
 import type { BlogTemplate } from "@/core/contracts";
 import { siteConfig } from "@/config/site";
 import defaultTemplate from "./default";
+import gamerspinasTemplate from "./gamerspinas";
 import editorialTemplate from "./editorial";
 import modernTemplate from "./modern";
 import auroraTemplate from "./aurora";
@@ -25,6 +26,7 @@ import {
 
 export const templates: Record<string, BlogTemplate> = {
   default: defaultTemplate,
+  gamerspinas: gamerspinasTemplate,
   editorial: editorialTemplate,
   modern: modernTemplate,
   aurora: auroraTemplate,

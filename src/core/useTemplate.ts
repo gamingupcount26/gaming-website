@@ -17,7 +17,7 @@ export function useTemplate(preferredId?: string | null): BlogTemplate {
 
   useEffect(() => {
     const override = new URLSearchParams(window.location.search).get("template");
-    setTemplate(resolveTemplate(override || preferredId || undefined));
+    setTemplate(override || preferredId ? resolveTemplate(override || preferredId) : getActiveTemplate());
   }, [preferredId]);
 
   return template;

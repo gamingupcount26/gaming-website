@@ -71,6 +71,13 @@
 }
 
 :root {
+  --gaming-background: oklch(0.135 0 0);
+  --gaming-paper: oklch(0.955 0.008 90);
+  --gaming-accent: oklch(0.918 0.227 126);
+  --gaming-ink: oklch(0.177 0 0);
+  --gaming-white: oklch(0.99 0 0);
+  --gaming-muted: oklch(0.78 0 0);
+  --gaming-line: oklch(0.55 0 0 / 0.4);
   --radius: 0.875rem;
 
   --background: oklch(1 0 0);

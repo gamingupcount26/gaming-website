@@ -82,37 +82,27 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Upcount Online | Digital Ops Partner" },
+      { title: "GamersPinas | Gaming News Philippines" },
       {
         name: "description",
         content:
-          "Upcount Online publishes sharp, well-researched stories, guides and field notes for people who like the details.",
+          "The latest games, esports, releases, and stories from the Filipino gaming community.",
       },
-      { name: "author", content: "Upcount Online" },
-      { property: "og:title", content: "Upcount Online | Digital Ops Partner" },
+      { name: "author", content: "GamersPinas" },
+      { property: "og:title", content: "GamersPinas | Gaming News Philippines" },
       {
         property: "og:description",
         content:
-          "Upcount Online publishes sharp, well-researched stories, guides and field notes for people who like the details.",
+          "The latest games, esports, releases, and stories from the Filipino gaming community.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@upcountonline" },
-      { name: "twitter:title", content: "Upcount Online | Digital Ops Partner" },
+      { name: "twitter:site", content: "@gamerspinas" },
+      { name: "twitter:title", content: "GamersPinas | Gaming News Philippines" },
       {
         name: "twitter:description",
         content:
-          "Upcount Online publishes sharp, well-researched stories, guides and field notes for people who like the details.",
-      },
-      {
-        property: "og:image",
-        content:
-          "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/e1e71efd-b526-49e7-88e8-80325e332b3d/id-preview-78a85903--ec3788a1-e49d-490e-a6cc-9263325fca0d.lovable.app-1780904741053.png",
-      },
-      {
-        name: "twitter:image",
-        content:
-          "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/e1e71efd-b526-49e7-88e8-80325e332b3d/id-preview-78a85903--ec3788a1-e49d-490e-a6cc-9263325fca0d.lovable.app-1780904741053.png",
+          "The latest games, esports, releases, and stories from the Filipino gaming community.",
       },
     ],
     links: [
@@ -120,7 +110,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@300;400;500;600;700;800&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,800;1,900&family=Archivo:wght@600;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap",
       },
       {
         rel: "stylesheet",

@@ -7,7 +7,7 @@
  */
 import logo from "@/assets/upcount-logo.png.asset.json";
 
-export type TemplateId = "default" | "editorial" | "modern";
+export type TemplateId = "default" | "editorial" | "modern" | "gamerspinas";
 
 export interface SiteTheme {
   /** Core colors — CSS color values (any valid CSS color). */
@@ -74,14 +74,14 @@ export interface SiteConfig {
 }
 
 export const siteConfig: SiteConfig = {
-  name: "Upcount Online",
-  tagline: "Your E-commerce Digital Operations Partner",
+  name: "GamersPinas",
+  tagline: "The Philippines’ home for gaming news",
   description:
-    "We help e-commerce businesses operate smarter, grow efficiently, and stay secure. From marketing analytics and financial management to AI automation and cybersecurity, we provide the expertise and solutions that help businesses run better.",
+    "The latest in games, esports, releases, updates, and the Filipino gaming scene.",
   logo: logo.url,
   favicon: "/favicon.png",
 
-  template: "default",
+  template: "gamerspinas",
 
   contactEmail: "hello@upcountonline.com",
 

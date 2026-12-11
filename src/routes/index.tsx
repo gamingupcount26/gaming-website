@@ -3,19 +3,20 @@ import { useHomePageData } from "@/core/hooks";
 import { useTemplate } from "@/core/useTemplate";
 
 export const Route = createFileRoute("/")({
+  validateSearch: (search: Record<string, unknown>): { category?: string } => ({ category: typeof search["category"] === "string" ? search["category"] : undefined }),
   head: () => ({
     meta: [
-      { title: "Upcount Online | Digital Ops Partner" },
+      { title: "GamersPinas | The Philippines’ Home for Gaming News" },
       {
         name: "description",
         content:
-          "Upcount Online is a business blog. Plain-language notes on operations, finance, and growth for people running small companies.",
+          "The latest in games, esports, releases, updates, and the Filipino gaming scene.",
       },
-      { property: "og:title", content: "Upcount Online | Digital Ops Partner" },
+      { property: "og:title", content: "GamersPinas | The Philippines’ Home for Gaming News" },
       {
         property: "og:description",
         content:
-          "Plain-language notes on operations, finance, and growth for people running small companies.",
+          "The Philippines’ home for gaming news, features, reviews, and guides.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/" },

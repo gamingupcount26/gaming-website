@@ -9,6 +9,11 @@ import { unpackBlogTheme } from "@/lib/blog-theme-storage";
 import { slugify, BUSINESS_CATEGORIES } from "@/lib/utils";
 import type { Author, Category, Post } from "./contracts";
 
+import { samplePosts, filterSamplePosts, isSamplePost } from "./gaming-samples";
+import { siteConfig } from "@/config/site";
+
+const useGamingSamples = () => siteConfig.template === "gamerspinas";
+
 const LIST_FIELDS =
   "id, title, slug, excerpt, featured_image, category, city, published_at, status, tags, author_name, author_role, author_avatar";
 
@@ -30,7 +35,7 @@ export function toCategories(posts: Post[]): Category[] {
     if (!p.category) continue;
     counts.set(p.category, (counts.get(p.category) || 0) + 1);
   }
-  for (const name of BUSINESS_CATEGORIES) {
+  for (const name of (useGamingSamples() ? ["Game Releases", "Updates", "Esports", "Industry", "Reviews", "Guides", "Features"] : BUSINESS_CATEGORIES)) {
     if (!counts.has(name)) counts.set(name, 0);
   }
   return Array.from(counts.entries())
@@ -64,7 +69,7 @@ export async function getPublishedPosts(limit = 50): Promise<Post[]> {
     .eq("status", "published")
     .order("published_at", { ascending: false })
     .limit(limit);
-  return asPosts(data);
+  return asPosts(data).length ? asPosts(data) : useGamingSamples() ? samplePosts.slice(0, limit) : [];
 }
 
 export async function getHomepageData() {
@@ -98,10 +103,13 @@ export async function getBlogListing(params: {
   if (params.query) q = q.or(`title.ilike.%${params.query}%,excerpt.ilike.%${params.query}%`);
 
   const { data } = await q.limit(params.limit ?? 50);
-  return asPosts(data);
+  if (asPosts(data).length || !useGamingSamples()) return asPosts(data);
+  const existing = await getPublishedPosts(1);
+  return existing.some(isSamplePost) ? filterSamplePosts(params.query, params.category).slice(0, params.limit ?? 50) : [];
 }
 
 export async function getArticle(slug: string): Promise<Post | null> {
+  if (useGamingSamples() && slug.startsWith("demo-")) return samplePosts.find(p => p.slug === slug) ?? null;
   const { data } = await supabase
     .from("blogs")
     .select("*")
@@ -112,6 +120,7 @@ export async function getArticle(slug: string): Promise<Post | null> {
 }
 
 export async function incrementViewCount(blogId: string) {
+  if (blogId.startsWith("demo-")) return;
   try {
     await supabase.rpc("increment_view_count", { blog_id: blogId });
   } catch {
@@ -120,6 +129,7 @@ export async function incrementViewCount(blogId: string) {
 }
 
 export async function getRelatedPosts(post: Post, limit = 3): Promise<Post[]> {
+  if (isSamplePost(post)) return samplePosts.filter(p => p.id !== post.id).slice(0, limit);
   const { data: related } = await supabase
     .from("blogs")
     .select(LIST_FIELDS)
