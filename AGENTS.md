@@ -1,5 +1,7 @@
 # Project architecture
 
+- Mount the shared article newsletter dialog in the root layout, keyed by pathname and history entry; every article visit starts a fresh timer without persistent suppression, including back/forward navigation.
+
 - Keep publication visuals in `src/templates/gamerspinas` using the existing BlogTemplate contract so the CMS and routes remain independent.
 - Define gaming colors as semantic tokens in `src/styles.css`; scope publication styles with the `gp-` prefix to avoid affecting admin and other templates.
 - Keep demo articles centralized in `src/core/gaming-samples.ts`; only use them for the gaming template when no published content is available, and visibly identify them as samples.

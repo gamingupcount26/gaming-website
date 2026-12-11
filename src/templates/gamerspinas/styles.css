@@ -40,6 +40,8 @@
 /* Timed article newsletter signup */
 .gp-subscribe-overlay{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:22px;background:rgba(8,12,15,.78);backdrop-filter:blur(5px)}
 .gp-subscribe-modal{position:relative;width:min(100%,480px);padding:38px;background:var(--gaming-paper);color:var(--gaming-ink);border:1px solid color-mix(in oklab,var(--gaming-ink) 18%,transparent);border-radius:12px;box-shadow:0 24px 90px rgba(0,0,0,.38)}
+.gp-subscribe-floating{--gp-lime:var(--gaming-accent);--gp-text:var(--gaming-ink);position:fixed;z-index:1001;top:50%;left:50%;transform:translate(-50%,-50%);width:min(calc(100% - 44px),480px);max-height:calc(100dvh - 44px);overflow-y:auto}
+.gp-subscribe-modal.gp-subscribe-floating form .gp-button svg{transform:none}
 .gp-subscribe-modal .gp-kicker{margin:0 0 14px;color:color-mix(in oklab,var(--gaming-ink) 65%,transparent)}
 .gp-subscribe-modal h2{font-size:clamp(42px,8vw,58px);line-height:.95;padding-right:12px}
 .gp-subscribe-modal>p:not(.gp-kicker):not(.gp-subscribe-status){font-size:14px;line-height:1.55;margin:17px 0 22px;color:color-mix(in oklab,var(--gaming-ink) 78%,transparent)}
