@@ -1,10 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { z } from "zod";
-import { Pencil, Plus, ExternalLink, Trash2, Eye, EyeOff, Search, Star } from "lucide-react";
+import { Pencil, Plus, ExternalLink, Trash2, Eye, EyeOff, Search, Star, Download } from "lucide-react";
 import { AdminShell } from "@/components/AdminShell";
 import { supabase, contentDb } from "@/lib/supabase";
-import { cmsSections, ensureCms, type CmsRow, type CmsSection } from "@/core/cms";
+import { samplePosts } from "@/core/gaming-samples";
+import { cmsSections, ensureCms, importSamples, type CmsRow, type CmsSection } from "@/core/cms";
 
 const searchSchema = z.object({
   section: z.string().optional().catch(undefined),
@@ -67,6 +68,17 @@ function DashboardPage() {
     if (error) return setError(error.message);
     await ensureCms(true); load();
   }
+  const [importing, setImporting] = useState(false);
+  async function addSamples() {
+    if (!window.confirm("Copy all the sample stories from every section into your dashboard as published posts you can edit or delete?")) return;
+    setImporting(true); setError(""); setNotice("");
+    try {
+      const n = await importSamples(samplePosts);
+      setNotice(n ? `Imported ${n} sample posts. Edit or delete them any time.` : "All sample posts are already in your dashboard.");
+      await ensureCms(true); await load();
+    } catch (e) { setError(e instanceof Error ? e.message : "Import failed."); }
+    finally { setImporting(false); }
+  }
   async function remove(r: Row) {
     if (!window.confirm(`Delete "${r.title}"? This can't be undone.`)) return;
     const { error } = await contentDb.from("blogs").delete().eq("id", r.id);
@@ -75,7 +87,7 @@ function DashboardPage() {
   }
 
   return (
-    <AdminShell title="CONTENT" actions={<Link to="/admin/content/new" search={{ section: section || undefined }} className="gp-button"><Plus size={16} /> New {cmsSections.find((s) => s.id === section)?.label.replace(/s$/, "") ?? "content"}</Link>}>
+    <AdminShell title="CONTENT" actions={<div className="gp-admin-headbtns"><button type="button" className="gp-button gp-button-ghost" onClick={addSamples} disabled={importing}><Download size={16} /> {importing ? "Importing…" : "Import sample content"}</button><Link to="/admin/content/new" search={{ section: section || undefined }} className="gp-button"><Plus size={16} /> New {cmsSections.find((s) => s.id === section)?.label.replace(/s$/, "") ?? "content"}</Link></div>}>
       {error && <p className="gp-admin-alert" role="alert">{error}</p>}
       {notice && <p className="gp-admin-ok" role="status">{notice}</p>}
       <div className="gp-admin-tabs" role="tablist" aria-label="Sections">
@@ -104,7 +116,7 @@ function DashboardPage() {
                 <button className="gp-admin-icon is-danger" title="Delete" aria-label={`Delete ${r.title}`} onClick={() => remove(r)}><Trash2 size={15} /></button>
               </div></td>
             </tr>)}
-            {!loading && !shown.length && <tr><td colSpan={6} className="gp-admin-empty">{rows.length ? "Nothing matches these filters." : <>No content yet. <Link to="/admin/content/new" search={{ section: section || undefined }}>Create your first post.</Link></>}</td></tr>}
+            {!loading && !shown.length && <tr><td colSpan={6} className="gp-admin-empty">{rows.length ? "Nothing matches these filters." : <>No content yet. <Link to="/admin/content/new" search={{ section: section || undefined }}>Create your first post</Link> or <button type="button" className="gp-admin-linkbtn" onClick={addSamples}>import the sample content</button>.</>}</td></tr>}
             {loading && <tr><td colSpan={6} className="gp-admin-empty">Loading…</td></tr>}
           </tbody>
         </table>

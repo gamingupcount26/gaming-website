@@ -78,3 +78,6 @@
 .gp-pw{position:relative}.gp-pw button{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--gp-muted);cursor:pointer;padding:6px}
 @media (max-width:960px){.gp-admin-editor{grid-template-columns:1fr}.gp-admin-side{position:static}.gp-admin-user{display:none}}
 @media (max-width:640px){.gp-admin-wrap{width:calc(100% - 28px)}.gp-admin-bar nav{margin-left:0;order:3;width:100%}.gp-admin-bar-inner{padding:10px 0}}
+.gp-admin-linkbtn{background:none;border:0;padding:0;color:#B7FF36;text-decoration:underline;cursor:pointer;font:inherit}
+.gp-admin-headbtns{display:flex;flex-wrap:wrap;gap:10px}
+.gp-admin-headbtns .gp-button-ghost{background:transparent;color:#fff;border:1px solid #B7FF36}

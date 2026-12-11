@@ -12,6 +12,7 @@ import { reviews, markLiveREVIEW, type Review, type ReviewCategory } from "@/cor
 import { features, markLiveFEATURE, type Feature, type FeatureCategory } from "@/core/features";
 import { esportsArticles, markLiveESPORTS, type EsportsArticle, type EsportsCategory, type EsportsRegion } from "@/core/esports";
 import { guides, markLiveGUIDE, type Guide, type GuideCategory } from "@/core/guides";
+import type { Post } from "@/core/contracts";
 import fallbackImage from "@/assets/gaming-arena.webp.asset.json";
 
 export const cmsSections = [
@@ -26,7 +27,7 @@ export type CmsSection = (typeof cmsSections)[number]["id"];
 export interface CmsDetails {
   platform?: string; score?: number; verdict?: string; pros?: string[]; cons?: string[];
   game?: string; region?: string; badge?: string; series?: string; tournament?: string;
-  coverage?: boolean; seriesFeature?: boolean; interview?: boolean; readTime?: number; likes?: number;
+  coverage?: boolean; seriesFeature?: boolean; interview?: boolean; readTime?: number; likes?: number; platforms?: string[];
 }
 export interface CmsRow {
   id: string; section: CmsSection; title: string; slug: string; excerpt: string | null; content: string | null;
@@ -85,6 +86,32 @@ export function toEsports(r: CmsRow): EsportsArticle {
 export function toGuide(r: CmsRow): Guide {
   const d = r.details || {};
   return { ...common(r), featuredImage: r.featured_image || fallbackImage.url, category: r.category as GuideCategory, game: d.game || "", series: d.series || undefined, likes: d.likes || 0 };
+}
+
+/* ---------------- Sample import ---------------- */
+// Snapshot the built-in samples at module load, before ensureCms can swap live rows in.
+const snap = { reviews: [...reviews], features: [...features], esports: [...esportsArticles], guides: [...guides] };
+const paras = (c: string[]) => c.map((t) => `<p>${esc(t)}</p>`).join("\n");
+export function sampleRows(news: Post[]) {
+  const base = (x: { slug: string; title: string; excerpt: string; featuredImage: string | null; category: string; publishedAt: string; featured: boolean; content: string[]; readTime: number }, section: CmsSection, views: number, details: CmsDetails) => ({
+    section, slug: x.slug, title: x.title, excerpt: x.excerpt, content: paras(x.content), featured_image: x.featuredImage, category: x.category,
+    status: "published", is_featured: x.featured, view_count: views, author_name: "GamersPinas Staff", published_at: x.publishedAt, details: { ...details, readTime: x.readTime },
+  });
+  return [
+    ...news.map((p) => ({ section: "news", slug: p.slug, title: p.title, excerpt: p.excerpt, content: p.content ?? null, featured_image: p.featured_image, category: p.category, tags: p.tags ?? [],
+      status: "published", is_featured: !!p.featured, view_count: p.views ?? 0, author_name: p.author_name || "GamersPinas Staff", published_at: p.published_at, details: { platforms: p.platforms ?? [], readTime: p.read_time } })),
+    ...snap.reviews.map((r) => base(r, "reviews", r.views, { platform: r.platform, score: r.score, verdict: r.verdict, pros: r.pros, cons: r.cons })),
+    ...snap.features.map((f) => base(f, "features", f.views, { seriesFeature: !!f.series, interview: !!f.interview })),
+    ...snap.esports.map((a) => base(a, "esports", 0, { game: a.game, region: a.region, badge: a.badge, tournament: a.tournament, coverage: a.coverage })),
+    ...snap.guides.map((g) => base(g, "guides", g.views, { game: g.game, series: g.series, likes: g.likes })),
+  ];
+}
+/** Copy every sample into the content database as editable posts; existing addresses are left untouched. */
+export async function importSamples(news: Post[]): Promise<number> {
+  const rows = sampleRows(news);
+  const { data, error } = await contentDb.from("blogs").upsert(rows, { onConflict: "slug", ignoreDuplicates: true }).select("id");
+  if (error) throw new Error(error.message);
+  return data?.length ?? 0;
 }
 
 let loadedAt = 0;
