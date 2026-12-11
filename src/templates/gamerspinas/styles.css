@@ -7,34 +7,22 @@
 @media(max-width:640px){.gp-wrap{width:calc(100% - 36px)}.gp-header-inner{height:70px;grid-template-columns:1fr auto;gap:12px}.gp-brand{font-size:21px}.gp-header-subscribe{font-size:14px;padding:9px 11px}.gp-header-subscribe svg{display:none}.gp-mobile-toggle{display:block}.gp-header-actions{gap:2px}.gp-nav{display:none;position:absolute;top:70px;left:0;right:0;background:var(--gp-dark);padding:20px;border-top:1px solid var(--gp-line);box-shadow:0 20px 25px color-mix(in oklab,var(--gp-dark) 40%,transparent)}.gp-nav.is-open{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.gp-nav a{text-align:center}.gp-search-panel{top:70px;padding:20px 18px}.gp-hero-inner{display:block;min-height:680px}.gp-hero-copy{padding-top:12px;padding-bottom:0}.gp-hero-eyebrow{font-size:8px;margin-bottom:16px}.gp-hero h1{font-size:clamp(56px,14vw,77px);max-width:350px}.gp-hero-copy p{font-size:12px;margin:17px 0 14px}.gp-hero-copy .gp-button{font-size:16px;padding:12px 16px}.gp-hero-art{width:108%;height:320px;right:-40px;bottom:0;opacity:1}.gp-hero-art:before{background:linear-gradient(180deg,var(--gp-dark),transparent 22%)}.gp-hero-art img{object-position:center 38%}.gp-art-note{display:none}.gp-hero-pixels{left:auto;right:5px;top:155px;transform:scale(.7) skew(-15deg)}.gp-latest{padding:25px 0 30px}.gp-section-top{grid-template-columns:1fr auto;gap:20px;margin-bottom:8px}.gp-section-top h2{font-size:39px}.gp-section-top .gp-text-link{grid-row:1;grid-column:2;margin:0;align-self:end;font-size:14px}.gp-filters{grid-column:1/-1;gap:4px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px}.gp-filters button{font-size:14px;padding:9px 11px}.gp-demo-note{font-size:8px;line-height:1.5;align-items:baseline;margin-top:8px}.gp-latest-grid{grid-template-columns:1fr;gap:20px}.gp-card-lead{min-height:310px}.gp-card-lead h3{font-size:27px}.gp-card-lead .gp-card-copy{left:20px;bottom:20px}.gp-card-lead p{font-size:11px}.gp-secondary-news{gap:12px}.gp-card-compact{grid-template-columns:39% 1fr;gap:14px}.gp-card-compact .gp-card-image{height:96px}.gp-card-compact h3{font-size:16px}.gp-topics{padding:28px 0 30px}.gp-topics-inner{grid-template-columns:1fr;gap:30px}.gp-topics h2{font-size:35px}.gp-topic-links{grid-template-columns:repeat(3,1fr);row-gap:25px}.gp-topic-links a{font-size:16px}.gp-topic-links a:nth-child(4){border:0}.gp-features{padding-top:22px;padding-bottom:40px}.gp-features-grid{gap:28px}.gp-trending{display:block;padding:21px 22px}.gp-trending h2{font-size:40px;margin:0}.gp-trending ol{margin-top:16px}.gp-trending li{padding:12px 0}.gp-trending li a{font-size:14px}.gp-trending>p{position:static;font-size:8px;margin-top:12px}.gp-featured h2{font-size:36px;margin-bottom:27px}.gp-featured-grid{grid-template-columns:1fr;gap:17px}.gp-featured-grid .gp-card-regular{display:grid;grid-template-columns:42% 1fr;min-height:170px}.gp-featured-grid .gp-card-image{height:100%}.gp-featured-grid .gp-card-copy{margin:0;padding:15px 13px}.gp-featured-grid .gp-card h3{font-size:17px}.gp-featured-grid .gp-card p{font-size:10px}.gp-newsletter{padding:29px 0 19px}.gp-newsletter-inner{grid-template-columns:1fr;gap:22px}.gp-newsletter h2{font-size:59px}.gp-newsletter-copy{border:0;padding:0}.gp-newsletter-copy>p:first-child{font-size:12px}.gp-newsletter input{padding:12px;font-size:12px}.gp-news-pixels{top:25px;right:26px;transform:scale(.75) skew(-15deg)}.gp-footer{padding:30px 0 16px}.gp-footer-grid{grid-template-columns:1fr 1fr;gap:30px 20px}.gp-footer-grid>div:first-child{grid-column:1/-1}.gp-footer .gp-brand{font-size:24px}.gp-footer-links{padding-left:0;border:0;gap:14px}.gp-footer-links a{font-size:13px;max-width:115px}.gp-footer-bottom{gap:12px;flex-direction:column;font-size:8px}.gp-page{padding:35px 0 50px}.gp-page .gp-display{font-size:45px}.gp-list-grid{grid-template-columns:1fr;gap:20px}.gp-list-grid .gp-card-image{height:210px}.gp-list-controls .gp-filters{flex-wrap:wrap;overflow:visible}.gp-article-deck{font-size:16px}.gp-article-body{font-size:15px}.gp-article-body h2{font-size:25px}.gp-desktop-break{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.gp-button,.gp-card-image img{transition:none}}
 
-/* Keep the full homepage collage visible; never enlarge it with cover cropping. */
+/* Homepage header: the supplied artwork is shown whole; the HTML headline stays for screen readers. */
 .gp-home .gp-hero { min-height: 0; }
-.gp-home .gp-hero-inner { position: static; min-height: clamp(370px, 36vw, 450px); grid-template-columns: 38% 62%; }
-.gp-home .gp-hero-copy { padding: 18px 0 38px; }
-.gp-home .gp-hero h1 { font-family: Archivo, sans-serif; font-size: clamp(36px, 3.8vw, 50px); font-weight: 900; font-style: italic; line-height: .90; letter-spacing: -.045em; }
-.gp-home .gp-hero-crown { position: absolute; left: 3.6em; top: -.18em; width: .95em; height: .95em; color: var(--gp-lime); transform: rotate(-12deg); }
-.gp-home .gp-hero-copy p { font-size: 12px; max-width: 300px; margin: 16px 0; }
-.gp-home .gp-hero-copy .gp-button { font-size: 16px; padding: 12px 17px; }
-.gp-home .gp-hero .gp-highlight { margin-top: 5px; }
-.gp-home .gp-hero .gp-highlight-last { margin-top: 0; }
-.gp-home .gp-hero-art { right: 0; bottom: 18px; width: min(849.6px, calc((100% - 80px) * .72)); height: auto; aspect-ratio: 2 / 1; mix-blend-mode: lighten; }
-.gp-home .gp-hero-art img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; }
-.gp-home .gp-hero-art:before { background: none; }
-.gp-home .gp-hero-pixels { bottom: 120px; transform: scale(.65) skew(-15deg); }
-.gp-home .gp-art-note { display: none; }
-@media (max-width: 1100px) and (min-width: 641px) {
-  .gp-home .gp-hero-art { width: calc((100% - 56px) * .72); }
-}
-@media (max-width: 850px) and (min-width: 641px) {
-  .gp-home .gp-hero-inner { min-height: 330px; grid-template-columns: 42% 58%; }
-  .gp-home .gp-hero h1 { font-size: 32px; }
-  .gp-home .gp-hero-copy p { max-width: 245px; font-size: 12px; }
-}
+.gp-home .gp-hero-header { display: block; width: 100%; height: auto; }
+.gp-home .gp-hero-copy { position: absolute; inset: 0; z-index: 3; padding: 0; }
+.gp-home .gp-hero-copy h1, .gp-home .gp-hero-copy p { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.gp-home .gp-hero-copy .gp-button { position: absolute; left: 9.4vw; bottom: 1.6vw; font-size: clamp(14px, 1.15vw, 19px); padding: clamp(9px, .85vw, 14px) clamp(13px, 1.15vw, 20px); gap: clamp(8px, .8vw, 15px); }
+.gp-home .gp-hero-copy .gp-button svg { width: clamp(15px, 1.3vw, 21px); height: clamp(15px, 1.3vw, 21px); }
+.gp-home .gp-hero-collage { display: none; }
+.gp-home .gp-hero-pixels, .gp-home .gp-art-note { display: none; }
 @media (max-width: 640px) {
-  .gp-home .gp-hero-inner { position: relative; display: flex; flex-direction: column; align-items: stretch; min-height: 0; }
-  .gp-home .gp-hero-copy { padding: 18px 0 12px; }
-  .gp-home .gp-hero h1 { font-size: clamp(38px, 10.5vw, 60px); max-width: none; }
-  .gp-home .gp-hero-art { position: relative; right: auto; bottom: auto; width: 100%; height: auto; aspect-ratio: 2 / 1; margin-top: 5px; }
-  .gp-home .gp-hero-art:before { background: none; }
-  .gp-home .gp-hero-pixels { right: 20px; top: 125px; }
+  .gp-home .gp-hero-header { display: none; }
+  .gp-home .gp-hero-copy { position: static; padding: 18px 18px 12px; }
+  .gp-home .gp-hero-copy h1 { position: relative; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; white-space: normal; font-family: Archivo, sans-serif; font-size: clamp(38px, 10.5vw, 60px); font-weight: 900; font-style: italic; line-height: .90; letter-spacing: -.045em; max-width: none; }
+  .gp-home .gp-hero-crown { position: absolute; left: 3.6em; top: -.18em; width: .95em; height: .95em; color: var(--gp-lime); transform: rotate(-12deg); }
+  .gp-home .gp-hero-copy p { position: static; width: auto; height: auto; margin: 16px 0; overflow: visible; clip: auto; white-space: normal; font-size: 12px; max-width: 300px; color: var(--gp-muted); }
+  .gp-home .gp-hero-copy .gp-button { position: static; font-size: 16px; padding: 12px 17px; gap: 10px; }
+  .gp-home .gp-hero-copy .gp-button svg { width: 20px; height: 20px; }
+  .gp-home .gp-hero-collage { display: block; width: 100%; height: auto; margin-top: 5px; }
 }
