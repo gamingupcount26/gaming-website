@@ -35,7 +35,7 @@ export function Footer() {
   return <footer className="gp-footer"><div className="gp-wrap gp-footer-grid gp-footer-full"><div><Link to="/"><Brand/></Link><p>The Philippines' home for gaming news, reviews, features, esports, and guides.</p><div className="gp-socials">{socials.map(([n,u,I])=><a key={n} href={u} aria-label={`GamersPinas on ${n}`} target="_blank" rel="noreferrer"><I size={17}/></a>)}</div></div>
     {col("Explore",<><Link to="/">Home</Link><Link to="/blogs" search={{q:"",category:""}}>News</Link><Link to="/reviews">Reviews</Link><Link to="/features">Features</Link><Link to="/esports">Esports</Link><Link to="/guides">Guides</Link></>)}
     {col("Categories",<>{["Games","Hardware","Accessories","Peripherals"].map(c=><Link key={c} to="/reviews" search={{category:c}}>{c}</Link>)}</>)}
-    {col("About",<><Link to="/about">About Us</Link><Link to="/about">Our Team</Link><Link to="/contact">Contact</Link><Link to="/contact">Write for Us</Link><Link to="/privacy">Privacy Policy</Link><Link to="/terms">Terms of Service</Link></>)}
+    {col("About",<><Link to="/about">About Us</Link><Link to="/about" hash="team">Our Team</Link><Link to="/privacy">Privacy Policy</Link><Link to="/terms">Terms of Service</Link></>)}
     <div className="gp-footer-manifesto"><div className="gp-checkers gp-footer-checkers" aria-hidden="true"/><p>For Filipino Gamers.<br/><strong>By Filipino Gamers.</strong><span className="gp-scribble"/></p></div>
   </div><div className="gp-wrap gp-footer-bottom"><span>© {new Date().getFullYear()} GamersPinas. All rights reserved.</span><span>PLAY. DISCOVER. CONNECT.</span></div></footer>;
 }
