@@ -1,0 +1,163 @@
+/* ===========================================================================
+   BASE BLOG CSS — starting point for per-post customisation
+   ---------------------------------------------------------------------------
+   Every rule is scoped to .post-custom-theme, which wraps the article on the
+   published page and inside the editor's live preview.
+
+   How to use:
+     1. Edit the values below (or feed this file to ChatGPT and ask for a
+        restyle — tell it to keep the .post-custom-theme scope).
+     2. Paste the result into the "Customize (CSS)" box in the post editor.
+     3. Watch the live preview update; it only affects this one post.
+   =========================================================================== */
+
+/* --- 1. Design tokens ----------------------------------------------------- */
+.post-custom-theme {
+  --post-bg: #ffffff;
+  --post-text: #16181d;
+  --post-muted: #6b7280;
+  --post-accent: #1f6feb;
+  --post-border: #e6e8ec;
+  --post-radius: 14px;
+
+  --post-heading-font: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --post-body-font: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --post-body-size: 1.05rem;
+  --post-line-height: 1.8;
+  --post-measure: 46rem; /* reading column width */
+
+  background: var(--post-bg);
+  color: var(--post-text);
+  font-family: var(--post-body-font);
+}
+
+/* --- 2. Headings ---------------------------------------------------------- */
+.post-custom-theme h1,
+.post-custom-theme h2,
+.post-custom-theme h3,
+.post-custom-theme h4 {
+  font-family: var(--post-heading-font);
+  color: var(--post-text);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.post-custom-theme h1 {
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+  font-weight: 700;
+}
+.post-custom-theme h2 {
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 650;
+  margin-top: 2.4em;
+}
+.post-custom-theme h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-top: 1.8em;
+}
+
+/* --- 3. Body copy --------------------------------------------------------- */
+.post-custom-theme .prose-editor {
+  max-width: var(--post-measure);
+  font-size: var(--post-body-size);
+  line-height: var(--post-line-height);
+}
+
+.post-custom-theme .prose-editor p {
+  margin: 1.15em 0;
+}
+.post-custom-theme .prose-editor strong {
+  font-weight: 650;
+}
+
+.post-custom-theme .prose-editor a {
+  color: var(--post-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.post-custom-theme .prose-editor a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.post-custom-theme .prose-editor ul,
+.post-custom-theme .prose-editor ol {
+  margin: 1.15em 0;
+  padding-left: 1.4em;
+}
+.post-custom-theme .prose-editor li {
+  margin: 0.4em 0;
+}
+
+/* --- 4. Blockquote, code, rules ------------------------------------------- */
+.post-custom-theme .prose-editor blockquote {
+  margin: 2em 0;
+  padding: 0.2em 0 0.2em 1.2em;
+  border-left: 3px solid var(--post-accent);
+  color: var(--post-muted);
+  font-style: italic;
+}
+
+.post-custom-theme .prose-editor code {
+  background: color-mix(in oklab, var(--post-text) 7%, transparent);
+  border-radius: 6px;
+  padding: 0.15em 0.4em;
+  font-size: 0.9em;
+}
+
+.post-custom-theme .prose-editor pre {
+  background: #0f1115;
+  color: #e8eaed;
+  border-radius: var(--post-radius);
+  padding: 1.1rem 1.25rem;
+  overflow-x: auto;
+}
+.post-custom-theme .prose-editor pre code {
+  background: transparent;
+  padding: 0;
+}
+
+.post-custom-theme .prose-editor hr {
+  border: 0;
+  border-top: 1px solid var(--post-border);
+  margin: 3em 0;
+}
+
+/* --- 5. Media ------------------------------------------------------------- */
+.post-custom-theme img {
+  border-radius: var(--post-radius);
+}
+
+.post-custom-theme figcaption {
+  color: var(--post-muted);
+  font-size: 0.85rem;
+  margin-top: 0.6em;
+  text-align: center;
+}
+
+/* --- 6. Tables ------------------------------------------------------------ */
+.post-custom-theme .prose-editor table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2em 0;
+  font-size: 0.95rem;
+}
+.post-custom-theme .prose-editor th,
+.post-custom-theme .prose-editor td {
+  border: 1px solid var(--post-border);
+  padding: 0.6em 0.8em;
+  text-align: left;
+}
+.post-custom-theme .prose-editor th {
+  background: color-mix(in oklab, var(--post-text) 4%, transparent);
+  font-weight: 600;
+}
+
+/* --- 7. Small screens ----------------------------------------------------- */
+@media (max-width: 640px) {
+  .post-custom-theme {
+    --post-body-size: 1rem;
+    --post-line-height: 1.7;
+  }
+}

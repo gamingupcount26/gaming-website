@@ -1,0 +1,20 @@
+/* MODERN template styles — scoped under .tpl-modern */
+.tpl-modern {
+  --modern-radius: 1rem;
+}
+.tpl-modern .modern-card {
+  border-radius: var(--modern-radius);
+  border: 1px solid var(--color-border, hsl(0 0% 90%));
+  background: var(--color-card, #fff);
+  overflow: hidden;
+  transition: box-shadow 200ms ease, transform 200ms ease;
+}
+.tpl-modern .modern-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px -24px rgb(0 0 0 / 0.35);
+}
+.tpl-modern .modern-pill {
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 500;
+}

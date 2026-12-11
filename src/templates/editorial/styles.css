@@ -1,0 +1,26 @@
+/* EDITORIAL template styles — scoped under .tpl-editorial */
+.tpl-editorial {
+  --editorial-rule: color-mix(in oklab, currentColor 14%, transparent);
+  font-family: var(--font-body, ui-serif, Georgia, serif);
+}
+.tpl-editorial .editorial-serif {
+  font-family: "Instrument Serif", ui-serif, Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+.tpl-editorial .editorial-kicker {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.tpl-editorial .editorial-rule {
+  border-top: 1px solid var(--editorial-rule);
+}
+.tpl-editorial .editorial-dropcap p:first-of-type::first-letter {
+  float: left;
+  font-family: "Instrument Serif", ui-serif, Georgia, serif;
+  font-size: 4.2rem;
+  line-height: 0.82;
+  padding-right: 0.6rem;
+  padding-top: 0.4rem;
+}

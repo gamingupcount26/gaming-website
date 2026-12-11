@@ -1,0 +1,702 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter Display", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-wordmark: "Archivo", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --color-cream: var(--cream);
+  --color-cream-dark: var(--cream-dark);
+  --color-terracotta: var(--terracotta);
+  --color-terracotta-light: var(--terracotta-light);
+  --color-terracotta-dark: var(--terracotta-dark);
+  --color-sage: var(--sage);
+  --color-sage-light: var(--sage-light);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-charcoal: var(--charcoal);
+  --color-charcoal-light: var(--charcoal-light);
+  --color-warm: var(--warm);
+  --color-warm-dark: var(--warm-dark);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-brand-blue: var(--brand-blue);
+}
+
+:root {
+  --radius: 0.875rem;
+
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.145 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.965 0 0);
+  --secondary-foreground: oklch(0.145 0 0);
+  --muted: oklch(0.965 0 0);
+  --muted-foreground: oklch(0.5 0.015 260);
+  --accent: oklch(0.965 0 0);
+  --accent-foreground: oklch(0.145 0 0);
+  --destructive: oklch(0.55 0.2 25);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.918 0.005 260);
+  --input: oklch(0.918 0.005 260);
+  --ring: oklch(0.55 0.08 250);
+
+  --chart-1: oklch(0.55 0.08 250);
+  --chart-2: oklch(0.145 0 0);
+  --chart-3: oklch(0.5 0.015 260);
+  --chart-4: oklch(0.72 0.05 250);
+  --chart-5: oklch(0.85 0.02 250);
+
+  --sidebar: oklch(0.145 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.55 0.08 250);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.22 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.28 0 0);
+  --sidebar-ring: oklch(0.55 0.08 250);
+
+  --cream: oklch(0.965 0 0);
+  --cream-dark: oklch(0.93 0 0);
+  --terracotta: oklch(0.55 0.08 250);
+  --terracotta-light: oklch(0.68 0.07 250);
+  --terracotta-dark: oklch(0.42 0.08 250);
+  --sage: oklch(0.72 0.02 250);
+  --sage-light: oklch(0.88 0.01 250);
+  --gold: oklch(0.75 0.03 250);
+  --gold-light: oklch(0.9 0.02 250);
+  --charcoal: oklch(0.3 0.01 260);
+  --charcoal-light: oklch(0.5 0.015 260);
+  --warm: oklch(0.975 0 0);
+  --warm-dark: oklch(0.93 0 0);
+  --ink: oklch(0.145 0 0);
+  --paper: oklch(1 0 0);
+  --brand-blue: oklch(0.42 0.14 264);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.2 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.2 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.985 0 0);
+  --primary-foreground: oklch(0.145 0 0);
+  --secondary: oklch(0.25 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.25 0 0);
+  --muted-foreground: oklch(0.7 0.015 260);
+  --accent: oklch(0.25 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.55 0.2 25);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.98 0 0 / 14%);
+  --input: oklch(0.98 0 0 / 14%);
+  --ring: oklch(0.68 0.07 250);
+
+  --chart-1: oklch(0.68 0.07 250);
+  --chart-2: oklch(0.985 0 0);
+  --chart-3: oklch(0.7 0.015 260);
+  --chart-4: oklch(0.5 0.06 250);
+  --chart-5: oklch(0.35 0.04 250);
+
+  --sidebar: oklch(0.18 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.68 0.07 250);
+  --sidebar-primary-foreground: oklch(0.145 0 0);
+  --sidebar-accent: oklch(0.25 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.98 0 0 / 14%);
+  --sidebar-ring: oklch(0.68 0.07 250);
+
+  --cream: oklch(0.18 0 0);
+  --cream-dark: oklch(0.24 0 0);
+  --terracotta: oklch(0.7 0.08 250);
+  --terracotta-light: oklch(0.8 0.06 250);
+  --terracotta-dark: oklch(0.55 0.08 250);
+  --sage: oklch(0.6 0.02 250);
+  --sage-light: oklch(0.35 0.02 250);
+  --gold: oklch(0.7 0.03 250);
+  --gold-light: oklch(0.45 0.02 250);
+  --charcoal: oklch(0.9 0 0);
+  --charcoal-light: oklch(0.72 0.01 260);
+  --warm: oklch(0.2 0 0);
+  --warm-dark: oklch(0.25 0 0);
+  --ink: oklch(0.985 0 0);
+  --paper: oklch(0.145 0 0);
+  --brand-blue: oklch(0.42 0.14 264);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+
+  ::selection {
+    background-color: var(--color-terracotta);
+    color: var(--color-primary-foreground);
+  }
+}
+
+@layer components {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .prose-editor h1 {
+    font-size: 2.25rem;
+    font-weight: 700;
+    margin: 1.5rem 0 1rem;
+  }
+  .prose-editor h2 {
+    font-size: 1.75rem;
+    font-weight: 600;
+    margin: 1.25rem 0 0.75rem;
+  }
+  .prose-editor h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 1rem 0 0.5rem;
+  }
+  .prose-editor p {
+    margin: 0.75rem 0;
+    line-height: 1.7;
+  }
+  .prose-editor ul {
+    list-style-type: disc;
+    padding-left: 1.5rem;
+    margin: 0.75rem 0;
+  }
+  .prose-editor ol {
+    list-style-type: decimal;
+    padding-left: 1.5rem;
+    margin: 0.75rem 0;
+  }
+  .prose-editor blockquote {
+    border-left: 3px solid var(--color-terracotta);
+    padding-left: 1rem;
+    margin: 1rem 0;
+    font-style: italic;
+    color: var(--color-muted-foreground);
+  }
+  .prose-editor pre {
+    background: var(--color-muted);
+    padding: 1rem;
+    border-radius: var(--radius-md);
+    overflow-x: auto;
+    margin: 1rem 0;
+  }
+  .prose-editor code {
+    background: var(--color-muted);
+    padding: 0.15rem 0.4rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.9em;
+  }
+  .prose-editor pre code {
+    background: none;
+    padding: 0;
+  }
+  .prose-editor img {
+    max-width: 100%;
+    border-radius: var(--radius-lg);
+    margin: 1rem 0;
+  }
+  .prose-editor a {
+    color: var(--color-terracotta);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .prose-editor table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+  }
+  .prose-editor th,
+  .prose-editor td {
+    border: 1px solid var(--color-border);
+    padding: 0.5rem;
+  }
+  .prose-editor th {
+    background: var(--color-muted);
+    font-weight: 600;
+  }
+  .prose-editor hr {
+    border: none;
+    border-top: 1px solid var(--color-border);
+    margin: 1.5rem 0;
+  }
+}
+
+/* Hero animated backdrop */
+@keyframes hero-drift-a {
+  0%,
+  100% {
+    transform: translate3d(-4%, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(8%, 6%, 0) scale(1.15);
+  }
+}
+@keyframes hero-drift-b {
+  0%,
+  100% {
+    transform: translate3d(6%, 4%, 0) scale(1.1);
+  }
+  50% {
+    transform: translate3d(-6%, -6%, 0) scale(0.95);
+  }
+}
+@keyframes hero-drift-c {
+  0%,
+  100% {
+    transform: translate3d(0, 6%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-10%, -2%, 0) scale(1.2);
+  }
+}
+
+@utility hero-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(70px);
+  opacity: 0.38;
+  will-change: transform;
+}
+@utility hero-orb-a {
+  top: -12%;
+  left: 4%;
+  width: 46vw;
+  height: 46vw;
+  background: radial-gradient(circle at 30% 30%, oklch(0.66 0.1 245), transparent 70%);
+  animation: hero-drift-a 18s ease-in-out infinite;
+}
+@utility hero-orb-b {
+  top: 6%;
+  right: 2%;
+  width: 40vw;
+  height: 40vw;
+  background: radial-gradient(circle at 60% 40%, oklch(0.74 0.08 225), transparent 70%);
+  animation: hero-drift-b 22s ease-in-out infinite;
+}
+@utility hero-orb-c {
+  bottom: -20%;
+  left: 32%;
+  width: 44vw;
+  height: 44vw;
+  background: radial-gradient(circle at 50% 50%, oklch(0.8 0.07 265), transparent 70%);
+  animation: hero-drift-c 26s ease-in-out infinite;
+}
+@utility hero-grain {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, transparent 70%, var(--background) 100%),
+    radial-gradient(circle at 50% 35%, transparent 62%, var(--background) 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-orb-a,
+  .hero-orb-b,
+  .hero-orb-c {
+    animation: none;
+  }
+}
+
+/* Gradient-filled wordmark (color lives inside the letters only) */
+@keyframes wordmark-shift {
+  0%,
+  100% {
+    background-position:
+      0% 50%,
+      100% 50%,
+      50% 0%,
+      0% 100%;
+  }
+  50% {
+    background-position:
+      100% 50%,
+      0% 50%,
+      50% 100%,
+      100% 0%;
+  }
+}
+
+@utility wordmark-gradient {
+  color: transparent;
+  background-color: oklch(0.12 0 0);
+  background-image:
+    radial-gradient(60% 120% at 10% 20%, oklch(0.55 0.24 264) 0%, transparent 60%),
+    radial-gradient(50% 120% at 55% 80%, oklch(0.45 0.26 264) 0%, transparent 60%),
+    radial-gradient(45% 110% at 78% 10%, oklch(0.68 0.19 258) 0%, transparent 62%),
+    radial-gradient(55% 130% at 95% 70%, oklch(0.3 0.18 268) 0%, transparent 65%);
+  background-size:
+    180% 180%,
+    170% 170%,
+    160% 160%,
+    190% 190%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: wordmark-shift 14s ease-in-out infinite;
+  will-change: background-position;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wordmark-gradient {
+    animation: none;
+  }
+}
+
+/* Rich text editor canvas */
+.rte-content:empty::before {
+  content: attr(data-placeholder);
+  color: var(--color-muted-foreground);
+}
+.rte-content h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin: 1.25rem 0 0.75rem;
+}
+.rte-content h3 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 1rem 0 0.5rem;
+}
+.rte-content h4 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 0.9rem 0 0.4rem;
+}
+.rte-content p {
+  margin: 0.7rem 0;
+}
+.rte-content ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+  margin: 0.7rem 0;
+}
+.rte-content ol {
+  list-style: decimal;
+  padding-left: 1.5rem;
+  margin: 0.7rem 0;
+}
+.rte-content blockquote {
+  border-left: 3px solid currentColor;
+  padding-left: 1rem;
+  margin: 1rem 0;
+  font-style: italic;
+  opacity: 0.85;
+}
+.rte-content pre {
+  background: var(--color-muted);
+  padding: 1rem;
+  border-radius: 0.75rem;
+  overflow-x: auto;
+  font-family: ui-monospace, monospace;
+  font-size: 0.85rem;
+}
+.rte-content a {
+  text-decoration: underline;
+}
+.rte-content img {
+  border-radius: 0.75rem;
+  max-width: 100%;
+  margin: 0.75rem 0;
+}
+.rte-content video {
+  border-radius: 0.75rem;
+  max-width: 100%;
+  margin: 0.75rem 0;
+  display: block;
+}
+.rte-content .rte-embed,
+.prose-editor .rte-embed {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 1rem 0;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background: var(--color-muted);
+}
+.rte-content .rte-embed iframe,
+.prose-editor .rte-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.prose-editor video {
+  border-radius: var(--radius-lg);
+  max-width: 100%;
+  margin: 1rem 0;
+  display: block;
+}
+.rte-content .rte-selected {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+/* Inline TOC + FAQ blocks (editor + article) */
+.rte-content .rte-toc,
+.prose-editor .rte-toc {
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  padding: 1.1rem 1.25rem;
+  margin: 1.5rem 0;
+  background: var(--color-background);
+}
+.rte-content .rte-toc-title,
+.prose-editor .rte-toc-title {
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin: 0 0 0.6rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 2px solid var(--color-terracotta);
+}
+.rte-content .rte-toc ul,
+.prose-editor .rte-toc ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+.rte-content .rte-toc li,
+.prose-editor .rte-toc li {
+  position: relative;
+  padding-left: 1.5rem;
+  margin: 0.45rem 0;
+  font-size: 0.95rem;
+}
+.rte-content .rte-toc li::before,
+.prose-editor .rte-toc li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.45em;
+  width: 0.55rem;
+  height: 0.55rem;
+  background: var(--color-terracotta);
+}
+.rte-content .rte-toc a,
+.prose-editor .rte-toc a {
+  color: inherit;
+  text-decoration: none;
+}
+.prose-editor .rte-toc a:hover {
+  text-decoration: underline;
+}
+
+/* FAQ palette. Template roots override these variables when they use their
+   own surface and type colors instead of the global design tokens. */
+.faq-accordion {
+  --faq-surface: var(--color-card);
+  --faq-question: var(--color-card-foreground);
+  --faq-answer: var(--color-muted-foreground);
+  --faq-border: var(--color-border);
+  --faq-hover: var(--color-muted);
+}
+.faq-accordion-item {
+  color: var(--faq-question);
+  border-color: var(--faq-border);
+  background: var(--faq-surface);
+}
+.faq-accordion-trigger {
+  color: var(--faq-question);
+  -webkit-text-fill-color: currentColor;
+}
+.faq-accordion-trigger:hover {
+  background: var(--faq-hover);
+}
+.faq-accordion-answer {
+  color: var(--faq-answer);
+  opacity: 1;
+  -webkit-text-fill-color: currentColor;
+}
+.faq-accordion-answer * {
+  color: inherit !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+.tpl-noir .faq-accordion {
+  --faq-surface: #17171a;
+  --faq-question: #f2f2f0;
+  --faq-answer: #b8b8b4;
+  --faq-border: rgb(255 255 255 / 18%);
+  --faq-hover: rgb(255 255 255 / 6%);
+}
+.tpl-pro .faq-accordion {
+  --faq-surface: var(--pro-surface);
+  --faq-question: var(--pro-fg);
+  --faq-answer: var(--pro-muted);
+  --faq-border: var(--pro-line);
+  --faq-hover: color-mix(in oklab, var(--pro-fg) 6%, var(--pro-surface));
+}
+.tpl-journal .faq-accordion {
+  --faq-surface: #f5f0e7;
+  --faq-question: #22201c;
+  --faq-answer: #5f594f;
+  --faq-border: #d8d0c2;
+  --faq-hover: #eee7dc;
+}
+.tpl-aurora .faq-accordion {
+  --faq-surface: color-mix(in oklab, var(--aurora-b) 8%, var(--color-background));
+  --faq-question: var(--color-foreground);
+  --faq-answer: var(--color-muted-foreground);
+  --faq-border: color-mix(in oklab, var(--aurora-a) 24%, var(--color-border));
+  --faq-hover: color-mix(in oklab, var(--aurora-a) 12%, var(--color-background));
+}
+
+.rte-content .rte-faq,
+.prose-editor .rte-faq {
+  margin: 0.75rem 0;
+}
+.rte-content .rte-faq details,
+.prose-editor .rte-faq details {
+  border: 1px solid color-mix(in oklab, currentColor 18%, transparent);
+  border-radius: 0.75rem;
+  padding: 0.9rem 1.1rem;
+  color: inherit;
+  background: color-mix(in oklab, currentColor 5%, transparent);
+}
+.rte-content .rte-faq summary,
+.prose-editor .rte-faq summary {
+  position: relative;
+  display: block;
+  cursor: pointer;
+  font-weight: 600;
+  list-style: none;
+  padding-right: 2rem;
+}
+.rte-content .rte-faq summary::-webkit-details-marker,
+.prose-editor .rte-faq summary::-webkit-details-marker {
+  display: none;
+}
+.rte-content .rte-faq summary::after,
+.prose-editor .rte-faq summary::after {
+  content: "+";
+  position: absolute;
+  top: 50%;
+  right: 0;
+  line-height: 1;
+  transform: translateY(-50%);
+  font-weight: 400;
+  opacity: 0.6;
+}
+.rte-content .rte-faq details[open] summary::after,
+.prose-editor .rte-faq details[open] summary::after {
+  content: "–";
+}
+.rte-content .rte-faq-a,
+.prose-editor .rte-faq-a {
+  margin-top: 0.5rem;
+  opacity: 0.85;
+  font-size: 0.95rem;
+}
+.prose-editor h2,
+.prose-editor h3,
+.prose-editor h4 {
+  scroll-margin-top: 6rem;
+}
+
+/* Hide inline TOC on article pages — TOC is rendered in the sticky sidebar */
+.prose-editor .rte-toc {
+  display: none;
+}
+
+/* Hero marquee band */
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee-scroll 35s linear infinite;
+  will-change: transform;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}

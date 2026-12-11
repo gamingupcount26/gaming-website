@@ -1,0 +1,114 @@
+/* NOIR template styles — scoped under .tpl-noir */
+.tpl-noir {
+  background: #0b0b0d;
+  color: #f2f2f0;
+}
+.tpl-noir .noir-hero {
+  position: relative;
+  min-height: 62vh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background: #111;
+}
+.tpl-noir .noir-hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.55;
+  filter: grayscale(0.25) contrast(1.05);
+}
+.tpl-noir .noir-hero-inner {
+  position: relative;
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 8rem 1.25rem 3.5rem;
+  background: linear-gradient(to top, rgb(11 11 13 / 0.95), transparent);
+}
+.tpl-noir .noir-kicker {
+  font-size: 11px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+.tpl-noir .noir-title {
+  margin-top: 1rem;
+  font-size: clamp(2.4rem, 6vw, 4.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+}
+.tpl-noir .noir-lede {
+  margin-top: 1.25rem;
+  max-width: 42rem;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  opacity: 0.75;
+}
+.tpl-noir .noir-byline {
+  margin-top: 1.5rem;
+  font-size: 0.85rem;
+  opacity: 0.55;
+}
+.tpl-noir .noir-body-wrap {
+  background: #0b0b0d;
+}
+.tpl-noir .noir-prose {
+  font-size: 1.075rem;
+  line-height: 1.9;
+  color: #e8e8e6;
+  max-width: 44rem;
+}
+.tpl-noir .noir-prose a {
+  color: #fff;
+  text-decoration: underline;
+}
+.tpl-noir .noir-prose h2,
+.tpl-noir .noir-prose h3 {
+  color: #fff;
+  letter-spacing: -0.02em;
+}
+.tpl-noir .noir-prose blockquote {
+  border-left: 2px solid rgb(255 255 255 / 0.3);
+  padding-left: 1rem;
+  opacity: 0.85;
+}
+.tpl-noir .noir-toc-link {
+  font-size: 0.85rem;
+  opacity: 0.6;
+}
+.tpl-noir .noir-toc-link:hover {
+  opacity: 1;
+}
+.tpl-noir .noir-btn {
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 9999px;
+  padding: 0.5rem 1.1rem;
+  font-size: 0.75rem;
+}
+.tpl-noir .noir-btn:hover {
+  background: rgb(255 255 255 / 0.08);
+}
+.tpl-noir .noir-tag {
+  border: 1px solid rgb(255 255 255 / 0.18);
+  border-radius: 9999px;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+.tpl-noir .noir-next {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  font-size: 1.1rem;
+  letter-spacing: -0.01em;
+}
+.tpl-noir .noir-next:hover {
+  opacity: 0.65;
+}

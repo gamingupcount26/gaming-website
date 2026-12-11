@@ -1,0 +1,85 @@
+/* JOURNAL template styles — scoped under .tpl-journal */
+.tpl-journal {
+  background: #faf7f1;
+  color: #22201c;
+  font-family:
+    ui-serif, Georgia, "Times New Roman", serif, "Apple Color Emoji", "Segoe UI Emoji",
+    "Noto Color Emoji";
+}
+.tpl-journal .journal-meta {
+  font-family:
+    ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #7c766c;
+}
+.tpl-journal .journal-title {
+  margin-top: 1rem;
+  font-size: clamp(2.1rem, 5vw, 3.25rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  font-weight: 400;
+}
+.tpl-journal .journal-standfirst {
+  margin-top: 1.1rem;
+  font-size: 1.2rem;
+  line-height: 1.65;
+  font-style: italic;
+  color: #4c4740;
+}
+.tpl-journal .journal-rule {
+  height: 1px;
+  background: #ddd6c9;
+  margin: 2.25rem 0;
+}
+.tpl-journal .journal-caption {
+  margin-top: 0.6rem;
+  font-family:
+    ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
+  font-size: 11px;
+  color: #8a8377;
+}
+.tpl-journal .journal-contents {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  border-left: 2px solid #ddd6c9;
+  padding-left: 1rem;
+  margin-bottom: 2rem;
+  font-family:
+    ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
+  font-size: 0.85rem;
+  color: #6d675d;
+}
+.tpl-journal .journal-contents a:hover {
+  color: #22201c;
+}
+.tpl-journal .journal-prose {
+  font-size: 1.15rem;
+  line-height: 1.85;
+  color: #2b2823;
+}
+.tpl-journal .journal-prose h2,
+.tpl-journal .journal-prose h3 {
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.tpl-journal .journal-dropcap > p:first-of-type::first-letter {
+  float: left;
+  font-size: 3.9rem;
+  line-height: 0.82;
+  padding: 0.35rem 0.55rem 0 0;
+}
+.tpl-journal .journal-h2 {
+  font-size: 1.5rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.tpl-journal .journal-link {
+  font-family:
+    ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
+  font-size: 0.85rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
