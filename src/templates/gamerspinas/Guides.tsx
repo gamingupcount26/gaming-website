@@ -4,8 +4,7 @@ import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, ChevronLeft, ChevronRigh
 import { discoverGuides, featuredGuide, findSeries, guideCategories, guideCategoryText, guideSeries, guideSorts, guides, guidesInSeries, popularGuides, SAMPLE_GUIDE_NOTE, type Guide, type GuideCategory, type GuideSeries } from "@/core/guides";
 import { paginationItems } from "@/core/news-discovery";
 import { Newsletter } from "./Newsletter";
-import hero from "@/assets/guides-hero.gif.asset.json";
-import heroPhone from "@/assets/guides-hero-phone.gif.asset.json";
+import hero from "@/assets/guide-hero.webp.asset.json";
 import "./reviews.css";
 import "./features.css";
 import "./esports.css";
@@ -47,13 +46,10 @@ export function GuidesPage() {
   const goPage = (page: number) => { navigate({ to: ".", search: (prev) => ({ ...prev, page }), resetScroll: false }); document.getElementById("guides-grid")?.scrollIntoView({ behavior: "smooth" }); };
 
   return <div className="gp-page gp-reviews-page gp-features-page gp-esports-page gp-guides-page">
-    <section className="gp-features-hero gp-es-hero gp-guides-hero">
-      <picture className="gp-guides-hero-picture">
-        <source media="(max-width: 640px)" srcSet={heroPhone.url} />
-        <img className="gp-guides-hero-band" src={hero.url} alt="Open gaming guidebook with a controller, a games console and a gamer wearing headphones" width={719} height={237} fetchPriority="high" />
-      </picture>
+    <section className="gp-features-hero gp-es-hero">
+      <img src={hero.url} alt="Open gaming guidebook and controller beside a gamer wearing goggles and headphones" width={2160} height={720} fetchPriority="high" />
       <div className="gp-checkers gp-features-checkers" aria-hidden="true" />
-      <div className="gp-wrap gp-features-hero-copy gp-guides-hero-copy">
+      <div className="gp-wrap gp-features-hero-copy">
         <h1 className="gp-display"><span className="gp-highlight">GUIDES</span><Crown className="gp-features-crown" aria-hidden="true" /></h1>
         <p>Tips, strategies, builds, walkthroughs, and how-tos for the latest games, esports, and gaming gear.</p>
       </div>
