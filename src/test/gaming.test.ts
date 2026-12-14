@@ -85,3 +85,20 @@ describe("Admin content", () => {
     assert.equal(r.score, 8.5); assert.deepEqual(r.pros, ["a"]); assert.equal(r.platform, "PC"); assert.equal(r.featured, true);
   });
 });
+
+import { looksLikeMarkdown, markdownToHtml, cleanBodyHtml } from "../core/paste-format";
+describe("Pasted article text", () => {
+  test("ChatGPT markdown becomes real headings, bold text and lists", () => {
+    const md = "# 5 Things That Make GTA VI Exciting\n\nAfter **years** of waiting.\n\n- One\n- Two";
+    assert.equal(looksLikeMarkdown(md), true);
+    const html = markdownToHtml(md);
+    assert.match(html, /<h2>5 Things That Make GTA VI Exciting<\/h2>/);
+    assert.match(html, /<strong>years<\/strong>/);
+    assert.match(html, /<ul>\s*<li>One<\/li>/);
+    assert.doesNotMatch(html, /<h1/);
+  });
+  test("ordinary sentences are left as plain text", () => {
+    assert.equal(looksLikeMarkdown("Rockstar takes players back to Vice City. It costs 5 * 3 pesos."), false);
+  });
+  test("an empty editor saves no body", () => { assert.equal(cleanBodyHtml("<p></p>"), ""); assert.equal(cleanBodyHtml("<p>Hi</p>"), "<p>Hi</p>"); });
+});

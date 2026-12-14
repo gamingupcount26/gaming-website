@@ -1,3 +1,4 @@
+import { RichBody } from "./RichBody";
 import { Link, getRouteApi } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight, CalendarDays, ChevronLeft, ChevronRight, Clock3, Crown, Search, Trophy, Zap, Minus, Triangle } from "lucide-react";
@@ -139,7 +140,7 @@ export function EsportsArticleView({ a }: { a: EsportsArticle }) {
     <h1 className="gp-display">{a.title}</h1><p className="gp-article-deck">{a.excerpt}</p>
     {SAMPLE_ESPORTS_NOTE && <p className="gp-demo-note">{SAMPLE_ESPORTS_NOTE}</p>}
     <img className="gp-article-cover" src={a.featuredImage} alt={a.title} width={1280} height={720} fetchPriority="high" />
-    <div className="gp-article-body">{a.content.map((p, i) => <p key={i}>{p}</p>)}
+    <div className="gp-article-body"><RichBody html={a.contentHtml} paragraphs={a.content} />
       {t && <p>Part of <Link to="/esports/tournaments/$slug" params={{ slug: t.slug }}>{t.name}</Link>.</p>}</div>
     <div className="gp-article-sharing"><button className="gp-button" onClick={() => { navigator.clipboard?.writeText(window.location.href); setCopied(true); }}>{copied ? "Link copied" : "Copy article link"}</button></div>
     <h2 className="gp-display gp-related-title">RELATED STORIES</h2>

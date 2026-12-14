@@ -20,7 +20,7 @@ export function markLiveGUIDE() { SAMPLE_GUIDE_NOTE = ""; }
 
 export interface Guide {
   id: string; slug: string; title: string; excerpt: string; featuredImage: string; category: GuideCategory; game: string;
-  series?: string; author: string; publishedAt: string; readTime: number; content: string[]; featured: boolean;
+  series?: string; author: string; publishedAt: string; readTime: number; content: string[]; /** Formatted HTML from the admin editor; shown instead of `content` when present. */ contentHtml?: string; featured: boolean;
   status: "published" | "draft"; views: number; likes: number;
 }
 export interface GuideSeries { slug: string; name: string; image: string; description: string }

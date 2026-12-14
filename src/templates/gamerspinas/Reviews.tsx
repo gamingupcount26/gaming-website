@@ -1,3 +1,4 @@
+import { RichBody } from "./RichBody";
 import { Link, getRouteApi } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Clock3, Crown, Gamepad2, Cpu, Headphones, Keyboard, LibraryBig, Search, Award, Check, X, ArrowLeft } from "lucide-react";
@@ -119,7 +120,7 @@ export function ReviewArticle({ review }: { review: Review }) {
     <div className="gp-review-hero-row">{review.featuredImage && <img className="gp-article-cover" src={review.featuredImage} alt={review.title} width={1200} height={675} fetchPriority="high" />}
       <div className="gp-review-scorecard"><ScoreBadge score={review.score} size="lg" /><strong>{scoreLabel(review.score)}</strong></div></div>
     <div className="gp-article-body">
-      <h2>Introduction</h2>{review.content.map((p, i) => <p key={i}>{p}</p>)}
+      <RichBody intro html={review.contentHtml} paragraphs={review.content} />
       <div className="gp-pros-cons"><div><h3>Pros</h3><ul>{review.pros.map((p) => <li key={p}><Check size={16} />{p}</li>)}</ul></div><div><h3>Cons</h3><ul>{review.cons.map((p) => <li key={p}><X size={16} />{p}</li>)}</ul></div></div>
       <h2>Final verdict</h2><div className="gp-verdict"><ScoreBadge score={review.score} /><p>{review.verdict}</p></div>
     </div>

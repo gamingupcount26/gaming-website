@@ -17,7 +17,7 @@ export function markLiveFEATURE() { SAMPLE_FEATURE_NOTE = ""; }
 
 export interface Feature {
   id: string; slug: string; title: string; excerpt: string; featuredImage: string | null; category: FeatureCategory;
-  author: string; publishedAt: string; updatedAt: string; readTime: number; content: string[];
+  author: string; publishedAt: string; updatedAt: string; readTime: number; content: string[]; /** Formatted HTML from the admin editor; shown instead of `content` when present. */ contentHtml?: string;
   featured: boolean; status: "published" | "draft"; views: number; series?: boolean; interview?: boolean;
 }
 type Seed = [slug: string, title: string, category: FeatureCategory, image: string, date: string, read: number, views: number, excerpt: string, flags?: Partial<Pick<Feature, "featured" | "series" | "interview">>];

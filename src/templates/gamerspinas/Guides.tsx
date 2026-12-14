@@ -1,3 +1,4 @@
+import { RichBody } from "./RichBody";
 import { Link, getRouteApi } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, ChevronLeft, ChevronRight, Clock3, Crown, Gamepad2, Lightbulb, Map, Monitor, Search, Settings2 } from "lucide-react";
@@ -119,7 +120,7 @@ export function GuideArticle({ g }: { g: Guide }) {
     <h1 className="gp-display">{g.title}</h1><p className="gp-article-deck">{g.excerpt}</p>
     {SAMPLE_GUIDE_NOTE && <p className="gp-demo-note">{SAMPLE_GUIDE_NOTE}</p>}
     <img className="gp-article-cover" src={g.featuredImage} alt={g.title} width={1280} height={720} fetchPriority="high" />
-    <div className="gp-article-body">{g.content.map((p, i) => <p key={i}>{p}</p>)}{s && <p>Part of the <Link to="/guides/series/$slug" params={{ slug: s.slug }}>{s.name} guide series</Link>.</p>}</div>
+    <div className="gp-article-body"><RichBody html={g.contentHtml} paragraphs={g.content} />{s && <p>Part of the <Link to="/guides/series/$slug" params={{ slug: s.slug }}>{s.name} guide series</Link>.</p>}</div>
     <div className="gp-article-sharing"><button className="gp-button" onClick={() => { navigator.clipboard?.writeText(window.location.href); setCopied(true); }}>{copied ? "Link copied" : "Copy guide link"}</button></div>
     <h2 className="gp-display gp-related-title">RELATED GUIDES</h2>
     <div className="gp-features-grid">{related.map((x) => <GuideCard key={x.id} g={x} />)}</div>

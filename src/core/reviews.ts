@@ -28,7 +28,7 @@ export function scoreLabel(score: number) {
 export interface Review {
   id: string; slug: string; title: string; excerpt: string; featuredImage: string | null;
   category: ReviewCategory; platform: string; author: string; publishedAt: string; updatedAt: string;
-  score: number; verdict: string; pros: string[]; cons: string[]; content: string[];
+  score: number; verdict: string; pros: string[]; cons: string[]; content: string[]; /** Formatted HTML from the admin editor; shown instead of `content` when present. */ contentHtml?: string;
   readTime: number; featured: boolean; status: "published" | "draft"; views: number;
 }
 

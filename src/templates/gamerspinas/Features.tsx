@@ -1,3 +1,4 @@
+import { RichBody } from "./RichBody";
 import { Link, getRouteApi } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, BarChart3, CalendarDays, ChevronLeft, ChevronRight, Clock3, Crown, Gamepad2, Layers, MessageSquareText, Mic, Search, Users, Zap, MessageCircle } from "lucide-react";
@@ -119,7 +120,7 @@ export function FeatureArticle({ feature }: { feature: Feature }) {
     <p className="gp-article-deck">{feature.excerpt}</p>
     {SAMPLE_FEATURE_NOTE && <p className="gp-demo-note">{SAMPLE_FEATURE_NOTE}</p>}
     {feature.featuredImage && <img className="gp-article-cover" src={feature.featuredImage} alt={feature.title} width={1200} height={675} fetchPriority="high" />}
-    <div className="gp-article-body"><h2>Introduction</h2>{feature.content.map((p, i) => <p key={i}>{p}</p>)}</div>
+    <div className="gp-article-body"><RichBody intro html={feature.contentHtml} paragraphs={feature.content} /></div>
     <div className="gp-article-sharing">
       <button className="gp-button" onClick={() => { navigator.clipboard?.writeText(window.location.href); setCopied(true); }}>{copied ? "Link copied" : "Copy article link"}</button>
       <button className="gp-button" onClick={() => share(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`)}>Share on Facebook</button>

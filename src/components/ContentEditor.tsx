@@ -2,7 +2,8 @@ import { useNavigate } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 import { ImagePlus, Loader2, Save, Trash2, Upload, X } from "lucide-react";
 import { supabase, contentDb } from "@/lib/supabase";
-import { cmsSections, ensureCms, htmlToText, slugify, textToHtml, uploadMedia, type CmsDetails, type CmsRow, type CmsSection } from "@/core/cms";
+import { ArticleBodyEditor } from "@/components/ArticleBodyEditor";
+import { cmsSections, ensureCms, slugify, uploadMedia, type CmsDetails, type CmsRow, type CmsSection } from "@/core/cms";
 import { newsCategories, newsPlatforms } from "@/core/news-discovery";
 import { reviewCategories } from "@/core/reviews";
 import { featureCategories } from "@/core/features";
@@ -22,7 +23,7 @@ export function emptyDraft(section: CmsSection): Draft {
   return { section, title: "", slug: "", excerpt: "", body: "", featured_image: "", category: categoriesFor[section][0], tags: [], status: "draft", is_featured: false, author_name: "", published_at: null, details: {} };
 }
 export function rowToDraft(r: CmsRow): Draft {
-  return { id: r.id, section: r.section, title: r.title, slug: r.slug, excerpt: r.excerpt || "", body: htmlToText(r.content), featured_image: r.featured_image || "", category: r.category, tags: r.tags || [], status: r.status === "published" ? "published" : "draft", is_featured: !!r.is_featured, author_name: r.author_name || "", published_at: r.published_at, details: r.details || {} };
+  return { id: r.id, section: r.section, title: r.title, slug: r.slug, excerpt: r.excerpt || "", body: r.content || "", featured_image: r.featured_image || "", category: r.category, tags: r.tags || [], status: r.status === "published" ? "published" : "draft", is_featured: !!r.is_featured, author_name: r.author_name || "", published_at: r.published_at, details: r.details || {} };
 }
 const lines = (s: string) => s.split("\n").map((x) => x.trim()).filter(Boolean);
 
@@ -31,12 +32,10 @@ export function ContentEditor({ initial, userId }: { initial: Draft; userId: str
   const [d, setD] = useState<Draft>(initial);
   const [slugTouched, setSlugTouched] = useState(!!initial.id);
   const [saving, setSaving] = useState(false);
-  const [uploading, setUploading] = useState<"" | "cover" | "body">("");
+  const [uploading, setUploading] = useState<"" | "cover">("");
   const [error, setError] = useState("");
   const [saved, setSaved] = useState("");
   const coverInput = useRef<HTMLInputElement>(null);
-  const bodyInput = useRef<HTMLInputElement>(null);
-  const bodyRef = useRef<HTMLTextAreaElement>(null);
 
   const set = <K extends keyof Draft>(k: K, v: Draft[K]) => { setSaved(""); setD((p) => ({ ...p, [k]: v })); };
   const det = <K extends keyof CmsDetails>(k: K, v: CmsDetails[K]) => { setSaved(""); setD((p) => ({ ...p, details: { ...p.details, [k]: v } })); };
@@ -46,17 +45,6 @@ export function ContentEditor({ initial, userId }: { initial: Draft; userId: str
     try { set("featured_image", await uploadMedia(file)); } catch (e) { setError(e instanceof Error ? e.message : "Upload failed"); }
     setUploading("");
   }
-  async function onBodyImage(file?: File) {
-    if (!file) return; setError(""); setUploading("body");
-    try {
-      const url = await uploadMedia(file);
-      const ta = bodyRef.current; const pos = ta?.selectionStart ?? d.body.length;
-      const snippet = `\n\n![${file.name.replace(/\.[^.]+$/, "")}](${url})\n\n`;
-      set("body", (d.body.slice(0, pos) + snippet + d.body.slice(pos)).replace(/^\n+/, ""));
-    } catch (e) { setError(e instanceof Error ? e.message : "Upload failed"); }
-    setUploading("");
-  }
-
   async function save(nextStatus?: "draft" | "published") {
     setError(""); setSaved("");
     const status = nextStatus ?? d.status;
@@ -67,7 +55,7 @@ export function ContentEditor({ initial, userId }: { initial: Draft; userId: str
     setSaving(true);
     const now = new Date().toISOString();
     const payload = {
-      section: d.section, title: d.title.trim(), slug, excerpt: d.excerpt.trim() || null, content: textToHtml(d.body),
+      section: d.section, title: d.title.trim(), slug, excerpt: d.excerpt.trim() || null, content: d.body,
       featured_image: d.featured_image || null, category: d.category, tags: d.tags, status, is_featured: d.is_featured,
       author_name: d.author_name.trim() || null, details: d.details, updated_at: now,
       published_at: status === "published" ? (d.published_at ?? now) : d.published_at,
@@ -116,11 +104,9 @@ export function ContentEditor({ initial, userId }: { initial: Draft; userId: str
           <label className="gp-field"><span>Short summary</span>
             <textarea rows={3} value={d.excerpt} onChange={(e) => set("excerpt", e.target.value)} placeholder="One or two sentences shown on cards and in search." />
           </label>
-          <div className="gp-field"><div className="gp-field-row"><span>Article body</span>
-            <button type="button" className="gp-admin-ghost" onClick={() => bodyInput.current?.click()} disabled={!!uploading}>{uploading === "body" ? <Loader2 size={14} className="gp-spin" /> : <ImagePlus size={14} />} Insert image</button></div>
-            <textarea ref={bodyRef} rows={18} value={d.body} onChange={(e) => set("body", e.target.value)} placeholder={"Write your article here.\n\nLeave a blank line between paragraphs.\n\n## Start a line with two hashes for a heading"} />
-            <small>Blank line = new paragraph · "## " = heading · Insert image adds an uploaded picture where your cursor is.</small>
-            <input ref={bodyInput} type="file" accept="image/*" hidden onChange={(e) => { onBodyImage(e.target.files?.[0]); e.target.value = ""; }} />
+          <div className="gp-field"><span>Article body</span>
+            <ArticleBodyEditor value={initial.body} onChange={(html) => set("body", html)} onUpload={uploadMedia} onError={setError} />
+            <small>Paste from ChatGPT, Word or Google Docs and the headings, bold text and lists are kept. Paste, drop or insert pictures and they show right here.</small>
           </div>
         </div>
       </div>

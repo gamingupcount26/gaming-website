@@ -17,7 +17,7 @@ export function markLiveESPORTS() { SAMPLE_ESPORTS_NOTE = ""; }
 
 export interface EsportsArticle {
   id: string; slug: string; title: string; excerpt: string; featuredImage: string; category: EsportsCategory; badge: string;
-  game: string; region: EsportsRegion; author: string; publishedAt: string; readTime: number; content: string[];
+  game: string; region: EsportsRegion; author: string; publishedAt: string; readTime: number; content: string[]; /** Formatted HTML from the admin editor; shown instead of `content` when present. */ contentHtml?: string;
   featured: boolean; coverage: boolean; status: "published" | "draft"; tournament?: string;
 }
 export interface Team { id: string; name: string; short: string; slug: string; logo: string; region: EsportsRegion; ranking: number; rankingMovement: number; games: string[] }

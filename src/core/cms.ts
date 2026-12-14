@@ -67,7 +67,7 @@ const readTime = (r: CmsRow) => r.details?.readTime || Math.max(1, Math.ceil((r.
 const date = (r: CmsRow) => r.published_at || r.created_at || new Date().toISOString();
 const common = (r: CmsRow) => ({
   id: r.id, slug: r.slug, title: r.title, excerpt: r.excerpt || "", author: r.author_name || "SavePHoint Staff",
-  publishedAt: date(r), updatedAt: r.updated_at || date(r), readTime: readTime(r), content: htmlToParagraphs(r.content),
+  publishedAt: date(r), updatedAt: r.updated_at || date(r), readTime: readTime(r), content: htmlToParagraphs(r.content), contentHtml: r.content || "",
   featured: !!r.is_featured, status: "published" as const, views: r.view_count || 0,
 });
 
