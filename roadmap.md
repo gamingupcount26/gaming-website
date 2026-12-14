@@ -13,3 +13,5 @@
 - [x] Unify newsletter strips with page-specific copy and remove duplicate forms.
 - [x] Animate Home and News lettering independently, preserving artwork and phone layouts.
 - [x] Check desktop, phone, and reduced-motion presentation.
+- [x] Build the reference-inspired article body with byline, rich-content styling, and same-section Trending sidebar.
+- [x] Apply and verify the article layout across News, Reviews, Features, Esports, and Guides on desktop and mobile.

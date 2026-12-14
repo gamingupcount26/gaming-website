@@ -1,4 +1,6 @@
 import { RichBody } from "./RichBody";
+import { ArticleByline, ArticleLayout, type TrendingStory } from "./ArticleLayout";
+import { SampleNote } from "./SampleNote";
 import { Link, getRouteApi } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, ChevronLeft, ChevronRight, Clock3, Crown, Gamepad2, Lightbulb, Map, Monitor, Search, Settings2 } from "lucide-react";
@@ -83,7 +85,7 @@ export function GuidesPage() {
 
     <section className="gp-reviews-main"><div className="gp-wrap gp-features-layout gp-es-layout">
       <div id="guides-grid">
-        {SAMPLE_GUIDE_NOTE && <p className="gp-review-sample">{SAMPLE_GUIDE_NOTE}</p>}
+        <SampleNote note={SAMPLE_GUIDE_NOTE} className="gp-review-sample" />
         {!leadItem && smalls.length === 0 ? <div className="gp-news-empty"><h2 className="gp-display">NO GUIDES FOUND</h2><p>Try another category or search.</p><button className="gp-button" onClick={() => { setQ(""); navigate({ to: ".", search: {} }); }}>Clear filters</button></div> : <>
           {leadItem && <GuideCard g={leadItem} lead />}
           <div className="gp-features-grid">{smalls.map((g) => <GuideCard key={g.id} g={g} />)}</div>
@@ -114,23 +116,29 @@ function Shell({ children }: { children: ReactNode }) {
 export function GuideArticle({ g }: { g: Guide }) {
   const [copied, setCopied] = useState(false);
   const s = g.series ? findSeries(g.series) : undefined;
-  const related = guides.filter((x) => x.id !== g.id && (x.game === g.game || x.category === g.category)).slice(0, 3);
+  const related = guides.filter((x) => x.id !== g.id && (x.game === g.game || x.category === g.category)).slice(0, 4);
+  const trending: TrendingStory[] = guides.filter((x) => x.status === "published" && x.id !== g.id).sort((a, b) => b.views - a.views).slice(0, 4).map((x) => ({
+    id: x.id, title: x.title, meta: `${fmt(x.publishedAt)} · ${x.author}`, link: { to: "/guides/$slug", slug: x.slug },
+  }));
   return <Shell>
-    <div className="gp-article-meta"><span className="gp-badge">{g.category}</span><span className="gp-meta">{fmt(g.publishedAt)} · {g.game} · By {g.author} · {g.readTime} min read</span></div>
-    <h1 className="gp-display">{g.title}</h1><p className="gp-article-deck">{g.excerpt}</p>
-    {SAMPLE_GUIDE_NOTE && <p className="gp-demo-note">{SAMPLE_GUIDE_NOTE}</p>}
-    <img className="gp-article-cover" src={g.featuredImage} alt={g.title} width={1280} height={720} fetchPriority="high" />
-    <div className="gp-article-body"><RichBody html={g.contentHtml} paragraphs={g.content} />{s && <p>Part of the <Link to="/guides/series/$slug" params={{ slug: s.slug }}>{s.name} guide series</Link>.</p>}</div>
-    <div className="gp-article-sharing"><button className="gp-button" onClick={() => { navigator.clipboard?.writeText(window.location.href); setCopied(true); }}>{copied ? "Link copied" : "Copy guide link"}</button></div>
-    <h2 className="gp-display gp-related-title">RELATED GUIDES</h2>
-    <div className="gp-features-grid">{related.map((x) => <GuideCard key={x.id} g={x} />)}</div>
+    <ArticleLayout section="Guides" trending={trending}>
+      <div className="gp-article-meta"><span className="gp-badge">{g.category}</span></div>
+      <h1 className="gp-display">{g.title}</h1><p className="gp-article-deck">{g.excerpt}</p>
+      <SampleNote note={SAMPLE_GUIDE_NOTE} />
+      <ArticleByline author={g.author} meta={`${fmt(g.publishedAt)} · ${g.readTime} min read · ${g.game}`} />
+      <img className="gp-article-cover" src={g.featuredImage} alt={g.title} width={1280} height={720} fetchPriority="high" />
+      <div className="gp-article-body"><RichBody html={g.contentHtml} paragraphs={g.content} />{s && <p>Part of the <Link to="/guides/series/$slug" params={{ slug: s.slug }}>{s.name} guide series</Link>.</p>}</div>
+      <div className="gp-article-sharing"><button className="gp-button" onClick={() => { navigator.clipboard?.writeText(window.location.href); setCopied(true); }}>{copied ? "Link copied" : "Copy guide link"}</button></div>
+      <h2 className="gp-display gp-related-title">RELATED GUIDES</h2>
+      <div className="gp-features-grid">{related.map((x) => <GuideCard key={x.id} g={x} />)}</div>
+    </ArticleLayout>
   </Shell>;
 }
 export function SeriesView({ s }: { s: GuideSeries }) {
   return <Shell>
     <div className="gp-article-meta"><span className="gp-badge">Guide Series</span></div>
     <h1 className="gp-display">{s.name}</h1><p className="gp-article-deck">{s.description}</p>
-    {SAMPLE_GUIDE_NOTE && <p className="gp-demo-note">{SAMPLE_GUIDE_NOTE}</p>}
+    <SampleNote note={SAMPLE_GUIDE_NOTE} />
     <img className="gp-article-cover" src={s.image} alt="" width={1280} height={720} fetchPriority="high" />
     <h2 className="gp-display gp-related-title">GUIDES IN THIS SERIES</h2>
     <div className="gp-features-grid">{guidesInSeries(s.slug).map((x) => <GuideCard key={x.id} g={x} />)}</div>

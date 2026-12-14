@@ -31,3 +31,4 @@
 - Keep publication-wide spacing (container width, section padding, grid gaps, card padding) in `src/templates/gamerspinas/spacing.css`, with selectors prefixed by `body` so they win regardless of per-page stylesheet order; page stylesheets share class names (e.g. `gp-features-grid`), so scope layout overrides by parent.
 - Keep Features, Esports and Guides article cards tall with two desktop columns and a compact sidebar; secondary tournament, coverage and guide-series grids also use two desktop columns to preserve large artwork.
 - Article bodies are stored as HTML written by the Tiptap-based `ArticleBodyEditor`; paste rules (Markdown detection, h1→h2 demotion) live in client-safe `src/core/paste-format.ts`, and public pages render that HTML through `RichBody` / the `gp-rich` class so formatting styles never leak into other article blocks.
+- Article pages share ArticleLayout.tsx/article.css: byline, readable gp-rich body and four same-section Trending links.

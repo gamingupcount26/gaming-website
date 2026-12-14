@@ -1,4 +1,6 @@
 import { RichBody } from "./RichBody";
+import { ArticleByline, ArticleLayout, type TrendingStory } from "./ArticleLayout";
+import { SampleNote } from "./SampleNote";
 import { Link, getRouteApi } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Clock3, Crown, Gamepad2, Cpu, Headphones, Keyboard, LibraryBig, Search, Award, Check, X, ArrowLeft } from "lucide-react";
@@ -76,7 +78,7 @@ export function ReviewsPage() {
     <section className="gp-reviews-main">
       <div className="gp-wrap gp-reviews-layout">
         <div id="reviews-grid">
-          {SAMPLE_REVIEW_NOTE && <p className="gp-review-sample">{SAMPLE_REVIEW_NOTE}</p>}
+          <SampleNote note={SAMPLE_REVIEW_NOTE} className="gp-review-sample" />
           {result.total === 0 ? <div className="gp-news-empty"><h2 className="gp-display">NO REVIEWS FOUND</h2><p>Try another category, score or search.</p><button className="gp-button" onClick={() => { setQ(""); navigate({ to: ".", search: {} }); }}>Clear filters</button></div>
             : <div className="gp-reviews-grid">{result.reviews.map((r) => <ReviewCard key={r.id} review={r} />)}</div>}
           {result.pages > 1 && <nav className="gp-news-pagination" aria-label="Reviews pagination">
@@ -110,21 +112,27 @@ export function ReviewsPage() {
 }
 
 export function ReviewArticle({ review }: { review: Review }) {
-  const related = relatedReviews(review);
+  const related = relatedReviews(review, 4);
+  const trending: TrendingStory[] = reviews.filter((r) => r.status === "published" && r.id !== review.id).sort((a, b) => b.views - a.views).slice(0, 4).map((r) => ({
+    id: r.id, title: r.title, meta: `${fmt(r.publishedAt)} · ${r.author}`, link: { to: "/reviews/$slug", slug: r.slug },
+  }));
   return <article className="gp-page gp-paper gp-review-article"><div className="gp-wrap gp-article">
     <Link to="/reviews" className="gp-text-link"><ArrowLeft size={16} /> Back to reviews</Link>
-    <div className="gp-article-meta"><span className="gp-badge">{review.category}</span><span className="gp-meta">{fmt(review.publishedAt)} · By {review.author} · {review.readTime} min read · {review.platform}</span></div>
-    <h1 className="gp-display">{review.title}</h1>
-    <p className="gp-article-deck">{review.excerpt}</p>
-    {SAMPLE_REVIEW_NOTE && <p className="gp-demo-note">{SAMPLE_REVIEW_NOTE}</p>}
-    <div className="gp-review-hero-row">{review.featuredImage && <img className="gp-article-cover" src={review.featuredImage} alt={review.title} width={1200} height={675} fetchPriority="high" />}
-      <div className="gp-review-scorecard"><ScoreBadge score={review.score} size="lg" /><strong>{scoreLabel(review.score)}</strong></div></div>
-    <div className="gp-article-body">
-      <RichBody intro html={review.contentHtml} paragraphs={review.content} />
-      <div className="gp-pros-cons"><div><h3>Pros</h3><ul>{review.pros.map((p) => <li key={p}><Check size={16} />{p}</li>)}</ul></div><div><h3>Cons</h3><ul>{review.cons.map((p) => <li key={p}><X size={16} />{p}</li>)}</ul></div></div>
-      <h2>Final verdict</h2><div className="gp-verdict"><ScoreBadge score={review.score} /><p>{review.verdict}</p></div>
-    </div>
-    <h2 className="gp-display gp-related-title">RELATED REVIEWS</h2>
-    <div className="gp-reviews-grid gp-related-reviews">{related.map((r) => <ReviewCard key={r.id} review={r} />)}</div>
+    <ArticleLayout section="Reviews" trending={trending}>
+      <div className="gp-article-meta"><span className="gp-badge">{review.category}</span></div>
+      <h1 className="gp-display">{review.title}</h1>
+      <p className="gp-article-deck">{review.excerpt}</p>
+      <SampleNote note={SAMPLE_REVIEW_NOTE} />
+      <ArticleByline author={review.author} meta={`${fmt(review.publishedAt)} · ${review.readTime} min read · ${review.platform}`} />
+      <div className="gp-review-hero-row">{review.featuredImage && <img className="gp-article-cover" src={review.featuredImage} alt={review.title} width={1200} height={675} fetchPriority="high" />}
+        <div className="gp-review-scorecard"><ScoreBadge score={review.score} size="lg" /><strong>{scoreLabel(review.score)}</strong></div></div>
+      <div className="gp-article-body">
+        <RichBody intro html={review.contentHtml} paragraphs={review.content} />
+        <div className="gp-pros-cons"><div><h3>Pros</h3><ul>{review.pros.map((p) => <li key={p}><Check size={16} />{p}</li>)}</ul></div><div><h3>Cons</h3><ul>{review.cons.map((p) => <li key={p}><X size={16} />{p}</li>)}</ul></div></div>
+        <h2>Final verdict</h2><div className="gp-verdict"><ScoreBadge score={review.score} /><p>{review.verdict}</p></div>
+      </div>
+      <h2 className="gp-display gp-related-title">RELATED REVIEWS</h2>
+      <div className="gp-reviews-grid gp-related-reviews">{related.map((r) => <ReviewCard key={r.id} review={r} />)}</div>
+    </ArticleLayout>
   </div></article>;
 }

@@ -65,9 +65,10 @@ export function htmlToText(html: string | null): string {
 
 const readTime = (r: CmsRow) => r.details?.readTime || Math.max(1, Math.ceil((r.content || "").replace(/<[^>]*>/g, " ").split(/\s+/).length / 200));
 const date = (r: CmsRow) => r.published_at || r.created_at || new Date().toISOString();
-const common = (r: CmsRow) => ({
-  id: r.id, slug: r.slug, title: r.title, excerpt: r.excerpt || "", author: r.author_name || "SavePHoint Staff",
-  publishedAt: date(r), updatedAt: r.updated_at || date(r), readTime: readTime(r), content: htmlToParagraphs(r.content), contentHtml: r.content || "",
+const currentBrand = (text: string) => text.replaceAll("GamersPinas", "SavePHoint");
+const common = (r: CmsRow, defaultAuthor = "SavePHoint Staff") => ({
+  id: r.id, slug: r.slug, title: currentBrand(r.title), excerpt: currentBrand(r.excerpt || ""), author: !r.author_name || r.author_name === "GamersPinas Staff" ? defaultAuthor : r.author_name,
+  publishedAt: date(r), updatedAt: r.updated_at || date(r), readTime: readTime(r), content: htmlToParagraphs(currentBrand(r.content || "")), contentHtml: currentBrand(r.content || ""),
   featured: !!r.is_featured, status: "published" as const, views: r.view_count || 0,
 });
 
@@ -81,11 +82,11 @@ export function toFeature(r: CmsRow): Feature {
 }
 export function toEsports(r: CmsRow): EsportsArticle {
   const d = r.details || {};
-  return { ...common(r), featuredImage: r.featured_image || fallbackImage.url, category: r.category as EsportsCategory, badge: d.badge || r.category, game: d.game || "", region: (d.region || "Philippines") as EsportsRegion, coverage: !!d.coverage, tournament: d.tournament || undefined };
+  return { ...common(r, "SavePHoint Esports Desk"), featuredImage: r.featured_image || fallbackImage.url, category: r.category as EsportsCategory, badge: d.badge || r.category, game: d.game || "", region: (d.region || "Philippines") as EsportsRegion, coverage: !!d.coverage, tournament: d.tournament || undefined };
 }
 export function toGuide(r: CmsRow): Guide {
   const d = r.details || {};
-  return { ...common(r), featuredImage: r.featured_image || fallbackImage.url, category: r.category as GuideCategory, game: d.game || "", series: d.series || undefined, likes: d.likes || 0 };
+  return { ...common(r, "SavePHoint Guides Team"), featuredImage: r.featured_image || fallbackImage.url, category: r.category as GuideCategory, game: d.game || "", series: d.series || undefined, likes: d.likes || 0 };
 }
 
 /* ---------------- Sample import ---------------- */

@@ -1,4 +1,6 @@
 import { RichBody } from "./RichBody";
+import { ArticleByline, ArticleLayout, type TrendingStory } from "./ArticleLayout";
+import { SampleNote } from "./SampleNote";
 import { Link, getRouteApi } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight, CalendarDays, ChevronLeft, ChevronRight, Clock3, Crown, Search, Trophy, Zap, Minus, Triangle } from "lucide-react";
@@ -104,7 +106,7 @@ export function EsportsPage() {
 
     <section className="gp-reviews-main"><div className="gp-wrap gp-features-layout gp-es-layout">
       <div id="esports-grid">
-        {SAMPLE_ESPORTS_NOTE && <p className="gp-review-sample">{SAMPLE_ESPORTS_NOTE}</p>}
+        <SampleNote note={SAMPLE_ESPORTS_NOTE} className="gp-review-sample" />
         {!lead ? <div className="gp-news-empty"><h2 className="gp-display">NO STORIES FOUND</h2><p>Try another category, region or search.</p><button className="gp-button" onClick={() => { setQ(""); navigate({ to: ".", search: {} }); }}>Clear filters</button></div> : <>
           <EsportsArticleCard a={lead} lead />
           <div className="gp-features-grid">{smalls.map((a) => <EsportsArticleCard key={a.id} a={a} />)}</div>
@@ -133,18 +135,24 @@ function DetailShell({ children }: { children: ReactNode }) {
 }
 export function EsportsArticleView({ a }: { a: EsportsArticle }) {
   const [copied, setCopied] = useState(false);
-  const related = esportsArticles.filter((x) => x.id !== a.id && (x.game === a.game || x.category === a.category)).slice(0, 3);
+  const related = esportsArticles.filter((x) => x.id !== a.id && (x.game === a.game || x.category === a.category)).slice(0, 4);
+  const trending: TrendingStory[] = esportsArticles.filter((x) => x.status === "published" && x.id !== a.id).sort((x, y) => Date.parse(y.publishedAt) - Date.parse(x.publishedAt)).slice(0, 4).map((x) => ({
+    id: x.id, title: x.title, meta: `${fmt(x.publishedAt)} · ${x.author}`, link: { to: "/esports/$slug", slug: x.slug },
+  }));
   const t = a.tournament ? tournaments.find((x) => x.slug === a.tournament) : undefined;
   return <DetailShell>
-    <div className="gp-article-meta"><span className="gp-badge">{a.badge}</span><span className="gp-meta">{fmt(a.publishedAt)} · {a.game} · {a.readTime} min read</span></div>
-    <h1 className="gp-display">{a.title}</h1><p className="gp-article-deck">{a.excerpt}</p>
-    {SAMPLE_ESPORTS_NOTE && <p className="gp-demo-note">{SAMPLE_ESPORTS_NOTE}</p>}
-    <img className="gp-article-cover" src={a.featuredImage} alt={a.title} width={1280} height={720} fetchPriority="high" />
-    <div className="gp-article-body"><RichBody html={a.contentHtml} paragraphs={a.content} />
-      {t && <p>Part of <Link to="/esports/tournaments/$slug" params={{ slug: t.slug }}>{t.name}</Link>.</p>}</div>
-    <div className="gp-article-sharing"><button className="gp-button" onClick={() => { navigator.clipboard?.writeText(window.location.href); setCopied(true); }}>{copied ? "Link copied" : "Copy article link"}</button></div>
-    <h2 className="gp-display gp-related-title">RELATED STORIES</h2>
-    <div className="gp-features-grid">{related.map((x) => <EsportsArticleCard key={x.id} a={x} />)}</div>
+    <ArticleLayout section="Esports" trending={trending}>
+      <div className="gp-article-meta"><span className="gp-badge">{a.badge}</span></div>
+      <h1 className="gp-display">{a.title}</h1><p className="gp-article-deck">{a.excerpt}</p>
+      <SampleNote note={SAMPLE_ESPORTS_NOTE} />
+      <ArticleByline author={a.author} meta={`${fmt(a.publishedAt)} · ${a.readTime} min read · ${a.game}`} />
+      <img className="gp-article-cover" src={a.featuredImage} alt={a.title} width={1280} height={720} fetchPriority="high" />
+      <div className="gp-article-body"><RichBody html={a.contentHtml} paragraphs={a.content} />
+        {t && <p>Part of <Link to="/esports/tournaments/$slug" params={{ slug: t.slug }}>{t.name}</Link>.</p>}</div>
+      <div className="gp-article-sharing"><button className="gp-button" onClick={() => { navigator.clipboard?.writeText(window.location.href); setCopied(true); }}>{copied ? "Link copied" : "Copy article link"}</button></div>
+      <h2 className="gp-display gp-related-title">RELATED STORIES</h2>
+      <div className="gp-features-grid">{related.map((x) => <EsportsArticleCard key={x.id} a={x} />)}</div>
+    </ArticleLayout>
   </DetailShell>;
 }
 export function TournamentView({ t }: { t: Tournament }) {
@@ -152,7 +160,7 @@ export function TournamentView({ t }: { t: Tournament }) {
   return <DetailShell>
     <div className="gp-article-meta"><span className={`gp-status gp-status-${t.status}`}>{statusLabel[t.status]}</span><span className="gp-meta">{t.game} · {t.region} · {fmt(t.startDate)} – {fmt(t.endDate)}</span></div>
     <h1 className="gp-display">{t.name}</h1><p className="gp-article-deck">{t.stage}</p>
-    {SAMPLE_ESPORTS_NOTE && <p className="gp-demo-note">{SAMPLE_ESPORTS_NOTE}</p>}
+    <SampleNote note={SAMPLE_ESPORTS_NOTE} />
     <img className="gp-article-cover" src={t.banner} alt="" width={1280} height={720} fetchPriority="high" />
     <div className="gp-article-body"><p>{t.description}</p></div>
     {list.length > 0 && <><h2 className="gp-display gp-related-title">TOURNAMENT STORIES</h2><div className="gp-features-grid">{list.map((x) => <EsportsArticleCard key={x.id} a={x} />)}</div></>}
@@ -162,7 +170,7 @@ export function TeamView({ team }: { team: Team }) {
   const list = articlesForTeam(team);
   return <DetailShell>
     <div className="gp-team-head"><TeamLogo team={team} /><div><h1 className="gp-display">{team.name}</h1><p className="gp-meta">{team.region} · {team.games.join(", ")}</p></div></div>
-    {SAMPLE_ESPORTS_NOTE && <p className="gp-demo-note">{SAMPLE_ESPORTS_NOTE}</p>}
+    <SampleNote note={SAMPLE_ESPORTS_NOTE} />
     <div className="gp-article-body"><p>Illustrative ranking: #{team.ranking} ({team.rankingMovement === 0 ? "no change" : `${team.rankingMovement > 0 ? "+" : ""}${team.rankingMovement}`}). Verified rosters, results and rankings will appear here once connected to a trusted source.</p></div>
     {list.length > 0 && <><h2 className="gp-display gp-related-title">TEAM STORIES</h2><div className="gp-features-grid">{list.map((x) => <EsportsArticleCard key={x.id} a={x} />)}</div></>}
   </DetailShell>;

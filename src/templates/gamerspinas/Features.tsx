@@ -1,4 +1,6 @@
 import { RichBody } from "./RichBody";
+import { ArticleByline, ArticleLayout, type TrendingStory } from "./ArticleLayout";
+import { SampleNote } from "./SampleNote";
 import { Link, getRouteApi } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, BarChart3, CalendarDays, ChevronLeft, ChevronRight, Clock3, Crown, Gamepad2, Layers, MessageSquareText, Mic, Search, Users, Zap, MessageCircle } from "lucide-react";
@@ -71,7 +73,7 @@ export function FeaturesPage() {
 
     <section className="gp-reviews-main"><div className="gp-wrap gp-features-layout">
       <div id="features-grid">
-        {SAMPLE_FEATURE_NOTE && <p className="gp-review-sample">{SAMPLE_FEATURE_NOTE}</p>}
+        <SampleNote note={SAMPLE_FEATURE_NOTE} className="gp-review-sample" />
         {result.total === 0 && !showLead ? <div className="gp-news-empty"><h2 className="gp-display">NO FEATURES FOUND</h2><p>Try another category or search.</p><button className="gp-button" onClick={() => { setQ(""); navigate({ to: ".", search: {} }); }}>Clear filters</button></div> : <>
           {leadItem && <FeatureCard f={leadItem} lead />}
           <div className="gp-features-grid">{smalls.map((f) => <FeatureCard key={f.id} f={f} />)}</div>
@@ -113,20 +115,26 @@ export function FeaturesPage() {
 export function FeatureArticle({ feature }: { feature: Feature }) {
   const share = (url: string) => window.open(url, "_blank", "noopener,noreferrer");
   const [copied, setCopied] = useState(false);
+  const trending: TrendingStory[] = features.filter((f) => f.status === "published" && f.id !== feature.id).sort((a, b) => b.views - a.views).slice(0, 4).map((f) => ({
+    id: f.id, title: f.title, meta: `${fmt(f.publishedAt)} · ${f.author}`, link: { to: "/features/$slug", slug: f.slug },
+  }));
   return <article className="gp-page gp-paper gp-review-article"><div className="gp-wrap gp-article">
     <Link to="/features" className="gp-text-link"><ArrowLeft size={16} /> Back to features</Link>
-    <div className="gp-article-meta"><span className="gp-badge">{feature.category}</span><span className="gp-meta">{fmt(feature.publishedAt)} · By {feature.author} · {feature.readTime} min read</span></div>
-    <h1 className="gp-display">{feature.title}</h1>
-    <p className="gp-article-deck">{feature.excerpt}</p>
-    {SAMPLE_FEATURE_NOTE && <p className="gp-demo-note">{SAMPLE_FEATURE_NOTE}</p>}
-    {feature.featuredImage && <img className="gp-article-cover" src={feature.featuredImage} alt={feature.title} width={1200} height={675} fetchPriority="high" />}
-    <div className="gp-article-body"><RichBody intro html={feature.contentHtml} paragraphs={feature.content} /></div>
-    <div className="gp-article-sharing">
-      <button className="gp-button" onClick={() => { navigator.clipboard?.writeText(window.location.href); setCopied(true); }}>{copied ? "Link copied" : "Copy article link"}</button>
-      <button className="gp-button" onClick={() => share(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`)}>Share on Facebook</button>
-      <button className="gp-button" onClick={() => share(`https://twitter.com/intent/tweet?text=${encodeURIComponent(feature.title)}&url=${encodeURIComponent(window.location.href)}`)}>Share on X</button>
-    </div>
-    <h2 className="gp-display gp-related-title">RELATED STORIES</h2>
-    <div className="gp-features-grid gp-related-features">{relatedFeatures(feature).map((f) => <FeatureCard key={f.id} f={f} />)}</div>
+    <ArticleLayout section="Features" trending={trending}>
+      <div className="gp-article-meta"><span className="gp-badge">{feature.category}</span></div>
+      <h1 className="gp-display">{feature.title}</h1>
+      <p className="gp-article-deck">{feature.excerpt}</p>
+      <SampleNote note={SAMPLE_FEATURE_NOTE} />
+      <ArticleByline author={feature.author} meta={`${fmt(feature.publishedAt)} · ${feature.readTime} min read`} />
+      {feature.featuredImage && <img className="gp-article-cover" src={feature.featuredImage} alt={feature.title} width={1200} height={675} fetchPriority="high" />}
+      <div className="gp-article-body"><RichBody intro html={feature.contentHtml} paragraphs={feature.content} /></div>
+      <div className="gp-article-sharing">
+        <button className="gp-button" onClick={() => { navigator.clipboard?.writeText(window.location.href); setCopied(true); }}>{copied ? "Link copied" : "Copy article link"}</button>
+        <button className="gp-button" onClick={() => share(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`)}>Share on Facebook</button>
+        <button className="gp-button" onClick={() => share(`https://twitter.com/intent/tweet?text=${encodeURIComponent(feature.title)}&url=${encodeURIComponent(window.location.href)}`)}>Share on X</button>
+      </div>
+      <h2 className="gp-display gp-related-title">RELATED STORIES</h2>
+      <div className="gp-features-grid gp-related-features">{relatedFeatures(feature, 4).map((f) => <FeatureCard key={f.id} f={f} />)}</div>
+    </ArticleLayout>
   </div></article>;
 }

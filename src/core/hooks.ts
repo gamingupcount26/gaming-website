@@ -112,7 +112,7 @@ export function useArticlePageData(slug: string): ArticlePageData {
       setLoading(false);
       if (!data) return;
       incrementViewCount(data.id);
-      const related = await getRelatedPosts(data);
+      const related = await getRelatedPosts(data, 4);
       if (!cancelled) setRelatedPosts(related);
     })().catch(() => !cancelled && setLoading(false));
     return () => {
