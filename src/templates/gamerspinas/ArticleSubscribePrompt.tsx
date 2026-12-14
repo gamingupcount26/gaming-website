@@ -29,7 +29,7 @@ function VisitPrompt({ pathname }: { pathname: string }) {
     setBusy(true); setStatus("");
     try {
       await subscribeToNewsletter(name, email);
-      if (active.current) setStatus("Subscription complete. Welcome to GamersPinas.");
+      if (active.current) setStatus("Subscription complete. Welcome to SavePHoint.");
     } catch (error) {
       if (active.current) setStatus(error instanceof Error ? error.message : "Subscription failed. Please try again.");
     } finally { if (active.current) setBusy(false); }
@@ -39,7 +39,7 @@ function VisitPrompt({ pathname }: { pathname: string }) {
       <Dialog.Overlay className="gp-subscribe-overlay" />
       <Dialog.Content className="gp-subscribe-modal gp-subscribe-floating">
         <Dialog.Close className="gp-subscribe-close" aria-label="Close newsletter signup"><X size={21}/></Dialog.Close>
-        <p className="gp-kicker">THE GAMERSPINAS NEWSLETTER</p>
+        <p className="gp-kicker">THE SavePHoint NEWSLETTER</p>
         <Dialog.Title className="gp-display" asChild><h2>STAY IN THE LOOP.</h2></Dialog.Title>
         <Dialog.Description>Get the latest gaming news, Filipino gaming stories, and exclusive updates straight to your inbox.</Dialog.Description>
         <form onSubmit={submit}>

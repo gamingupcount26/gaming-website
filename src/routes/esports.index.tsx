@@ -13,7 +13,7 @@ const description = "Philippine esports news, match results, team updates, tourn
 export const Route = createFileRoute("/esports/")({
   validateSearch: searchSchema,
   head: () => ({
-    meta: [{ title: "Esports — GamersPinas" }, { name: "description", content: description }, { property: "og:title", content: "Esports — GamersPinas" }, { property: "og:description", content: description }, { property: "og:url", content: "/esports" }],
+    meta: [{ title: "Esports — SavePHoint" }, { name: "description", content: description }, { property: "og:title", content: "Esports — SavePHoint" }, { property: "og:description", content: description }, { property: "og:url", content: "/esports" }],
     links: [{ rel: "canonical", href: "/esports" }],
   }),
   component: Page,

@@ -36,11 +36,11 @@ const team = [
 
 export function AboutPage() {
   return <div className="gp-page gp-info">
-    <InfoHero kicker="ABOUT GAMERSPINAS" title="FOR FILIPINO GAMERS." lime="BY FILIPINO GAMERS." text="GamersPinas is the Philippines' home for gaming news, reviews, features, esports and guides — a publication built by players, for players." />
+    <InfoHero kicker="ABOUT SavePHoint" title="FOR FILIPINO GAMERS." lime="BY FILIPINO GAMERS." text="SavePHoint is the Philippines' home for gaming news, reviews, features, esports and guides — a publication built by players, for players." />
     <section className="gp-paper gp-info-band"><div className="gp-wrap gp-info-split">
       <div><h2 className="gp-display">OUR STORY</h2></div>
       <div className="gp-info-prose">
-        <p>Filipinos are some of the most passionate gamers in the world, yet most gaming coverage is written far from home. GamersPinas started to change that: a place where the stories, prices, servers, teams and communities of the Philippines come first.</p>
+        <p>Filipinos are some of the most passionate gamers in the world, yet most gaming coverage is written far from home. SavePHoint started to change that: a place where the stories, prices, servers, teams and communities of the Philippines come first.</p>
         <p>From the latest releases and patch notes to MPL match days and late-night computer-shop sessions, we cover gaming the way Filipino players actually live it — on PC, console and mobile.</p>
       </div>
     </div></section>
@@ -75,27 +75,27 @@ function Legal({ kicker, title, lime, intro, clauses }: { kicker: string; title:
 }
 
 export function PrivacyPage() {
-  return <Legal kicker="LEGAL" title="PRIVACY" lime="POLICY" intro="How GamersPinas collects, uses and protects your information when you read our site or join our newsletter." clauses={[
-    ["Who we are", ["GamersPinas is an online gaming publication based in the Philippines. This policy explains how we handle personal information in line with the Philippine Data Privacy Act of 2012 (Republic Act No. 10173)."]],
+  return <Legal kicker="LEGAL" title="PRIVACY" lime="POLICY" intro="How SavePHoint collects, uses and protects your information when you read our site or join our newsletter." clauses={[
+    ["Who we are", ["SavePHoint is an online gaming publication based in the Philippines. This policy explains how we handle personal information in line with the Philippine Data Privacy Act of 2012 (Republic Act No. 10173)."]],
     ["Information we collect", ["Newsletter: when you subscribe, we collect your email address.", "Usage data: like most websites, we receive basic technical information such as your browser type, device, pages visited and approximate location, which helps us understand what readers enjoy.", "We do not ask for or knowingly collect sensitive personal information."]],
     ["How we use it", ["To send the newsletters you signed up for, to improve our coverage and site performance, and to keep the site secure. We never sell your personal information."]],
     ["Cookies", ["We use cookies and similar technologies to keep the site working and to measure readership. You can block or delete cookies in your browser settings; some features may not work as expected if you do."]],
     ["Third-party services", ["We rely on trusted providers for hosting, email delivery and analytics. Links and embeds (for example YouTube or social media posts) are governed by those services' own privacy policies."]],
     ["How long we keep data", ["We keep your email address until you unsubscribe. Usage data is kept only as long as needed for the purposes above."]],
     ["Your rights", ["You may ask to access, correct or delete your personal information, object to its processing, or withdraw consent at any time. Every newsletter includes an unsubscribe link."]],
-    ["Children", ["GamersPinas is intended for a general audience. We do not knowingly collect personal information from children under 13 without parental consent."]],
+    ["Children", ["SavePHoint is intended for a general audience. We do not knowingly collect personal information from children under 13 without parental consent."]],
     ["Changes and contact", [`We may update this policy from time to time; the date above shows the latest version. For privacy questions or requests, email ${EMAIL}.`]],
   ]} />;
 }
 
 export function TermsPage() {
-  return <Legal kicker="LEGAL" title="TERMS OF" lime="SERVICE" intro="The rules for using GamersPinas. By reading our site or subscribing to our newsletter, you agree to these terms." clauses={[
-    ["Using GamersPinas", ["You may read, share links to and enjoy our content for personal, non-commercial use. Please don't misuse the site, attempt to disrupt it, or access it through automated means that place an unreasonable load on it."]],
-    ["Our content", ["Articles, reviews, guides, graphics and the GamersPinas name and logo belong to GamersPinas unless stated otherwise. You may quote short excerpts with a credit and link back; republishing full articles requires our written permission.", "Game titles, screenshots, logos and trademarks belong to their respective owners and are used for news, review and commentary purposes."]],
+  return <Legal kicker="LEGAL" title="TERMS OF" lime="SERVICE" intro="The rules for using SavePHoint. By reading our site or subscribing to our newsletter, you agree to these terms." clauses={[
+    ["Using SavePHoint", ["You may read, share links to and enjoy our content for personal, non-commercial use. Please don't misuse the site, attempt to disrupt it, or access it through automated means that place an unreasonable load on it."]],
+    ["Our content", ["Articles, reviews, guides, graphics and the SavePHoint name and logo belong to SavePHoint unless stated otherwise. You may quote short excerpts with a credit and link back; republishing full articles requires our written permission.", "Game titles, screenshots, logos and trademarks belong to their respective owners and are used for news, review and commentary purposes."]],
     ["Opinions and accuracy", ["Reviews and features reflect the honest opinions of our writers. We work hard to be accurate, but news can change quickly, so content is provided as-is and may contain errors we will correct when found."]],
     ["Sponsored content and links", ["Sponsored posts and partnerships are always clearly labelled. Some links may go to third-party sites we do not control, and we are not responsible for their content or practices."]],
-    ["Newsletter", ["By subscribing you agree to receive emails from GamersPinas. You can unsubscribe at any time using the link in every email."]],
-    ["Limitation of liability", ["To the extent allowed by law, GamersPinas is not liable for any loss or damage arising from your use of the site or reliance on its content."]],
+    ["Newsletter", ["By subscribing you agree to receive emails from SavePHoint. You can unsubscribe at any time using the link in every email."]],
+    ["Limitation of liability", ["To the extent allowed by law, SavePHoint is not liable for any loss or damage arising from your use of the site or reliance on its content."]],
     ["Governing law", ["These terms are governed by the laws of the Republic of the Philippines."]],
     ["Changes and contact", [`We may update these terms; continued use of the site means you accept the latest version. Questions? Email ${EMAIL}.`]],
   ]} />;

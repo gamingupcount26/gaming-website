@@ -49,9 +49,9 @@ const seeds: Seed[] = [
   ["best-gaming-headsets-budget", "Best Budget Gaming Headsets in the Philippines", "Hardware Guides", consoleImage.url, "2024-12-20", 9, 5200, 300, "PC Hardware", "Comfortable, clear headsets that won't break the bank."],
   ["elden-ring-beginner-builds", "Elden Ring: Beginner Builds That Carry You Through", "Builds", ruin.url, "2024-12-18", 12, 7100, 470, "Elden Ring", "Simple, strong builds for your first playthrough."],
 ];
-const body = (t: string) => [`${t} This is a sample guide written to show how GamersPinas guides will look; it is not a verified walkthrough.`, "Real guides published from the content dashboard will replace these samples with tested steps, screenshots and tips.", "Until then, treat the advice on this page as placeholder text."];
+const body = (t: string) => [`${t} This is a sample guide written to show how SavePHoint guides will look; it is not a verified walkthrough.`, "Real guides published from the content dashboard will replace these samples with tested steps, screenshots and tips.", "Until then, treat the advice on this page as placeholder text."];
 export const guides: Guide[] = seeds.map(([slug, title, category, featuredImage, date, readTime, views, likes, game, excerpt, extra], i) => ({
-  id: `g-${i + 1}`, slug, title, excerpt, featuredImage, category, game, author: "GamersPinas Guides Team", publishedAt: `${date}T08:00:00Z`,
+  id: `g-${i + 1}`, slug, title, excerpt, featuredImage, category, game, author: "SavePHoint Guides Team", publishedAt: `${date}T08:00:00Z`,
   readTime, content: body(excerpt), featured: false, status: "published", views, likes, ...extra,
 }));
 

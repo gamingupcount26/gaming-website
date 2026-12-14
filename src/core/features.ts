@@ -38,10 +38,10 @@ const seeds: Seed[] = [
   ["what-game-prices-tell-us", "What Regional Pricing Tells Us About the Market", "Analysis", consoleImage.url, "2024-12-10", 12, 2900, "A closer look at how publishers price games for Southeast Asia."],
 ];
 export const features: Feature[] = seeds.map(([slug, title, category, image, date, read, views, excerpt, flags], i) => ({
-  id: `feature-${i + 1}`, slug, title, excerpt, featuredImage: image, category, author: "GamersPinas Staff",
+  id: `feature-${i + 1}`, slug, title, excerpt, featuredImage: image, category, author: "SavePHoint Staff",
   publishedAt: `${date}T09:00:00Z`, updatedAt: `${date}T09:00:00Z`, readTime: read, views, status: "published",
   featured: !!flags?.featured, series: !!flags?.series, interview: !!flags?.interview,
-  content: [excerpt, "This is a sample long-form feature for the GamersPinas Features section. It shows how introductions, body text and related stories will appear once your editors publish real pieces.", "Replace this placeholder with reported, verified writing before presenting it to readers as fact."],
+  content: [excerpt, "This is a sample long-form feature for the SavePHoint Features section. It shows how introductions, body text and related stories will appear once your editors publish real pieces.", "Replace this placeholder with reported, verified writing before presenting it to readers as fact."],
 }));
 
 const published = () => features.filter((f) => f.status === "published");

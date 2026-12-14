@@ -13,7 +13,7 @@ const description = "Game guides, walkthroughs, builds, tips and hardware how-to
 export const Route = createFileRoute("/guides/")({
   validateSearch: searchSchema,
   head: () => ({
-    meta: [{ title: "Guides — GamersPinas" }, { name: "description", content: description }, { property: "og:title", content: "Guides — GamersPinas" }, { property: "og:description", content: description }, { property: "og:url", content: "/guides" }],
+    meta: [{ title: "Guides — SavePHoint" }, { name: "description", content: description }, { property: "og:title", content: "Guides — SavePHoint" }, { property: "og:description", content: description }, { property: "og:url", content: "/guides" }],
     links: [{ rel: "canonical", href: "/guides" }],
   }),
   component: Page,

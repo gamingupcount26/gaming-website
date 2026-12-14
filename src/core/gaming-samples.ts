@@ -145,10 +145,10 @@ export const samplePosts: Post[] = examples.map(([title, category, image, excerp
   views: ((i * 7 + 3) % 20) * 100,
   read_time: 3 + (i % 5),
   featured: i < 4,
-  author_name: "GamersPinas Editorial",
+  author_name: "SavePHoint Editorial",
   author_role: "Demo article",
   tags: ["Sample content"],
-  content: `<p><strong>Sample article — not a verified news report.</strong> This story demonstrates the GamersPinas reading experience. Its artwork is AI-generated.</p><h2>A home for Filipino gamers</h2><p>${excerpt} GamersPinas is a space for the stories, people, and games that bring our community together.</p><h2>Play. Discover. Connect.</h2><p>This is preview content, not a report about an announced release, confirmed event, or real-world price. Published articles from the connected content system replace these samples automatically.</p>`,
+  content: `<p><strong>Sample article — not a verified news report.</strong> This story demonstrates the SavePHoint reading experience. Its artwork is AI-generated.</p><h2>A home for Filipino gamers</h2><p>${excerpt} SavePHoint is a space for the stories, people, and games that bring our community together.</p><h2>Play. Discover. Connect.</h2><p>This is preview content, not a report about an announced release, confirmed event, or real-world price. Published articles from the connected content system replace these samples automatically.</p>`,
 }));
 
 export function isSamplePost(post: Pick<Post, "id">) {

@@ -41,9 +41,9 @@ const seeds: Seed[] = [
   ["casters-of-ph-esports", "The Voices of PH Esports: Meet the Local Casters", "Features", "Feature", pro.url, "2024-12-28", 8, "Multi-game", "Philippines", "The people behind the mic who make every clutch moment louder."],
   ["echo-new-coach", "Echo Names a New Head Coach for the Upcoming Split", "Teams", "Team News", team.url, "2024-12-22", 3, "Mobile Legends: Bang Bang", "Philippines", "A sample coaching change and what it might mean for the roster."],
 ];
-const body = (t: string) => [`${t} This is sample coverage written to show how GamersPinas esports articles will look; it does not report real events.`, "Once real articles are published from the content dashboard, they will replace these samples with verified reporting, quotes and results.", "Until then, treat every score, schedule and ranking on this page as an illustration of the layout."];
+const body = (t: string) => [`${t} This is sample coverage written to show how SavePHoint esports articles will look; it does not report real events.`, "Once real articles are published from the content dashboard, they will replace these samples with verified reporting, quotes and results.", "Until then, treat every score, schedule and ranking on this page as an illustration of the layout."];
 export const esportsArticles: EsportsArticle[] = seeds.map(([slug, title, category, badge, featuredImage, date, readTime, game, region, excerpt, extra], i) => ({
-  id: `es-${i + 1}`, slug, title, excerpt, featuredImage, category, badge, game, region, author: "GamersPinas Esports Desk",
+  id: `es-${i + 1}`, slug, title, excerpt, featuredImage, category, badge, game, region, author: "SavePHoint Esports Desk",
   publishedAt: `${date}T08:00:00Z`, readTime, content: body(excerpt), featured: false, coverage: false, status: "published", ...extra,
 }));
 

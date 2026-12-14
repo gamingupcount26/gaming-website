@@ -7,3 +7,5 @@
 - [x] Verify desktop/mobile presentation and homepage interactions.
 - [ ] Create article tables in the user's Supabase project (waiting on user to run ashia_full_setup.sql).
 - [ ] Activate newsletter storage in the user's Supabase project (waiting on user to run gamerspinas_newsletter_setup.sql).
+
+- [x] Change the final website name to SavePHoint, preserving logo styling with lime PH, and verify desktop/mobile branding.

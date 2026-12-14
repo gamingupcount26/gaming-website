@@ -48,17 +48,17 @@ const seeds: Seed[] = [
   ["skull-and-bones", "Skull and Bones Review", "Games", "PC, PS5, Xbox", arena.url, 5.9, "2024-11-02", 9, 2600, "Ship combat is fun in bursts, but the rest of the pirate fantasy feels thin.", ["Fun naval battles", "Good ship customisation"], ["Repetitive missions", "Little to do on land"]],
 ];
 
-export let SAMPLE_REVIEW_NOTE = "Sample review · scores and text are placeholders, not a verified GamersPinas verdict";
+export let SAMPLE_REVIEW_NOTE = "Sample review · scores and text are placeholders, not a verified SavePHoint verdict";
 /** Hide the sample label once real published content replaces the samples. */
 export function markLiveREVIEW() { SAMPLE_REVIEW_NOTE = ""; }
 export const reviews: Review[] = seeds.map(([slug, title, category, platform, image, score, date, read, views, excerpt, pros, cons], i) => ({
-  id: `review-${i + 1}`, slug, title, excerpt, featuredImage: image, category, platform, author: "GamersPinas Staff",
+  id: `review-${i + 1}`, slug, title, excerpt, featuredImage: image, category, platform, author: "SavePHoint Staff",
   publishedAt: `${date}T09:00:00Z`, updatedAt: `${date}T09:00:00Z`, score, readTime: read, views,
   verdict: `${scoreLabel(score)}. ${excerpt}`, pros, cons, featured: i === 0, status: "published",
   content: [
     `${title.replace(/ Review.*$/, "")} arrives with plenty of expectations, and this sample review walks through what matters most to Filipino players on ${platform}.`,
     "We look at moment-to-moment play, performance, value for money in the Philippines, and how well it holds up after many hours.",
-    "This is placeholder copy for the GamersPinas Reviews system. Replace it with your editor's full review once published.",
+    "This is placeholder copy for the SavePHoint Reviews system. Replace it with your editor's full review once published.",
   ],
 }));
 

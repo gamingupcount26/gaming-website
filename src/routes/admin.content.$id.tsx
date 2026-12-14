@@ -7,7 +7,7 @@ import { supabase, contentDb } from "@/lib/supabase";
 import type { CmsRow } from "@/core/cms";
 
 export const Route = createFileRoute("/admin/content/$id")({
-  head: () => ({ meta: [{ title: "Edit content — GamersPinas Admin" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "Edit content — SavePHoint Admin" }, { name: "robots", content: "noindex" }] }),
   component: EditContentPage,
 });
 

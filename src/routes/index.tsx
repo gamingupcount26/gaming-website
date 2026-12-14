@@ -6,13 +6,13 @@ export const Route = createFileRoute("/")({
   validateSearch: (search: Record<string, unknown>): { category?: string } => ({ category: typeof search["category"] === "string" ? search["category"] : undefined }),
   head: () => ({
     meta: [
-      { title: "GamersPinas | The Philippines’ Home for Gaming News" },
+      { title: "SavePHoint | The Philippines’ Home for Gaming News" },
       {
         name: "description",
         content:
           "The latest in games, esports, releases, updates, and the Filipino gaming scene.",
       },
-      { property: "og:title", content: "GamersPinas | The Philippines’ Home for Gaming News" },
+      { property: "og:title", content: "SavePHoint | The Philippines’ Home for Gaming News" },
       {
         property: "og:description",
         content:

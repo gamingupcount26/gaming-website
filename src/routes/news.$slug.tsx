@@ -7,8 +7,8 @@ import { scopeCss } from "@/lib/scope-css";
 export const Route = createFileRoute("/news/$slug")({
   head: ({ params }) => ({
     meta: [
-      { title: `Article — GamersPinas` },
-      { name: "description", content: "A gaming story from GamersPinas." },
+      { title: `Article — SavePHoint` },
+      { name: "description", content: "A gaming story from SavePHoint." },
       { property: "og:type", content: "article" },
       { property: "og:url", content: `/news/${params.slug}` },
     ],

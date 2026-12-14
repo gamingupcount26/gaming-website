@@ -2,10 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useTemplate } from "@/core/useTemplate";
 import { TermsPage } from "@/templates/gamerspinas/Info";
 
-const description = "The terms for using GamersPinas.";
+const description = "The terms for using SavePHoint.";
 export const Route = createFileRoute("/terms")({
   head: () => ({
-    meta: [{ title: "Terms of Service — GamersPinas" }, { name: "description", content: description }, { property: "og:title", content: "Terms of Service — GamersPinas" }, { property: "og:description", content: description }],
+    meta: [{ title: "Terms of Service — SavePHoint" }, { name: "description", content: description }, { property: "og:title", content: "Terms of Service — SavePHoint" }, { property: "og:description", content: description }],
     links: [{ rel: "canonical", href: "/terms" }],
   }),
   component: Page,

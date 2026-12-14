@@ -66,7 +66,7 @@ export function htmlToText(html: string | null): string {
 const readTime = (r: CmsRow) => r.details?.readTime || Math.max(1, Math.ceil((r.content || "").replace(/<[^>]*>/g, " ").split(/\s+/).length / 200));
 const date = (r: CmsRow) => r.published_at || r.created_at || new Date().toISOString();
 const common = (r: CmsRow) => ({
-  id: r.id, slug: r.slug, title: r.title, excerpt: r.excerpt || "", author: r.author_name || "GamersPinas Staff",
+  id: r.id, slug: r.slug, title: r.title, excerpt: r.excerpt || "", author: r.author_name || "SavePHoint Staff",
   publishedAt: date(r), updatedAt: r.updated_at || date(r), readTime: readTime(r), content: htmlToParagraphs(r.content),
   featured: !!r.is_featured, status: "published" as const, views: r.view_count || 0,
 });
@@ -95,11 +95,11 @@ const paras = (c: string[]) => c.map((t) => `<p>${esc(t)}</p>`).join("\n");
 export function sampleRows(news: Post[]) {
   const base = (x: { slug: string; title: string; excerpt: string; featuredImage: string | null; category: string; publishedAt: string; featured: boolean; content: string[]; readTime: number }, section: CmsSection, views: number, details: CmsDetails) => ({
     section, slug: x.slug, title: x.title, excerpt: x.excerpt, content: paras(x.content), featured_image: x.featuredImage, category: x.category,
-    status: "published", is_featured: x.featured, view_count: views, author_name: "GamersPinas Staff", published_at: x.publishedAt, details: { ...details, readTime: x.readTime },
+    status: "published", is_featured: x.featured, view_count: views, author_name: "SavePHoint Staff", published_at: x.publishedAt, details: { ...details, readTime: x.readTime },
   });
   return [
     ...news.map((p) => ({ section: "news", slug: p.slug, title: p.title, excerpt: p.excerpt, content: p.content ?? null, featured_image: p.featured_image, category: p.category, tags: p.tags ?? [],
-      status: "published", is_featured: !!p.featured, view_count: p.views ?? 0, author_name: p.author_name || "GamersPinas Staff", published_at: p.published_at, details: { platforms: p.platforms ?? [], readTime: p.read_time } })),
+      status: "published", is_featured: !!p.featured, view_count: p.views ?? 0, author_name: p.author_name || "SavePHoint Staff", published_at: p.published_at, details: { platforms: p.platforms ?? [], readTime: p.read_time } })),
     ...snap.reviews.map((r) => base(r, "reviews", r.views, { platform: r.platform, score: r.score, verdict: r.verdict, pros: r.pros, cons: r.cons })),
     ...snap.features.map((f) => base(f, "features", f.views, { seriesFeature: !!f.series, interview: !!f.interview })),
     ...snap.esports.map((a) => base(a, "esports", 0, { game: a.game, region: a.region, badge: a.badge, tournament: a.tournament, coverage: a.coverage })),

@@ -8,8 +8,8 @@ import { supabase } from "@/lib/supabase";
 export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
-      { title: "Admin Sign In — GamersPinas" },
-      { name: "description", content: "Sign in to manage GamersPinas content." },
+      { title: "Admin Sign In — SavePHoint" },
+      { name: "description", content: "Sign in to manage SavePHoint content." },
     ],
   }),
   component: AuthPage,
@@ -93,14 +93,14 @@ function AuthPage() {
   return (
     <div className="gp-page gp-admin gp-auth">
       <div className="gp-admin-card gp-auth-card">
-        <Link to="/" aria-label="GamersPinas home"><Brand /></Link>
+        <Link to="/" aria-label="SavePHoint home"><Brand /></Link>
         <h1 className="gp-display">{isSignUp ? "CREATE ACCOUNT" : "ADMIN SIGN IN"}</h1>
-        <p>{isSignUp ? "Create an account, then ask the site owner to grant it admin access." : "Sign in to publish and manage GamersPinas content."}</p>
+        <p>{isSignUp ? "Create an account, then ask the site owner to grant it admin access." : "Sign in to publish and manage SavePHoint content."}</p>
         {error && <p className="gp-admin-alert" role="alert">{error}</p>}
         {message && <p className="gp-admin-ok" role="status">{message}</p>}
         <form onSubmit={handleSubmit}>
           <label className="gp-field"><span>Email</span>
-            <input id="email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} required placeholder="you@gamerspinas.com" />
+            <input id="email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} required placeholder="you@example.com" />
           </label>
           <label className="gp-field"><span>Password</span>
             <div className="gp-pw">

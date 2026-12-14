@@ -74,12 +74,12 @@ export interface SiteConfig {
 }
 
 export const siteConfig: SiteConfig = {
-  name: "GamersPinas",
+  name: "SavePHoint",
   tagline: "The Philippines’ home for gaming news",
   description:
     "The latest in games, esports, releases, updates, and the Filipino gaming scene.",
   logo: logo.url,
-  favicon: "/favicon.png",
+  favicon: "/favicon.svg",
 
   template: "gamerspinas",
 

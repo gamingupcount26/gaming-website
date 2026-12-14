@@ -37,7 +37,7 @@ function NewsMeta({ post }: { post: Post }) {
           : "Date pending"}
       </span>
       <span>·</span>
-      <span>By {post.author_name || "GamersPinas Staff"}</span>
+      <span>By {post.author_name || "SavePHoint Staff"}</span>
     </div>
   );
 }

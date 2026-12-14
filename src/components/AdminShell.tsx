@@ -31,7 +31,7 @@ export function AdminShell({ children, title, actions }: { children: ReactNode; 
   return (
     <div className="gp-page gp-admin">
       <header className="gp-admin-bar"><div className="gp-admin-wrap gp-admin-bar-inner">
-        <Link to="/" aria-label="GamersPinas home"><Brand /></Link><span className="gp-admin-tag">ADMIN</span>
+        <Link to="/" aria-label="SavePHoint home"><Brand /></Link><span className="gp-admin-tag">ADMIN</span>
         <nav>{nav.map(({ to, label, icon: Icon }) => <Link key={to} to={to} search={to === "/admin/content/new" ? { section: undefined } : undefined} className={pathname === to ? "is-active" : ""}><Icon size={15} /> {label}</Link>)}</nav>
         <div className="gp-admin-bar-end">
           <Link to="/" className="gp-admin-link"><ArrowLeft size={14} /> View site</Link>

@@ -11,8 +11,8 @@ export const Route = createFileRoute("/esports/teams/$slug")({
   },
   head: ({ loaderData }) => ({
     meta: loaderData
-      ? [{ title: `${loaderData.title} — GamersPinas` }, { name: "description", content: loaderData.excerpt }, { property: "og:title", content: loaderData.title }, { property: "og:type", content: "website" }]
-      : [{ title: "Team — GamersPinas" }, { name: "robots", content: "noindex" }],
+      ? [{ title: `${loaderData.title} — SavePHoint` }, { name: "description", content: loaderData.excerpt }, { property: "og:title", content: loaderData.title }, { property: "og:type", content: "website" }]
+      : [{ title: "Team — SavePHoint" }, { name: "robots", content: "noindex" }],
   }),
   component: Page,
   notFoundComponent: Missing,

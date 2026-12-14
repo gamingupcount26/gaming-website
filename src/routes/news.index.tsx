@@ -17,12 +17,12 @@ export const Route = createFileRoute("/news/")({
   validateSearch: searchSchema,
   head: () => ({
     meta: [
-      { title: "News — GamersPinas" },
+      { title: "News — SavePHoint" },
       {
         name: "description",
         content: "Gaming news, reviews, features, and guides for the Filipino community.",
       },
-      { property: "og:title", content: "News — GamersPinas" },
+      { property: "og:title", content: "News — SavePHoint" },
       {
         property: "og:description",
         content: "The latest stories from the Filipino gaming community.",

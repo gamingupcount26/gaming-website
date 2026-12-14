@@ -147,7 +147,7 @@ export function ContentEditor({ initial, userId }: { initial: Draft; userId: str
 
         <div className="gp-admin-card">
           <label className="gp-field"><span>Category</span><select value={d.category} onChange={(e) => set("category", e.target.value)}>{cats.map((c) => <option key={c}>{c}</option>)}</select></label>
-          <label className="gp-field"><span>Author</span><input value={d.author_name} onChange={(e) => set("author_name", e.target.value)} placeholder="GamersPinas Staff" /></label>
+          <label className="gp-field"><span>Author</span><input value={d.author_name} onChange={(e) => set("author_name", e.target.value)} placeholder="SavePHoint Staff" /></label>
           <label className="gp-check"><input type="checkbox" checked={d.is_featured} onChange={(e) => set("is_featured", e.target.checked)} /> Feature this at the top of its page</label>
 
           {d.section === "news" && <fieldset className="gp-field"><legend>Platforms</legend><div className="gp-chips">{newsPlatforms.map((p) => <label key={p} className="gp-check"><input type="checkbox" checked={d.tags.includes(p)} onChange={(e) => set("tags", e.target.checked ? [...d.tags, p] : d.tags.filter((t) => t !== p))} /> {p}</label>)}</div></fieldset>}

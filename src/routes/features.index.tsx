@@ -13,7 +13,7 @@ const description = "In-depth stories, analysis, interviews, and long-form featu
 export const Route = createFileRoute("/features/")({
   validateSearch: searchSchema,
   head: () => ({
-    meta: [{ title: "Features — GamersPinas" }, { name: "description", content: description }, { property: "og:title", content: "Features — GamersPinas" }, { property: "og:description", content: description }, { property: "og:url", content: "/features" }],
+    meta: [{ title: "Features — SavePHoint" }, { name: "description", content: description }, { property: "og:title", content: "Features — SavePHoint" }, { property: "og:description", content: description }, { property: "og:url", content: "/features" }],
     links: [{ rel: "canonical", href: "/features" }],
   }),
   component: Page,

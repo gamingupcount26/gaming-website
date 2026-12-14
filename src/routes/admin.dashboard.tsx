@@ -14,7 +14,7 @@ const searchSchema = z.object({
 });
 export const Route = createFileRoute("/admin/dashboard")({
   validateSearch: searchSchema,
-  head: () => ({ meta: [{ title: "Admin — GamersPinas" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "Admin — SavePHoint" }, { name: "robots", content: "noindex" }] }),
   component: DashboardPage,
 });
 
@@ -48,7 +48,7 @@ function DashboardPage() {
     const { data, error } = await contentDb.from("blogs")
       .select("id, title, slug, section, category, status, is_featured, published_at, updated_at, featured_image, view_count")
       .order("updated_at", { ascending: false }).limit(1000);
-    if (error) setError(error.code === "PGRST205" || error.message.includes("section") ? "The content database isn't set up yet. Run the GamersPinas setup script in your database, then reload this page." : error.message);
+    if (error) setError(error.code === "PGRST205" || error.message.includes("section") ? "The content database isn't set up yet. Run the SavePHoint setup script in your database, then reload this page." : error.message);
     setRows((data as unknown as Row[]) || []); setLoading(false);
   }, []);
   useEffect(() => { load(); }, [load]);

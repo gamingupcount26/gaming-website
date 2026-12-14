@@ -85,14 +85,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "GamersPinas | Gaming News Philippines" },
+      { title: "SavePHoint | Gaming News Philippines" },
       {
         name: "description",
         content:
           "The latest games, esports, releases, and stories from the Filipino gaming community.",
       },
-      { name: "author", content: "GamersPinas" },
-      { property: "og:title", content: "GamersPinas | Gaming News Philippines" },
+      { name: "author", content: "SavePHoint" },
+      { property: "og:title", content: "SavePHoint | Gaming News Philippines" },
       {
         property: "og:description",
         content:
@@ -100,8 +100,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@gamerspinas" },
-      { name: "twitter:title", content: "GamersPinas | Gaming News Philippines" },
+      { name: "twitter:title", content: "SavePHoint | Gaming News Philippines" },
       {
         name: "twitter:description",
         content:
@@ -119,7 +118,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", type: "image/png", href: "/favicon.png" },
+      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
     ],
   }),
   shellComponent: RootShell,

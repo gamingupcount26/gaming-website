@@ -15,9 +15,9 @@ export const Route = createFileRoute("/reviews/")({
   validateSearch: searchSchema,
   head: () => ({
     meta: [
-      { title: "Reviews — GamersPinas" },
+      { title: "Reviews — SavePHoint" },
       { name: "description", content: "In-depth, honest, and Filipino-focused reviews on the latest games, hardware, and gear." },
-      { property: "og:title", content: "Reviews — GamersPinas" },
+      { property: "og:title", content: "Reviews — SavePHoint" },
       { property: "og:description", content: "In-depth, honest, and Filipino-focused reviews on the latest games, hardware, and gear." },
       { property: "og:url", content: "/reviews" },
     ],

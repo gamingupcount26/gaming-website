@@ -14,7 +14,7 @@ export function Newsletter({ heading, text }: { heading?: ReactNode; text?: stri
       <div className="gp-newsletter-copy"><p>{text ?? "Get the biggest gaming news, features, and Filipino gaming updates straight to your inbox."}</p>
       <form onSubmit={async e => { e.preventDefault(); setBusy(true); setStatus(""); try { await subscribeToNewsletter(name, email); setStatus("You're on the list. Thanks for joining the community!"); setName(""); setEmail(""); } catch { setStatus("Subscriptions aren’t open yet. Please try again once the newsletter is connected."); } finally { setBusy(false); } }}>
         <label className="sr-only" htmlFor="gp-name">Your name</label><input id="gp-name" type="text" required maxLength={100} placeholder="Your name" value={name} onChange={e => setName(e.target.value)} autoComplete="name"/><label className="sr-only" htmlFor="gp-email">Your email address</label><input id="gp-email" type="email" required placeholder="Enter your email" value={email} onChange={e => setEmail(e.target.value)} autoComplete="email"/><button className="gp-button" disabled={busy}>{busy ? "Joining…" : "Subscribe"}<ArrowRight size={17}/></button>
-      </form><small>By subscribing, you agree to receive GamersPinas emails.</small><p className="gp-form-status" role="status">{status}</p></div>
+      </form><small>By subscribing, you agree to receive SavePHoint emails.</small><p className="gp-form-status" role="status">{status}</p></div>
     </div><div className="gp-pixels gp-news-pixels" aria-hidden="true"/>
   </section>;
 }

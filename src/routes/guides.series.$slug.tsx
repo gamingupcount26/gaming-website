@@ -11,8 +11,8 @@ export const Route = createFileRoute("/guides/series/$slug")({
   },
   head: ({ loaderData }) => ({
     meta: loaderData
-      ? [{ title: `${loaderData.title} — GamersPinas` }, { name: "description", content: loaderData.excerpt }, { property: "og:title", content: loaderData.title }, { property: "og:type", content: "article" }]
-      : [{ title: "Guide series — GamersPinas" }, { name: "robots", content: "noindex" }],
+      ? [{ title: `${loaderData.title} — SavePHoint` }, { name: "description", content: loaderData.excerpt }, { property: "og:title", content: loaderData.title }, { property: "og:type", content: "article" }]
+      : [{ title: "Guide series — SavePHoint" }, { name: "robots", content: "noindex" }],
   }),
   component: Page,
   notFoundComponent: Missing,

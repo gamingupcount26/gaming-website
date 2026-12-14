@@ -7,7 +7,7 @@ import { cmsSections, type CmsSection } from "@/core/cms";
 
 export const Route = createFileRoute("/admin/content/new")({
   validateSearch: z.object({ section: z.string().optional().catch(undefined) }),
-  head: () => ({ meta: [{ title: "New content — GamersPinas Admin" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "New content — SavePHoint Admin" }, { name: "robots", content: "noindex" }] }),
   component: NewContentPage,
 });
 

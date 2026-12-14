@@ -21,3 +21,5 @@
 - About, Privacy and Terms pages live in `src/templates/gamerspinas/Info.tsx` (styles in `info.css`); the GamersPinas footer About column has no Contact or Write for Us links.
 - Site-wide search lives in client-safe `src/core/site-search.ts` and covers News, Reviews, Features, Esports (articles, teams, tournaments) and Guides (guides, series); every search word must start a word in the item.
 - Admin CMS: every section is a row in the content database's `blogs` table with `section` (news/reviews/features/esports/guides) and section-only fields in `details` jsonb; `src/core/cms.ts` swaps published rows into each section's sample array in place (root beforeLoad, 60s cache, forced after admin saves) so page helpers stay unchanged. Schema/policies/media bucket live in `gamerspinas_cms_setup.sql`, run by the owner; only `admin` role can write. Use `contentDb` (untyped) for content queries because generated types describe the Cloud schema.
+
+- Keep the SavePHoint wordmark in the shared Brand component, with only PH highlighted; retain existing publication template IDs and gp- styling so rebranding never changes content routing or storage.
