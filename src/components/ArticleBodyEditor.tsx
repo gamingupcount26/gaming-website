@@ -2,10 +2,12 @@ import { useRef, useState, type ReactNode } from "react";
 import { EditorContent, useEditor, type Editor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import Image from "@tiptap/extension-image";
+import Youtube from "@tiptap/extension-youtube";
 import TextAlign from "@tiptap/extension-text-align";
 import Placeholder from "@tiptap/extension-placeholder";
 import { AlignCenter, AlignLeft, AlignRight, Bold, Eraser, ImagePlus, Italic, Link2, List, ListOrdered, Loader2, Minus, Quote, Redo2, Strikethrough, Underline, Undo2 } from "lucide-react";
 import { cleanBodyHtml, demoteHeadings, looksLikeMarkdown, markdownToHtml } from "@/core/paste-format";
+import { embedYoutubeLinks, youtubeEmbedUrl } from "@/core/youtube";
 
 interface Props {
   value: string;
@@ -40,13 +42,23 @@ export function ArticleBodyEditor({ value, onChange, onUpload, onError }: Props)
     extensions: [
       StarterKit.configure({ heading: { levels: [2, 3, 4] }, link: { openOnClick: false, autolink: true } }),
       Image,
+      Youtube.configure({ nocookie: true, addPasteHandler: false, autoplay: false, width: 640, height: 360, HTMLAttributes: { title: "YouTube video player", loading: "lazy", allow: "accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen", referrerpolicy: "strict-origin-when-cross-origin" } }),
       TextAlign.configure({ types: ["heading", "paragraph"] }),
       Placeholder.configure({ placeholder: "Write or paste your article here. Formatting from ChatGPT, Word or Google Docs is kept." }),
     ],
-    content: value,
+    content: embedYoutubeLinks(value),
     editorProps: {
       attributes: { class: "gp-rte-content", "aria-label": "Article body", role: "textbox", "aria-multiline": "true" },
-      transformPastedHTML: demoteHeadings,
+      transformPastedHTML: (html) => embedYoutubeLinks(demoteHeadings(html)),
+      handleKeyDown: (view, event) => {
+        if (event.key !== "Enter" || event.shiftKey || !view.state.selection.empty) return false;
+        const { $from } = view.state.selection;
+        if ($from.parent.type.name !== "paragraph") return false;
+        const src = youtubeEmbedUrl($from.parent.textContent);
+        if (!src) return false;
+        ref.current?.chain().focus().setTextSelection({ from: $from.before(), to: $from.after() }).setYoutubeVideo({ src }).run();
+        return true;
+      },
       handlePaste: (_view, event) => {
         const data = event.clipboardData;
         if (!data) return false;
@@ -54,9 +66,14 @@ export function ArticleBodyEditor({ value, onChange, onUpload, onError }: Props)
         if (files.some((f) => f.type.startsWith("image/"))) { void addImages(files); return true; }
         const text = data.getData("text/plain");
         const html = data.getData("text/html");
+        const video = youtubeEmbedUrl(text);
+        if (video) {
+          ref.current?.chain().focus().setYoutubeVideo({ src: video }).run();
+          return true;
+        }
         // Markdown arrives as plain text (ChatGPT's copy button); turn it into real formatting.
         if (looksLikeMarkdown(text) && !STRUCTURE.test(html)) {
-          ref.current?.chain().focus().insertContent(markdownToHtml(text)).run();
+          ref.current?.chain().focus().insertContent(embedYoutubeLinks(markdownToHtml(text))).run();
           return true;
         }
         return false;
@@ -83,6 +100,8 @@ export function ArticleBodyEditor({ value, onChange, onUpload, onError }: Props)
     const url = window.prompt("Link address (leave empty to remove the link)", current || "https://");
     if (url === null) return;
     const clean = url.trim();
+    const video = youtubeEmbedUrl(clean);
+    if (video) { editor.chain().focus().setYoutubeVideo({ src: video }).run(); return; }
     if (!clean || clean === "https://") editor.chain().focus().extendMarkRange("link").unsetLink().run();
     else editor.chain().focus().extendMarkRange("link").setLink({ href: /^(https?:|mailto:|\/)/i.test(clean) ? clean : `https://${clean}` }).run();
   }

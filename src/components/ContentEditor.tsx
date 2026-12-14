@@ -106,7 +106,7 @@ export function ContentEditor({ initial, userId }: { initial: Draft; userId: str
           </label>
           <div className="gp-field"><span>Article body</span>
             <ArticleBodyEditor value={initial.body} onChange={(html) => set("body", html)} onUpload={uploadMedia} onError={setError} />
-            <small>Paste from ChatGPT, Word or Google Docs and the headings, bold text and lists are kept. Paste, drop or insert pictures and they show right here.</small>
+            <small>Paste from ChatGPT, Word or Google Docs and the headings, bold text and lists are kept. Paste, drop or insert pictures and they show right here. Paste a YouTube link, or add it with the Link tool, to insert a playable video. Typed YouTube links convert when you press Enter.</small>
           </div>
         </div>
       </div>

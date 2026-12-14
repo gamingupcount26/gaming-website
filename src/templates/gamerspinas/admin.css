@@ -117,3 +117,5 @@
 .gp-rte-content p.is-editor-empty:first-child::before{content:attr(data-placeholder);color:var(--gp-muted);float:left;height:0;pointer-events:none}
 .gp-rte-status{margin:0;padding:8px 20px;font-size:13px;color:var(--gp-lime);border-top:1px solid var(--gp-line)}
 .gp-page.gp-admin .gp-rte-content:focus-visible{outline:none}
+.gp-rte-content [data-youtube-video]{margin:20px 0;max-width:100%}
+.gp-rte-content [data-youtube-video] iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;border-radius:8px;background:var(--gp-dark)}

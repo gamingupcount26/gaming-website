@@ -8,6 +8,7 @@ import type { ArticlePageData, SearchPageData, CategoryPageData, AuthorPageData 
 import { NewsCard, Badge } from "./Shared";
 import { isSamplePost } from "@/core/gaming-samples";
 import { ArticleByline, ArticleLayout, type TrendingStory } from "./ArticleLayout";
+import { embedYoutubeLinks } from "@/core/youtube";
 export { News as Blog } from "./News";
 export function Search({data}: {data:SearchPageData}) {
   const [draft, setDraft] = useState(data.query);
@@ -61,7 +62,7 @@ export function Article({data}: {data:ArticlePageData}) {
       {isSamplePost(p) && <p className="gp-demo-note">Sample article · Not verified news · AI-generated artwork</p>}
       <ArticleByline author={p.author_name || "SavePHoint Staff"} meta={`${isSamplePost(p) ? "Sample story" : articleDate(p.published_at)} · ${readTime} min read`} />
       {p.featured_image && <img className="gp-article-cover" src={p.featured_image} alt={p.title} width={1200} height={675} fetchPriority="high"/>}
-      <div className="gp-article-body gp-rich" ref={data.contentRef} onClickCapture={data.onContentClick} dangerouslySetInnerHTML={{__html:p.content || ""}}/>
+      <div className="gp-article-body gp-rich" ref={data.contentRef} onClickCapture={data.onContentClick} dangerouslySetInnerHTML={{__html:embedYoutubeLinks(p.content || "")}}/>
       <div className="gp-article-sharing">
         <button className="gp-button" onClick={data.onCopyLink}>Copy article link</button>
         <button className="gp-button" onClick={()=>window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(window.location.href),"_blank","noopener,noreferrer")}>Share on Facebook</button>

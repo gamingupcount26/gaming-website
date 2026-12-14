@@ -1,3 +1,6 @@
+/* Reserve player space before YouTube loads; never overflow the reading column. */
+body .gp-rich [data-youtube-video] { margin: 28px 0; max-width: 100%; }
+body .gp-rich [data-youtube-video] iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; background: var(--gp-dark); }
 /* Reference-inspired article card: a contained page, visible white body and comfortable reading measure. */
 body .gp-page:has(> .gp-wrap.gp-article) {
   padding: 56px 0 96px;
