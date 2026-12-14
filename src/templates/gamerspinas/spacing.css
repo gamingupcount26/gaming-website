@@ -209,7 +209,7 @@
 
   body .gp-reviews-main { padding: 80px 0 116px; }
   body .gp-reviews-layout { grid-template-columns: minmax(0, 1fr) 340px; gap: 56px; }
-  body .gp-features-layout { grid-template-columns: minmax(0, 1fr) 360px; gap: 56px; }
+  body .gp-features-layout { grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; }
   body .gp-reviews-layout .gp-reviews-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px; }
   body .gp-review-image { aspect-ratio: 16 / 11; }
   body .gp-review-copy { padding: 28px 28px 32px; gap: 15px; }
@@ -227,7 +227,7 @@
   body .gp-feature-lead p { font-size: 16px; max-width: 660px; }
   body .gp-features-layout .gp-features-grid,
   body .gp-reviews-main .gp-features-grid { gap: 44px; }
-  body .gp-features-layout .gp-feature-copy { min-height: 300px; padding: 30px 32px 34px; gap: 13px; }
+  body .gp-features-layout .gp-feature-copy { min-height: 400px; padding: 34px 32px 38px; gap: 16px; }
   body .gp-features-layout .gp-feature-copy h3 { font-size: 25px; line-height: 1.2; }
   body .gp-feature-meta { font-size: 13px; }
   body .gp-interview-wrap { padding: 36px 0 116px; }
@@ -235,7 +235,7 @@
 
   body .gp-es-section { padding: 84px 0 36px; }
   body .gp-es-title { margin-bottom: 48px; }
-  body .gp-es-three { gap: 40px; }
+  body .gp-es-three { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px; }
   body .gp-tourney-art { aspect-ratio: 16 / 8; }
   body .gp-tourney-foot { padding: 26px 28px; gap: 16px; }
   body .gp-tourney-foot h3 { font-size: 18px; }
@@ -275,7 +275,7 @@
   body .gp-editorial-grid h2, body .gp-review-copy h3 { font-size: 21px; }
   body .gp-editorial-grid .gp-editorial-copy, body .gp-review-copy { padding: 0 22px 26px; }
   body .gp-review-copy { padding-top: 22px; }
-  body .gp-features-layout .gp-feature-copy { min-height: 250px; padding: 24px 26px 28px; }
+  body .gp-features-layout .gp-feature-copy { min-height: 340px; padding: 28px 26px 32px; }
   body .gp-features-layout .gp-feature-copy h3 { font-size: 22px; }
   body .gp-es-section { padding-top: 60px; }
   body .gp-newsletter.gp-paper { padding: 60px 0 48px; }
@@ -308,7 +308,7 @@
   body .gp-review-copy h3 { font-size: 22px; }
   body .gp-feature-lead { margin-bottom: 30px; }
   body .gp-feature-lead .gp-feature-copy { min-height: 400px; padding: 26px 24px; }
-  body .gp-features-layout .gp-feature-copy { min-height: 270px; padding: 24px 22px 26px; }
+  body .gp-features-layout .gp-feature-copy { min-height: 330px; padding: 28px 22px 30px; }
   body .gp-features-layout .gp-feature-copy h3 { font-size: 23px; }
   body .gp-es-section { padding-top: 52px; }
   body .gp-es-title { margin-bottom: 32px; }
