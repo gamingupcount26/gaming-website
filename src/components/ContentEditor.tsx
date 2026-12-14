@@ -7,7 +7,7 @@ import { cmsSections, ensureCms, slugify, uploadMedia, type CmsDetails, type Cms
 import { newsCategories, newsPlatforms } from "@/core/news-discovery";
 import { reviewCategories } from "@/core/reviews";
 import { featureCategories } from "@/core/features";
-import { esportsCategories, esportsRegions, tournaments } from "@/core/esports";
+import { esportsCategories } from "@/core/esports";
 import { guideCategories, guideSeries } from "@/core/guides";
 
 const categoriesFor: Record<CmsSection, readonly string[]> = {
@@ -153,9 +153,9 @@ export function ContentEditor({ initial, userId }: { initial: Draft; userId: str
 
           {d.section === "esports" && <>
             <label className="gp-field"><span>Game</span><input value={d.details.game ?? ""} onChange={(e) => det("game", e.target.value)} placeholder="Mobile Legends: Bang Bang" /></label>
-            <label className="gp-field"><span>Region</span><select value={d.details.region ?? "Philippines"} onChange={(e) => det("region", e.target.value)}>{esportsRegions.map((r) => <option key={r}>{r}</option>)}</select></label>
+            <label className="gp-field"><span>Region</span><input value={d.details.region ?? "Philippines"} onChange={(e) => det("region", e.target.value)} placeholder="e.g. Philippines, Southeast Asia" /></label>
             <label className="gp-field"><span>Card label</span><input value={d.details.badge ?? ""} onChange={(e) => det("badge", e.target.value)} placeholder="e.g. Esports Coverage" /></label>
-            <label className="gp-field"><span>Tournament</span><select value={d.details.tournament ?? ""} onChange={(e) => det("tournament", e.target.value || undefined)}><option value="">None</option>{tournaments.map((t) => <option key={t.slug} value={t.slug}>{t.name}</option>)}</select></label>
+            <label className="gp-field"><span>Tournament</span><input value={d.details.tournament ?? ""} onChange={(e) => det("tournament", e.target.value || undefined)} placeholder="Type a tournament or leave blank" /></label>
             <label className="gp-check"><input type="checkbox" checked={!!d.details.coverage} onChange={(e) => det("coverage", e.target.checked)} /> Show in Featured Esports Coverage</label>
           </>}
 
