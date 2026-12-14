@@ -94,3 +94,8 @@
 
 .gp-hero .gp-banner-lettering > .gp-banner-crown { transform-origin: 23.4% 21.8%; }
 .gp-news-hero .gp-banner-lettering > .gp-banner-crown { transform-origin: 31.3% 35.7%; }
+
+/* Locked navigation and black Subscribe lettering */
+.gp-header{position:sticky;top:0;z-index:60}
+#latest,#newsletter{scroll-margin-top:96px}
+.gp-header a.gp-header-subscribe,.gp-newsletter form .gp-button,.gp-subscribe-modal form .gp-button{color:var(--gaming-background)}

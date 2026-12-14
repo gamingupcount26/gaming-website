@@ -746,3 +746,19 @@
   }
 }
 @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } }
+
+/* Scroll-linked banner motion: HeroScroll sets --gp-shift (0 to 1); words slide left, artwork slides right, and both return on scroll up. */
+@media (prefers-reduced-motion: no-preference) {
+  :is(.gp-hero, .gp-news-hero, .gp-reviews-hero, .gp-features-hero, .gp-info-hero) { --gp-shift: 0; --gp-shift-dist: 120px; overflow-x: clip; }
+  :is(.gp-hero, .gp-news-hero, .gp-reviews-hero, .gp-features-hero, .gp-info-hero) > :is(.gp-wrap, .gp-hero-copy, .gp-banner-lettering) {
+    translate: calc(var(--gp-shift) * -1 * var(--gp-shift-dist)) 0;
+    will-change: translate;
+  }
+  :is(.gp-hero, .gp-news-hero, .gp-reviews-hero, .gp-features-hero) > :is(img, video) {
+    translate: calc(var(--gp-shift) * var(--gp-shift-dist)) 0;
+    will-change: translate;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 640px) {
+  :is(.gp-hero, .gp-news-hero, .gp-reviews-hero, .gp-features-hero, .gp-info-hero) { --gp-shift-dist: 48px; }
+}

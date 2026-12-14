@@ -26,3 +26,5 @@
 
 - Mount exactly one route-aware Newsletter in the publication Footer, with section-specific copy, so listing and article pages never duplicate forms.
 - Preserve Home and News artwork with separate original lettering/crown image layers in BannerLettering; animate layers rather than entire backgrounds so supplied typography stays intact.
+- Keep scroll-linked banner motion in the root-mounted HeroScroll, which only writes `--gp-shift` on banner sections; CSS applies it through the `translate` property on wrappers so it never fights the transform-based entrance and float animations.
+- The publication header is sticky at the top; anchor targets need a scroll margin at least the header height.

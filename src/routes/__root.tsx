@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { supabase } from "@/lib/supabase";
 import { AutoReveal } from "@/components/AutoReveal";
+import { HeroScroll } from "@/components/HeroScroll";
 import { ensureCms } from "@/core/cms";
 import { CookieConsent } from "@/components/CookieConsent";
 import { ThemeTokens } from "@/core/theme";
@@ -159,6 +160,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <AutoReveal />
+      <HeroScroll />
       <Outlet />
       <CookieConsent />
     </QueryClientProvider>
