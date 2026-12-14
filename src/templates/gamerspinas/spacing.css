@@ -168,3 +168,156 @@
 @media (max-width: 1100px) {
   body .gp-es-section:last-child, body .gp-es-section:has(+ :not(.gp-es-section)) { padding-bottom: 56px; }
 }
+
+/* Extra-roomy editorial pass: fewer columns in the main feeds, taller artwork,
+   larger titles and more space between every major region. */
+@media (min-width: 1101px) {
+  body .gp-wrap, body .gp-news-page .gp-wrap { width: min(1600px, calc(100% - 96px)); }
+
+  body .gp-latest { padding: 92px 0 108px; }
+  body .gp-section-top { margin-bottom: 48px; }
+  body .gp-latest-grid { gap: 48px; }
+  body .gp-card-lead { min-height: 520px; }
+  body .gp-card-lead .gp-card-copy { left: 44px; right: 72px; bottom: 42px; }
+  body .gp-card-lead h3 { font-size: 36px; max-width: 560px; }
+  body .gp-card-lead p { font-size: 14px; max-width: 480px; }
+  body .gp-secondary-news { gap: 32px; }
+  body .gp-card-compact { gap: 26px; padding-bottom: 32px; }
+  body .gp-card-compact .gp-card-image { height: 140px; }
+  body .gp-card-compact h3 { font-size: 19px; }
+  body .gp-topics { padding: 80px 0 84px; }
+  body .gp-features { padding: 96px 0 124px; }
+  body .gp-featured h2 { margin-bottom: 48px; }
+  body .gp-featured-grid { gap: 36px; }
+  body .gp-card-regular .gp-card-image { height: 250px; }
+  body .gp-card-regular .gp-card-copy { padding: 0 28px 30px; }
+  body .gp-card-regular h3 { font-size: 22px; line-height: 1.2; }
+  body .gp-card-regular p { font-size: 13px; line-height: 1.55; }
+
+  body .gp-news-top { padding: 44px 0 96px; }
+  body .gp-news-featured { gap: 44px; }
+  body .gp-news-bottom { padding: 96px 0 124px; }
+  body .gp-news-layout { grid-template-columns: 300px minmax(0, 1fr); gap: 56px; }
+  body .gp-news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px; }
+  body .gp-editorial-grid .gp-editorial-image { aspect-ratio: 16 / 10; }
+  body .gp-editorial-grid .gp-editorial-copy { padding: 0 28px 30px; }
+  body .gp-editorial-grid h2 { font-size: 25px; line-height: 1.2; margin: 10px 0 12px; }
+  body .gp-editorial-grid p { font-size: 14px; line-height: 1.55; }
+  body .gp-news-grid .gp-news-meta { font-size: 12px; margin-top: 10px; }
+  body .gp-results-tools { margin-bottom: 34px; }
+  body .gp-news-pagination { margin-top: 64px; }
+
+  body .gp-reviews-main { padding: 80px 0 116px; }
+  body .gp-reviews-layout { grid-template-columns: minmax(0, 1fr) 340px; gap: 56px; }
+  body .gp-features-layout { grid-template-columns: minmax(0, 1fr) 360px; gap: 56px; }
+  body .gp-reviews-layout .gp-reviews-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px; }
+  body .gp-review-image { aspect-ratio: 16 / 11; }
+  body .gp-review-copy { padding: 28px 28px 32px; gap: 15px; }
+  body .gp-review-copy h3 { font-size: 24px; line-height: 1.2; }
+  body .gp-review-meta { font-size: 12px; }
+  body .gp-review-copy .gp-badge { font-size: 13px; }
+  body .gp-reviews-aside { gap: 40px; }
+  body .gp-aside-panel { padding: 34px; }
+  body .gp-featured-review-wrap { padding: 32px 0 124px; }
+  body .gp-review-cats { padding: 108px 0 124px; }
+
+  body .gp-feature-lead { margin-bottom: 44px; }
+  body .gp-feature-lead .gp-feature-copy { min-height: clamp(440px, 36vw, 560px); padding: 44px 46px; }
+  body .gp-feature-lead h2 { font-size: clamp(40px, 3.8vw, 58px); max-width: 760px; }
+  body .gp-feature-lead p { font-size: 16px; max-width: 660px; }
+  body .gp-features-layout .gp-features-grid,
+  body .gp-reviews-main .gp-features-grid { gap: 44px; }
+  body .gp-features-layout .gp-feature-copy { min-height: 300px; padding: 30px 32px 34px; gap: 13px; }
+  body .gp-features-layout .gp-feature-copy h3 { font-size: 25px; line-height: 1.2; }
+  body .gp-feature-meta { font-size: 13px; }
+  body .gp-interview-wrap { padding: 36px 0 116px; }
+  body .gp-feature-cats { padding: 56px 0 124px; }
+
+  body .gp-es-section { padding: 84px 0 36px; }
+  body .gp-es-title { margin-bottom: 48px; }
+  body .gp-es-three { gap: 40px; }
+  body .gp-tourney-art { aspect-ratio: 16 / 8; }
+  body .gp-tourney-foot { padding: 26px 28px; gap: 16px; }
+  body .gp-tourney-foot h3 { font-size: 18px; }
+  body .gp-coverage-copy { padding: 28px 30px; gap: 10px 16px; }
+  body .gp-coverage-copy h3 { font-size: 21px; }
+
+  body .gp-page { padding: 100px 0 136px; }
+  body .gp-list-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px; margin-top: 52px; }
+  body .gp-list-grid .gp-card-image { height: 300px; }
+  body .gp-list-grid .gp-card-copy { padding: 0 28px 30px; }
+  body .gp-list-grid h3 { font-size: 26px; }
+  body .gp-article-meta { margin: 56px 0 34px; }
+  body .gp-article-cover { margin: 36px 0 64px; }
+  body .gp-article-body p { margin: 28px 0; }
+  body .gp-article-body h2 { margin: 56px 0 22px; }
+  body .gp-article .gp-related-title { margin-top: 108px; }
+  body .gp-related-reviews, body .gp-related-features { margin-top: 44px; gap: 40px; }
+
+  body .gp-newsletter.gp-paper { padding: 84px 0 68px; }
+  body .gp-newsletter .gp-newsletter-inner { gap: 72px; }
+  body .gp-footer { padding: 96px 0 36px; }
+  body .gp-footer-grid { gap: 80px; }
+  body .gp-footer-bottom { margin-top: 72px; padding-top: 28px; }
+}
+
+@media (min-width: 641px) and (max-width: 1100px) {
+  body .gp-latest, body .gp-topics { padding-block: 60px 68px; }
+  body .gp-features { padding-block: 68px 84px; }
+  body .gp-news-top { padding-bottom: 64px; }
+  body .gp-news-bottom, body .gp-reviews-main { padding-block: 60px 80px; }
+  body .gp-latest-grid, body .gp-news-featured, body .gp-news-grid, body .gp-reviews-grid,
+  body .gp-featured-grid, body .gp-es-three, body .gp-list-grid, body .gp-info-grid { gap: 32px; }
+  body .gp-features-layout .gp-features-grid, body .gp-reviews-main .gp-features-grid { gap: 32px; }
+  body .gp-card-regular .gp-card-image { height: 220px; }
+  body .gp-card-regular .gp-card-copy { padding: 0 22px 26px; }
+  body .gp-card-regular h3 { font-size: 20px; }
+  body .gp-editorial-grid h2, body .gp-review-copy h3 { font-size: 21px; }
+  body .gp-editorial-grid .gp-editorial-copy, body .gp-review-copy { padding: 0 22px 26px; }
+  body .gp-review-copy { padding-top: 22px; }
+  body .gp-features-layout .gp-feature-copy { min-height: 250px; padding: 24px 26px 28px; }
+  body .gp-features-layout .gp-feature-copy h3 { font-size: 22px; }
+  body .gp-es-section { padding-top: 60px; }
+  body .gp-newsletter.gp-paper { padding: 60px 0 48px; }
+  body .gp-footer { padding: 68px 0 28px; }
+}
+
+@media (max-width: 640px) {
+  body .gp-latest { padding: 44px 0 52px; }
+  body .gp-section-top { margin-bottom: 30px; }
+  body .gp-latest-grid { gap: 32px; }
+  body .gp-card-lead { min-height: 390px; }
+  body .gp-card-lead .gp-card-copy { left: 24px; right: 24px; bottom: 26px; }
+  body .gp-card-lead h3 { font-size: 30px; }
+  body .gp-secondary-news { gap: 24px; }
+  body .gp-card-compact { padding-bottom: 24px; }
+  body .gp-card-compact .gp-card-image { height: 112px; }
+  body .gp-topics { padding: 48px 0 52px; }
+  body .gp-features { padding: 52px 0 68px; }
+  body .gp-featured-grid { gap: 24px; }
+  body .gp-featured-grid .gp-card-regular { min-height: 200px; }
+  body .gp-featured-grid .gp-card-copy { padding: 20px 18px; }
+  body .gp-news-bottom, body .gp-reviews-main { padding-block: 48px 64px; }
+  body .gp-news-grid, body .gp-reviews-grid,
+  body .gp-features-layout .gp-features-grid, body .gp-reviews-main .gp-features-grid { gap: 30px; }
+  body .gp-editorial-grid .gp-editorial-image { aspect-ratio: 16 / 10; }
+  body .gp-editorial-grid .gp-editorial-copy { padding: 0 20px 24px; }
+  body .gp-editorial-grid h2 { font-size: 23px; }
+  body .gp-editorial-grid p { font-size: 13px; }
+  body .gp-review-copy { padding: 22px 20px 26px; gap: 12px; }
+  body .gp-review-copy h3 { font-size: 22px; }
+  body .gp-feature-lead { margin-bottom: 30px; }
+  body .gp-feature-lead .gp-feature-copy { min-height: 400px; padding: 26px 24px; }
+  body .gp-features-layout .gp-feature-copy { min-height: 270px; padding: 24px 22px 26px; }
+  body .gp-features-layout .gp-feature-copy h3 { font-size: 23px; }
+  body .gp-es-section { padding-top: 52px; }
+  body .gp-es-title { margin-bottom: 32px; }
+  body .gp-news-pagination { margin-top: 44px; }
+  body .gp-newsletter.gp-paper { padding: 52px 0 42px; }
+  body .gp-footer { padding: 52px 0 24px; }
+  body .gp-footer-grid { gap: 40px 24px; }
+  body .gp-underlined { width: auto; max-width: 100%; }
+  body .gp-review-cats h2 { font-size: 40px; line-height: 1; }
+  body .gp-reviews-bar-inner, body .gp-reviews-tabs { min-width: 0; max-width: 100%; }
+  body .gp-news-pixels { display: none; }
+}
