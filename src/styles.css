@@ -762,6 +762,3 @@
 @media (prefers-reduced-motion: no-preference) and (max-width: 640px) {
   :is(.gp-hero, .gp-news-hero, .gp-reviews-hero, .gp-features-hero, .gp-info-hero) { --gp-shift-dist: 48px; }
 }
-
-/* ContentScroll slides blocks sideways while scrolling; keep them from widening the page. */
-@media (prefers-reduced-motion: no-preference) { html, body { overflow-x: clip; } }
