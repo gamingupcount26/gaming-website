@@ -735,11 +735,14 @@
     animation: gp-banner-crown-sway 3.6s ease-in-out infinite;
     transform-origin: bottom center;
   }
-  /* These wide images include their titles; move them gently without zooming. */
-  @media (min-width: 641px) {
-    .gp-hero > .gp-hero-header, .gp-news-hero > .gp-news-hero-band {
-      animation: gp-banner-art-float 5.2s ease-in-out infinite;
-    }
+  .gp-banner-lettering > img.gp-banner-words {
+    animation: gp-banner-title-float 4.8s ease-in-out infinite;
+  }
+  .gp-banner-lettering > img.gp-banner-crown {
+    animation: gp-banner-crown-sway 3.6s ease-in-out infinite;
+  }
+  .gp-hero > .gp-hero-header, .gp-news-hero > .gp-news-hero-band {
+    animation: none;
   }
 }
 @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } }

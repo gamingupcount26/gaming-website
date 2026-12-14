@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, BarChart3, CalendarDays, ChevronLeft, ChevronRight, Clock3, Crown, Gamepad2, Layers, MessageSquareText, Mic, Search, Users, Zap, MessageCircle } from "lucide-react";
 import { discoverFeatures, editorsPicks, featureCategories, featureSorts, features, interviewFeature, leadFeature, relatedFeatures, seriesFeature, SAMPLE_FEATURE_NOTE, type Feature } from "@/core/features";
 import { paginationItems } from "@/core/news-discovery";
-import { Newsletter } from "./Newsletter";
 import hero from "@/assets/feature-hero.webp.asset.json";
 import "./reviews.css";
 import "./features.css";
@@ -107,7 +106,6 @@ export function FeaturesPage() {
       <div className="gp-feature-cats-grid">{catCards.map(([c, Icon, text]) => <Link key={c || "all"} to="/features" search={c ? { category: c } : {}} className="gp-review-cat"><Icon strokeWidth={1.5} /><h3>{c || "All Features"}</h3><p>{text}</p><ArrowRight size={18} className="gp-review-cat-arrow" /></Link>)}</div>
     </div></section>
 
-    <Newsletter heading={<>GET FEATURE STORIES<br /><span className="gp-highlight">IN YOUR INBOX</span></>} text="Be the first to read our latest features, interviews, analysis, and exclusive long-form stories." />
   </div>;
 }
 

@@ -18,7 +18,10 @@ import {
 } from "@/core/news-discovery";
 import { isSamplePost } from "@/core/gaming-samples";
 import { Badge } from "./Shared";
-import hero from "@/assets/news-header.png.asset.json";
+import hero from "@/assets/news-banner-background.png.asset.json";
+import titleArt from "@/assets/news-banner-title.png.asset.json";
+import crownArt from "@/assets/news-banner-crown.png.asset.json";
+import { BannerLettering } from "./BannerLettering";
 import "./news.css";
 const newsRoute = getRouteApi("/news/");
 function NewsMeta({ post }: { post: Post }) {
@@ -81,6 +84,7 @@ function NewsHero() {
         height={280}
         fetchPriority="high"
       />
+      <BannerLettering title={titleArt.url} crown={crownArt.url} height={280} />
       <div className="gp-wrap gp-news-hero-inner">
         <h1 className="gp-display">
           GAMING

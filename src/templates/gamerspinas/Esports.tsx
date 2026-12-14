@@ -3,7 +3,6 @@ import { useState, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight, CalendarDays, ChevronLeft, ChevronRight, Clock3, Crown, Search, Trophy, Zap, Minus, Triangle } from "lucide-react";
 import { articlesForTeam, articlesForTournament, coverageArticles, discoverEsports, esportsArticles, esportsCategories, esportsRegions, findTeam, matchesFor, rankedTeams, tournamentsFor, tournaments, SAMPLE_ESPORTS_NOTE, type EsportsArticle, type Team, type Tournament } from "@/core/esports";
 import { paginationItems } from "@/core/news-discovery";
-import { Newsletter } from "./Newsletter";
 import hero from "@/assets/esports-hero.webp.asset.json";
 import "./reviews.css";
 import "./features.css";
@@ -123,7 +122,6 @@ export function EsportsPage() {
     <section className="gp-wrap gp-es-section"><SectionTitle>FEATURED ESPORTS COVERAGE</SectionTitle>
       <div className="gp-es-three">{coverageArticles().map((a) => <CoverageCard key={a.id} a={a} />)}</div></section>
 
-    <Newsletter heading={<>GET ESPORTS UPDATES<br /><span className="gp-highlight">IN YOUR INBOX</span></>} text="Match results, tournament schedules, team news, and exclusive esports stories — straight to your inbox." />
   </div>;
 }
 

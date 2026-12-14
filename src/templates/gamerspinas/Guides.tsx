@@ -3,7 +3,6 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, ChevronLeft, ChevronRight, Clock3, Crown, Gamepad2, Lightbulb, Map, Monitor, Search, Settings2 } from "lucide-react";
 import { discoverGuides, featuredGuide, findSeries, guideCategories, guideCategoryText, guideSeries, guideSorts, guides, guidesInSeries, popularGuides, SAMPLE_GUIDE_NOTE, type Guide, type GuideCategory, type GuideSeries } from "@/core/guides";
 import { paginationItems } from "@/core/news-discovery";
-import { Newsletter } from "./Newsletter";
 import hero from "@/assets/guide-hero.webp.asset.json";
 import heroVideo from "@/assets/guides-hero-1080.mp4.asset.json";
 import "./reviews.css";
@@ -105,7 +104,6 @@ export function GuidesPage() {
     <section className="gp-wrap gp-es-section"><Title>TRENDING GUIDE SERIES</Title>
       <div className="gp-es-three">{guideSeries.map((s) => <SeriesCard key={s.slug} s={s} />)}</div></section>
 
-    <Newsletter heading={<>GET NEW GUIDES<br /><span className="gp-highlight">IN YOUR INBOX</span></>} text="Be the first to read our latest game guides, walkthroughs, builds, tips, and hardware how-tos." />
   </div>;
 }
 

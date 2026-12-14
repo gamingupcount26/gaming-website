@@ -9,3 +9,7 @@
 - [ ] Activate newsletter storage in the user's Supabase project (waiting on user to run gamerspinas_newsletter_setup.sql).
 
 - [x] Change the final website name to SavePHoint, preserving logo styling with lime PH, and verify desktop/mobile branding.
+
+- [x] Unify newsletter strips with page-specific copy and remove duplicate forms.
+- [x] Animate Home and News lettering independently, preserving artwork and phone layouts.
+- [x] Check desktop, phone, and reduced-motion presentation.

@@ -3,7 +3,6 @@ import { useState } from "react";
 import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Clock3, Crown, Gamepad2, Cpu, Headphones, Keyboard, LibraryBig, Search, Award, Check, X, ArrowLeft } from "lucide-react";
 import { discoverReviews, featuredReview, relatedReviews, reviewCategories, reviewSorts, reviews, scoreLabel, scoreTiers, SAMPLE_REVIEW_NOTE, type Review } from "@/core/reviews";
 import { paginationItems } from "@/core/news-discovery";
-import { Newsletter } from "./Newsletter";
 import hero from "@/assets/review-hero.webp.asset.json";
 import "./reviews.css";
 
@@ -106,7 +105,6 @@ export function ReviewsPage() {
       <div className="gp-review-cats-grid">{categoryCards.map(([c, Icon, text]) => <Link key={c || "all"} to="/reviews" search={c ? { category: c } : {}} className="gp-review-cat"><Icon strokeWidth={1.4} /><h3>{c || "All Reviews"}</h3><p>{text}</p><ArrowUpRight size={18} className="gp-review-cat-arrow" /></Link>)}</div>
     </div></section>
 
-    <Newsletter heading={<>GET REVIEW UPDATES<br /><span className="gp-highlight">IN YOUR INBOX</span></>} text="Be the first to read our latest game and hardware reviews, editor's picks, and must-know verdicts." />
   </div>;
 }
 
