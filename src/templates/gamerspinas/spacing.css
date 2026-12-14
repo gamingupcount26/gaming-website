@@ -1,0 +1,170 @@
+/* Breathing room: wider page, larger gaps and roomier cards across the publication.
+   Selectors repeat the originals behind `body` so they win regardless of stylesheet order. */
+@media (min-width: 1101px) {
+  body .gp-wrap, body .gp-news-page .gp-wrap { width: min(1440px, calc(100% - 112px)); }
+
+  /* Header */
+  body .gp-header-inner { height: 92px; gap: 56px; }
+  body .gp-nav { gap: 40px; }
+  body .gp-header-actions { gap: 24px; }
+
+  /* Home */
+  body .gp-latest { padding: 72px 0 84px; }
+  body .gp-section-top { margin-bottom: 36px; gap: 32px; }
+  body .gp-demo-note { margin: 18px 0 28px; }
+  body .gp-latest-grid { gap: 36px; }
+  body .gp-card-lead { min-height: 440px; }
+  body .gp-card-lead .gp-card-copy { left: 36px; bottom: 34px; }
+  body .gp-secondary-news { gap: 26px; }
+  body .gp-card-compact { gap: 22px; padding-bottom: 26px; }
+  body .gp-card-compact:last-child { padding-bottom: 0; }
+  body .gp-card-compact .gp-card-image { height: 118px; }
+  body .gp-topics { padding: 64px 0 68px; }
+  body .gp-topics-inner { gap: 48px; }
+  body .gp-topic-links a { gap: 14px; padding: 10px 0; }
+  body .gp-features { padding: 76px 0 96px; }
+  body .gp-features-grid { gap: 64px; }
+  body .gp-trending { padding: 30px 32px 26px; }
+  body .gp-trending li { padding: 15px 0; gap: 16px; }
+  body .gp-featured h2 { margin: 9px 0 38px; }
+  body .gp-featured-grid { gap: 28px; }
+  body .gp-card-regular .gp-card-image { height: 190px; }
+  body .gp-card-regular .gp-card-copy { padding: 0 22px 24px; }
+
+  /* News */
+  body .gp-news-top { padding: 32px 0 76px; }
+  body .gp-news-top .gp-demo-note { margin: 22px 0 26px; }
+  body .gp-news-featured { gap: 34px; }
+  body .gp-news-stack { gap: 26px; }
+  body .gp-editorial-compact { gap: 22px; padding-bottom: 26px; }
+  body .gp-editorial-compact:last-child { padding-bottom: 0; }
+  body .gp-news-bottom { padding: 76px 0 96px; }
+  body .gp-news-layout { grid-template-columns: 280px minmax(0, 1fr); gap: 44px; }
+  body .gp-news-sidebar { padding: 34px 28px 40px; }
+  body .gp-news-sidebar label { margin: 13px 0; gap: 10px; }
+  body .gp-news-sidebar fieldset { margin-bottom: 32px; }
+  body .gp-news-grid { gap: 30px; }
+  body .gp-editorial-grid .gp-editorial-copy { padding: 0 22px 24px; }
+  body .gp-results-tools { margin-bottom: 24px; }
+  body .gp-news-pagination { margin-top: 48px; }
+
+  /* Reviews, Features, Esports, Guides */
+  body .gp-reviews-bar-inner { padding: 22px 0; gap: 28px; }
+  body .gp-reviews-tabs { gap: 10px; }
+  body .gp-reviews-main { padding: 60px 0 88px; }
+  body .gp-reviews-layout { grid-template-columns: minmax(0, 1fr) 330px; gap: 48px; }
+  body .gp-features-layout { grid-template-columns: minmax(0, 1fr) 360px; gap: 48px; }
+  body .gp-review-sample { margin-bottom: 24px; }
+  body .gp-reviews-grid { gap: 30px; }
+  body .gp-review-copy { padding: 22px 24px 26px; gap: 12px; }
+  body .gp-reviews-aside { gap: 30px; }
+  body .gp-aside-panel { padding: 28px; }
+  body .gp-aside-panel h2, body .gp-aside-title { margin-bottom: 22px; }
+  body .gp-score-guide li { padding: 14px 0; }
+  body .gp-latest-reviews a { padding: 15px 0; gap: 14px; }
+  body .gp-featured-review-wrap { padding: 20px 0 96px; }
+  body .gp-featured-review-copy { padding: 48px 40px 52px; gap: 18px; }
+  body .gp-review-cats { padding: 84px 0 96px; }
+  body .gp-review-cats h2 { margin-bottom: 48px; }
+  body .gp-review-cats-grid { gap: 24px; }
+  body .gp-review-cat { padding: 30px 24px 54px; }
+
+  body .gp-feature-lead { margin-bottom: 30px; }
+  body .gp-feature-lead .gp-feature-copy { padding: 36px 38px; }
+  body .gp-feature-copy { padding: 22px 24px 26px; gap: 11px; }
+  body .gp-features-layout .gp-features-grid, body .gp-reviews-main .gp-features-grid { gap: 30px; }
+  body .gp-interview-wrap { padding: 20px 0 88px; }
+  body .gp-interview-copy { padding-top: 40px; padding-bottom: 48px; padding-left: 44px; gap: 14px; }
+  body .gp-feature-cats { padding: 40px 0 96px; }
+  body .gp-feature-cats h2 { margin-bottom: 44px; }
+  body .gp-feature-cats-grid { gap: 22px; }
+  body .gp-feature-cats .gp-review-cat { padding: 30px 20px 56px; }
+
+  body .gp-matches, body .gp-calendar, body .gp-rankings { gap: 16px; }
+  body .gp-matches li { padding-bottom: 16px; }
+  body .gp-rankings a { padding: 6px 0; }
+  body .gp-es-section { padding: 64px 0 24px; }
+  body .gp-es-title { margin-bottom: 36px; }
+  body .gp-es-three { gap: 30px; }
+  body .gp-tourney-foot { padding: 20px 22px; }
+  body .gp-coverage-copy { padding: 22px 24px; }
+  body .gp-popular-guides, body .gp-guide-cats { gap: 14px; }
+  body .gp-popular-guides a { padding-bottom: 14px; gap: 14px; }
+  body .gp-guide-cats button { padding: 10px 0 14px; }
+
+  /* Articles, search, info pages */
+  body .gp-page { padding: 80px 0 110px; }
+  body .gp-page.gp-info, body .gp-reviews-page, body .gp-news-page { padding: 0; }
+  body .gp-list-grid { gap: 34px; margin-top: 40px; }
+  body .gp-article-meta { margin: 44px 0 26px; }
+  body .gp-article-cover { margin: 26px 0 52px; }
+  body .gp-article-body p { margin: 22px 0; }
+  body .gp-article-body h2 { margin: 46px 0 16px; }
+  body .gp-article .gp-related-title { margin-top: 88px; }
+  body .gp-related-reviews, body .gp-related-features { margin-top: 34px; gap: 30px; }
+  body .gp-pros-cons { gap: 26px; margin: 46px 0; }
+  body .gp-pros-cons > div, body .gp-verdict { padding: 26px 28px; }
+  body .gp-search-form { margin: 40px 0 26px; }
+  body .gp-search-tabs { margin-bottom: 36px; gap: 12px; }
+  body .gp-search-results { gap: 24px; }
+  body .gp-search-hit { padding: 22px; gap: 28px; }
+  body .gp-info-hero { padding: 96px 0 84px; }
+  body .gp-info-band { padding: 92px 0; }
+  body .gp-info-section { padding: 92px 0 20px; }
+  body .gp-info .gp-info-title { margin-bottom: 44px; }
+  body .gp-info-grid { gap: 30px; }
+  body .gp-info-card { padding: 34px; }
+  body .gp-info-team { padding: 100px 0; }
+  body .gp-info-split, body .gp-info-team-inner, body .gp-legal { gap: 76px; }
+  body .gp-info-team-list { gap: 34px; margin-top: 44px; }
+  body .gp-info-cta { padding: 84px 0 104px; }
+  body .gp-legal h2 { margin: 48px 0 14px; }
+
+  /* Newsletter and footer */
+  body .gp-newsletter.gp-paper { padding: 64px 0 52px; }
+  body .gp-newsletter .gp-newsletter-inner { gap: 56px; }
+  body .gp-newsletter .gp-newsletter-copy { padding-left: 56px; }
+  body .gp-newsletter form { gap: 14px; }
+  body .gp-newsletter input { padding: 14px 16px; }
+  body .gp-footer { padding: 76px 0 28px; }
+  body .gp-footer-grid { gap: 64px; }
+  body .gp-footer-col { gap: 14px; }
+  body .gp-footer-bottom { margin-top: 56px; padding-top: 22px; }
+}
+
+/* Tablets and phones: same idea, scaled down so nothing is squeezed. */
+@media (max-width: 1100px) {
+  body .gp-latest, body .gp-topics { padding-block: 44px 48px; }
+  body .gp-features { padding-block: 48px 60px; }
+  body .gp-news-top { padding-bottom: 48px; }
+  body .gp-news-bottom, body .gp-reviews-main { padding-block: 44px 60px; }
+  body .gp-latest-grid, body .gp-news-featured, body .gp-news-grid, body .gp-reviews-grid,
+  body .gp-featured-grid, body .gp-es-three, body .gp-list-grid, body .gp-info-grid { gap: 24px; }
+  body .gp-reviews-layout, body .gp-features-layout, body .gp-news-layout { gap: 32px; }
+  body .gp-features-layout .gp-features-grid, body .gp-reviews-main .gp-features-grid { gap: 24px; }
+  body .gp-reviews-aside { gap: 24px; }
+  body .gp-review-copy, body .gp-feature-copy { padding: 18px 18px 22px; gap: 10px; }
+  body .gp-aside-panel { padding: 22px; }
+  body .gp-es-section { padding-top: 44px; }
+  body .gp-review-cats, body .gp-feature-cats { padding-block: 52px 60px; }
+  body .gp-review-cats-grid, body .gp-feature-cats-grid { gap: 18px; }
+  body .gp-featured-review-wrap, body .gp-interview-wrap { padding-bottom: 60px; }
+  body .gp-newsletter.gp-paper { padding: 44px 0 36px; }
+  body .gp-footer { padding: 52px 0 22px; }
+  body .gp-footer-bottom { margin-top: 40px; }
+}
+
+/* Home "Trending + Featured" row keeps its narrow-left layout even when the Features page styles are loaded. */
+@media (min-width: 851px) {
+  body .gp-features > .gp-wrap.gp-features-grid { grid-template-columns: 31% minmax(0, 1fr); }
+}
+@media (min-width: 1101px) {
+  body .gp-features > .gp-wrap.gp-features-grid { gap: 64px; }
+  body .gp-page .gp-features-grid { gap: 30px; }
+}
+@media (min-width: 1101px) {
+  body .gp-es-section:last-child, body .gp-es-section:has(+ :not(.gp-es-section)) { padding-bottom: 96px; }
+}
+@media (max-width: 1100px) {
+  body .gp-es-section:last-child, body .gp-es-section:has(+ :not(.gp-es-section)) { padding-bottom: 56px; }
+}
