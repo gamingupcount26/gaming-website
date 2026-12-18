@@ -1,6 +1,9 @@
-/* Reserve player space before YouTube loads; never overflow the reading column. */
-body .gp-rich [data-youtube-video] { margin: 28px 0; max-width: 100%; }
-body .gp-rich [data-youtube-video] iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; background: var(--gp-dark); }
+/* Phone-safe video player: the frame's own 640px size never applies, the 16:9 box is reserved with
+   padding (works on older phone browsers too) and nothing can push the page wider than the screen. */
+body .gp-rich [data-youtube-video] { position: relative; display: block; width: 100%; max-width: 100%; height: 0; padding-top: 56.25%; margin: 28px 0; overflow: hidden; border-radius: 8px; background: var(--gp-dark); }
+body .gp-rich [data-youtube-video] iframe { position: absolute; top: 0; left: 0; display: block; width: 100% !important; height: 100% !important; min-width: 0; max-width: 100%; border: 0; }
+body .gp-rich :is(iframe, video, embed, object, table) { max-width: 100%; }
+body .gp-article-main, body .gp-article-body, body .gp-rich { min-width: 0; max-width: 100%; }
 /* Reference-inspired article card: a contained page, visible white body and comfortable reading measure. */
 body .gp-page:has(> .gp-wrap.gp-article) {
   padding: 56px 0 96px;

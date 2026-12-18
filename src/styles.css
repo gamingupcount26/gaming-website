@@ -762,3 +762,10 @@
 @media (prefers-reduced-motion: no-preference) and (max-width: 640px) {
   :is(.gp-hero, .gp-news-hero, .gp-reviews-hero, .gp-features-hero, .gp-info-hero) { --gp-shift-dist: 48px; }
 }
+
+/* Phones must never drag sideways into empty space: sliding banners and cards stay clipped to the screen.
+   html-only fallback keeps the sticky header working on browsers without overflow: clip. */
+html { overflow-x: hidden; max-width: 100%; }
+@supports (overflow: clip) {
+  html, body { overflow-x: clip; }
+}
